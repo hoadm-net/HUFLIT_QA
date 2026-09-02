@@ -1,0 +1,240 @@
+# RAG design: related work and the proposed retrieval technique
+
+This document covers the retrieval-augmented generation (RAG) layer built on top of the
+knowledge graph and QA benchmark described in [architecture.md](architecture.md) and
+[data-quality.md](data-quality.md). It is split out from those two documents because it
+covers a different concern: not what the graph/dataset *is*, but how a question-answering
+system should *use* them, and why the specific technique proposed here is a genuine,
+appropriately-scoped contribution rather than a routine engineering choice.
+
+## 1. The problem this system has to solve
+
+University academic regulations have two properties that plain retrieval handles poorly:
+
+1. **They change over time.** A newer document can replace, amend, or repeal an older
+   one (modeled here as an `AmendmentEvent` — see architecture.md). A retrieval system
+   that only indexes text has no notion of "this passage used to be true."
+2. **Several versions can be simultaneously valid, each for a different group.** The
+   same regulation topic can have parallel, non-overlapping variants — one graduation
+   requirement for one admission cohort, another for a later cohort; one standard for
+   one major, another for a different major. This is *not* a version-history relationship
+   (nothing here is "wrong" or "outdated") — it's parallel applicability, modeled through
+   `applies_from_year`/`applies_until_year` and `APPLIES_TO_MAJOR` rather than
+   `AmendmentEvent`.
+
+Both properties mean that the *set of clauses relevant to a query* is not just "the
+clauses whose text is semantically similar to the question" — it's a subset filtered by
+*which one actually applies* to the specific cohort/major/point in time the question is
+about. A retrieval system that skips this filtering step can retrieve several
+textually-similar-but-mutually-exclusive passages and hand them all to a generator,
+which then has no principled way to pick the right one — or worse, silently blends them
+into an answer that was never true of any single regulation.
+
+## 2. Related work (2024–2026)
+
+**Graph-construction-first RAG** (Microsoft GraphRAG, LightRAG, HippoRAG/HippoRAG2)
+solves a different problem: inferring a graph from unstructured text. It doesn't apply
+here — this project's graph is already clean and structured at ingestion time (see
+architecture.md's extraction pipeline), so there's nothing to infer.
+
+**SAT-Graph RAG** (2025) is the closest prior work. It separates a *Work* from its
+*Temporal Version*, models an amendment as an *Action* node (structurally close to this
+project's `AmendmentEvent`), and retrieves deterministically by checking
+`valid_start <= t < valid_end` against a query time. It solves the temporal axis well,
+but has no concept of parallel, simultaneously-valid variants along a second dimension
+(cohort, major, tenant, ...) — its model assumes a single timeline, not several
+timelines running in parallel for different groups.
+
+**A Temporal Misgrounding benchmark** (built on French tax law) provides the clearest
+quantitative warning for this whole line of work: a RAG system that indexes only the
+current version of a regulation answers questions about *older* versions of that
+regulation confidently and 100% incorrectly, because it retrieves the current text
+under the assumption that "current" is what's always being asked about. This is direct
+motivation for treating applicability as a first-class retrieval constraint rather than
+an afterthought.
+
+**"The Applicability Problem in RAG"** (Pinecone, "Beyond Retrieval" series) names the
+general failure mode precisely: retrieval can return several individually-correct-looking
+chunks that belong to mutually exclusive variants of a policy, and a generator that
+doesn't know they're exclusive produces a "franken-answer" — a response that blends
+details from variants that were never simultaneously true. Pinecone's own material
+**diagnoses this problem but does not publish a retrieval-time mechanism to solve it**
+(the fix is left as future work). Access-control-oriented approaches (multi-tenant RAG,
+RBAC-RAG) solve an adjacent but distinct problem — *who is allowed to see which
+document* — not *which document is substantively the correct one to answer with*.
+
+**The gap**: nothing surveyed combines a temporal resolution mechanism (SAT-Graph
+RAG's contribution) with a parallel-variant resolution mechanism (the applicability
+axis Pinecone names but doesn't solve) into one retrieval-time filtering step. University
+regulation is a domain where both axes occur naturally and simultaneously — a rule can
+be amended over time *and* have cohort/major-specific parallel variants at the same
+time — which makes it a reasonable, honestly-scoped setting to test a combined
+mechanism, without claiming either axis alone is novel.
+
+## 3. Proposed technique: Dual-Axis Applicability-Constrained Retrieval
+
+**Core idea**: apply *hard*, graph-derived filtering on both axes — temporal (via
+`AmendmentEvent`) and cohort/major (via `applies_from_year`/`applies_until_year` and
+major scoping) — as a candidate-selection step that runs *before* semantic ranking, not
+as a soft signal blended into it. A chunk that is not applicable to the query's inferred
+context is removed from the candidate pool outright; it never gets a chance to outrank
+the correct chunk on textual similarity alone.
+
+### 3.1 Pipeline
+
+```
+question
+   │
+   ▼
+[1] Applicability resolver           — extract, from the question text, what context
+    (LLM, structured output)           it's asking about: intent (does the question want
+   │                                   the currently-applicable text, or an explicit
+   │                                   comparison between versions?), target cohort year
+   │                                   (if named), target major (if named)
+   ▼
+[2] Candidate retrieval + graph       — semantic top-N over the flat chunk index, then
+    expansion                          expanded along AmendmentEvent edges so that a
+   │                                   textually-dissimilar-but-relevant sibling version
+   │                                   (the current text when an old version ranked
+   │                                   higher, or vice versa) is a candidate even if it
+   │                                   wouldn't have made the semantic top-N alone
+   ▼
+[3] Hard applicability filter         — drop candidates whose validity window doesn't
+    (skipped in comparison mode)       cover the resolved context, using AmendmentEvent
+   │                                   action/cohort-boundary/scope semantics; skipped
+   │                                   entirely when the resolver detects the question is
+   │                                   itself a deliberate old-vs-new comparison (a
+   │                                   comparison question must NOT be narrowed to
+   │                                   "current only", or there'd be nothing to compare)
+   ▼
+[4] Semantic re-ranking, top-k        — rank what's left by embedding similarity, return
+   │                                   top-k
+   ▼
+[5] Synthesizer + Auditor             — generate the answer from the filtered, ranked
+                                        context; re-run the same grounding check used at
+                                        QA-construction time (see
+                                        architecture.md#qa-dataset-construction) before
+                                        returning it, so a filtering mistake surfaces as a
+                                        failed grounding check rather than a silently
+                                        wrong answer
+```
+
+### 3.2 Comparison mode
+
+A query that is itself asking to contrast versions ("does the new rule or the old rule
+apply", "what changed between X and Y") must not have step 3 narrow the candidate set to
+"whichever is currently valid" — that would remove exactly the content the question is
+asking about. The resolver in step 1 classifies this explicitly, and step 3 is skipped
+for such queries; the graph-expanded candidate set (both versions) is ranked and
+returned as-is.
+
+### 3.3 Ambiguity is surfaced, not guessed
+
+When the resolver cannot determine enough context to disambiguate (no major or cohort
+named, and the underlying provision has genuinely parallel variants), the design
+principle is to surface that ambiguity back to the user rather than silently picking one
+variant or blending them — the same failure mode Pinecone's "franken-answer" describes,
+just deferred one step earlier instead of eliminated. This is a property of the RAG
+runtime's answer-construction behavior, not of the dataset (the dataset only needs to
+contain enough applicability-dependent items to test whether the system does this
+correctly).
+
+## 4. Baselines
+
+| | Description | Expected failure mode |
+|---|---|---|
+| **B0 — Flat RAG** | Dense retrieval over the entire corpus as plain text; no graph structure at all. | `amendment_tracing`, `temporal_cohort_scope` — reproduces the Temporal Misgrounding finding: retrieval picks the textually-*closest* version, not the *applicable* one. |
+| **B1 — Graph-aware, no filter** | Retrieves and expands candidates along graph edges (so it can technically "see" every version) but applies no hard constraint to pick among them — the amendment/applicability edges are treated as ordinary structure, not as a resolution signal. | Still wrong at boundary cases (e.g. a cohort that falls just before/after a `supersedes_for_cohort` boundary) because it sees both versions but has no rule for choosing. |
+| **Proposed system** | Full pipeline in §3.1: router/resolver, graph expansion, hard dual-axis filter, then ranking. | Expected correct on both axes, including the compound case where they interact. |
+
+## 5. Ablation
+
+Ablating one axis at a time isolates each axis's individual contribution — with the
+caveat (noted in a "Structured RAG" study surveyed during this project's related-work
+review) that isolated single-component ablations can understate real-world impact, since
+gains in systems like this often come from the *interaction* between components rather
+than from any one component alone. That's the specific reason the compound category
+(§5, row 3) is the paper's headline evaluation slice, not just one row among several.
+
+| Step | Configuration | Expectation |
+|---|---|---|
+| A0 (= B1) | Graph expansion, no filter | Baseline |
+| A1 | + temporal filter only | Should fix `amendment_tracing` |
+| A2 | + cohort/major filter only | Should fix `cohort_major_scope` |
+| A3 (= proposed) | + both filters | Should fix everything A1/A2 fix individually, **plus** the compound case that neither A1 nor A2 alone can fix |
+
+Evaluated against slices of the approved QA set, drawn along `hop_type` (see
+[data-quality.md](data-quality.md#qa-dataset) for the taxonomy):
+
+| Slice | Expectation |
+|---|---|
+| `amendment_tracing` | A1, A3 clearly outperform A0, A2 |
+| `cohort_major_scope` | A2, A3 clearly outperform A0, A1 |
+| `temporal_cohort_scope` (compound) | **A3 outperforms A0, A1, and A2** — the one slice where correctness requires resolving both axes on the same query, so no single-axis configuration can get it right by construction |
+| single-hop but `applicability_dependent=True` | Stress-test slice — questions that read as simple single-hop lookups but are only answerable correctly by picking the right applicable version; the exact "hidden risk" Pinecone's applicability problem describes, and one with a real, non-trivial incidence in this corpus (a sizable minority of approved single-hop items) |
+
+## 6. Metrics
+
+- **Primary, deterministic (no LLM judge)**: citation-match — did the retrieved context
+  include the correct gold `doc_id`/Article/Clause? This is binary and objective,
+  deliberately avoiding the trap the Temporal Misgrounding benchmark warns about: an
+  LLM-as-judge can be fooled by a fluent, confident, wrong-version answer just as easily
+  as a naive retriever can produce one. Applied to the four applicability-dependent
+  slices above.
+- **Secondary, RAGAS-style**: faithfulness, answer relevancy, context precision/recall —
+  applied to the remaining single-hop, non-applicability-dependent items, where the
+  applicability failure mode this project is specifically studying doesn't apply and an
+  LLM judge is less likely to be systematically fooled.
+- **A citation-match evaluation is only as fair as its gold citations stay current.**
+  Because the benchmark and the corpus both grow incrementally, a gold citation that was
+  correct when an item was generated can go stale if a later-ingested document fully
+  supersedes it — a system that correctly redirects to the new document would then be
+  scored as wrong against a citation that is itself now outdated. Items whose gold
+  citation targets a since-fully-superseded document (see
+  [data-quality.md](data-quality.md#known-limitations)) should be excluded from
+  citation-match evaluation rather than counted as failures either way; this is a
+  property of the evaluation set, not of any system being compared.
+
+## 7. Implementation notes
+
+`src/rag_experiment.py` implements B0, B1, and the proposed system's candidate
+selection + filtering logic (steps 1–4 above), evaluated by the primary citation-match
+metric from §6; it does not yet include the synthesizer/auditor generation stage in
+step 5. Notable implementation choices, and their limitations:
+
+- **Chunking**: one chunk per `Clause` node (its own content plus any child `Point`
+  content concatenated in). This matches the citation granularity most QA items use.
+- **Embeddings**: a general-purpose text embedding model reached through the same API
+  gateway used throughout the project, rather than a graph-specific or fine-tuned model —
+  appropriate for a first pass; not something the retrieval technique's contribution
+  depends on.
+- **Major-scope signal**: `APPLIES_TO_MAJOR` edges now cover both explicit exceptions
+  *and* the "one table row = one major" structure most of this project's compound
+  applicability cases actually use — the detection pass originally only looked for the
+  former. The experiment script still keeps a lightweight content-pattern fallback
+  (matching a major name against the clause's own text) as a second signal, since a
+  handful of clauses cite a narrower sub-major (e.g. a named track under a broader major)
+  that the graph edge, constrained to the canonical major list, can only represent at the
+  broader level.
+- **Comparison-mode / cohort / major detection**: done with a single LLM call per
+  question rather than hand-written rules, since the target cohort/major is stated in
+  natural language in the question and varies too much in phrasing for a fixed pattern
+  to cover reliably.
+- **Whole-document supersession has no clause-level correspondence to follow.** When an
+  `AmendmentEvent` fully repeals a document rather than amending a specific
+  article/clause (`target_scope` unset), the event's own source clause is a procedural
+  "this law is repealed" statement, not the substantive replacement text — there is
+  nothing to point to at clause granularity in a document that was rewritten from
+  scratch. Graph expansion handles this by re-running semantic ranking scoped to just
+  the replacement document, rather than following a specific clause-to-clause edge as
+  it does for a granular amendment.
+- **Structurally-derived candidates are boosted, not strictly ranked above semantic
+  matches.** A candidate reached through the graph (a matched amendment target, an
+  explicitly major-tagged row) is more trustworthy per query than one found by
+  similarity alone, but not *unconditionally* — a low-confidence structural match (e.g.
+  the whole-document redirect above, which has no guarantee of being on-topic) can
+  otherwise crowd out a strong, directly relevant semantic match found elsewhere in the
+  same candidate pool. Ranking applies an additive similarity boost to
+  structurally-confirmed candidates rather than a hard precedence tier, so a
+  low-confidence structural match and a strong semantic one still compete on the merits
+  case by case.
