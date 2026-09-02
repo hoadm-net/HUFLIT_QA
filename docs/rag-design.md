@@ -253,6 +253,19 @@ metric from §6. Notable implementation choices, and their limitations:
   amendment evidence is entirely `supersedes_for_cohort`-typed gets its improvement
   entirely from A2, with A1 contributing nothing extra on top — the two axes are only
   additive when a slice's evidence is a genuine mix of both action families.
+  Graph expansion's structural-confirmation boost (see the ranking note below) is split
+  the same way: a candidate reached through a plain temporal event only counts toward
+  A1's boost, one reached through a cohort-boundary event only toward A2's — otherwise a
+  single-axis ablation could still get boosted by the axis it's meant to exclude, which
+  would understate what isolating that axis actually costs.
+- **A synthetic probe validates that the axes genuinely compose, separately from the
+  organic QA benchmark.** `src/ablation_mix_probe.py` injects a small, explicitly
+  fictional scenario (2 independent amendment families, one per axis) alongside the
+  real corpus, purely in memory — nothing is written to Neo4j or to the QA benchmark —
+  and asks compound questions whose gold answer spans one clause from each family. This
+  is the controlled setting the organic benchmark can't provide (see the point above):
+  it isolates whether A1+A2 interact at all, independent of which mechanism happens to
+  dominate any particular real QA slice.
 - **Cohort ambiguity at the filtering step realizes §3.3.** A `supersedes_for_cohort`
   amendment event only invalidates the old candidate for cohorts the new document
   actually covers; when the question states no cohort at all, the filter cannot tell

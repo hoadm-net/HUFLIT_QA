@@ -428,12 +428,18 @@ def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_
       best semantic match FOR THE QUESTION ITSELF but scoped to the NEW document — reuses
       the same similarity mechanism, just with a narrower search scope.
 
-    Returns (list of candidates, set of "structurally confirmed" candidate ids — reached
-    via an AmendmentEvent correspondence, DIFFERENT from merely being in the semantic
-    top-N — used to prioritize ranking in retrieve_proposed instead of blending
-    everything by raw cosine (see confirmed_rank))."""
+    Returns (list of candidates, set of "structurally confirmed" candidate ids reached
+    via a plain temporal event [replaces/repeals/amends], set of those reached via a
+    cohort-boundary event [supersedes_for_cohort]) — kept as 2 separate sets, not 1, so
+    the A1/A2 single-axis ablations (see retrieve_filtered) can apply the confirmed-rank
+    boost (see confirmed_rank) only for the axis each is meant to isolate; A3/Proposed
+    uses both. Without this split, the boost would apply to graph-reached candidates of
+    EITHER family regardless of which axis's hard exclusion filter is even active,
+    silently defeating the ablation's isolation (found 2026-09-02 via a synthetic
+    dual-axis probe, src/ablation_mix_probe.py, where A1 and A2 kept scoring identically
+    on a scenario deliberately built so only 1 axis's evidence should help either)."""
     expanded = {c["id"]: c for c in seed_chunks}
-    confirmed_ids = set()
+    confirmed_temporal, confirmed_cohort = set(), set()
     for c in seed_chunks:
         for e in events_by_target.get(c["doc_id"], []):
             if e["origin"] != "self_declared":
@@ -464,13 +470,16 @@ def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_
             new_c = chunk_by_key.get(key) or chunk_by_key.get((e["src_doc_id"], e["src_article"], None))
             if new_c:
                 expanded[new_c["id"]] = new_c
-                confirmed_ids.add(new_c["id"])
-    return list(expanded.values()), confirmed_ids
+                if e["action"] == "supersedes_for_cohort":
+                    confirmed_cohort.add(new_c["id"])
+                else:
+                    confirmed_temporal.add(new_c["id"])
+    return list(expanded.values()), confirmed_temporal, confirmed_cohort
 
 
 def retrieve_b1(query_vec, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
     seed = semantic_rank(query_vec, all_chunks, POOL_N)
-    pool, _ = graph_expand(query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc)
+    pool, _, _ = graph_expand(query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc)
     return semantic_rank(query_vec, pool, k)
 
 
@@ -535,9 +544,18 @@ def retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by
     The 3 flags gate: which half of the supersession check applies (temporal vs.
     cohort-boundary, see event_makes_old_invalid_temporal/_cohort), whether major
     filtering (major_mismatch) applies, and whether the proactive major-match candidate
-    boost runs (a major-axis behavior, gated together with use_major)."""
+    boost runs (a major-axis behavior, gated together with use_major). Also gates which
+    half of graph_expand's structural-confirmation boost applies (see graph_expand) —
+    without this, a single-axis ablation could still get boosted by the OTHER axis's
+    structural evidence even with that axis's own exclusion filter off, defeating the
+    isolation the ablation is meant to test."""
     seed = semantic_rank(query_vec, all_chunks, POOL_N)
-    pool_list, confirmed_ids = graph_expand(query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc)
+    pool_list, confirmed_temporal, confirmed_cohort = graph_expand(query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc)
+    confirmed_ids = set()
+    if use_temporal:
+        confirmed_ids |= confirmed_temporal
+    if use_cohort:
+        confirmed_ids |= confirmed_cohort
     pool = {c["id"]: c for c in pool_list}
     intent = signals["intent"]
     target_major = signals["target_major"]

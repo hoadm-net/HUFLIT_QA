@@ -32,10 +32,11 @@ Rubric for scoring each item (verdict: approve | reject | missing):
 Usage:
     python src/verify_qa.py                 # verify all of qa_generated.json + qa_trial_30.json
     python src/verify_qa.py --limit 20       # only the first 20 items (fast, cheap test)
-    python src/verify_qa.py --check-stale    # NO LLM calls — only checks gold citations
+    python src/verify_qa.py --check-stale    # NO LLM calls — checks gold citations
                                               # against documents already fully repealed
-                                              # by a document ingested later, see
-                                              # find_fully_repealed_docs()
+                                              # (find_fully_repealed_docs()) and against
+                                              # partial, cohort-scoped supersessions
+                                              # (find_cohort_scoped_citations())
 
 Output: data/qa/qa_verified.json — each item gains a "verification" field recording
 each round's verdict + the final verdict + the resolution path (resolution_path).
@@ -44,6 +45,7 @@ each round's verdict + the final verdict + the resolution path (resolution_path)
 import argparse
 import json
 import os
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -153,6 +155,88 @@ def check_stale_citations(items, fully_repealed_docs):
                 flagged.append({
                     "item_id": it["id"], "question": it["question"],
                     "stale_doc_id": s["doc_id"], "replaced_by": replaced_by,
+                })
+                break
+    return flagged
+
+
+def parse_target_scope(target_scope):
+    """Extracts (article, clause) as ints from a free-text target_scope like 'Điều 5
+    Khoản 2' (clause is None if not mentioned, meaning the whole article). Returns
+    (None, None) if target_scope is None (whole-document scope) or has no recognizable
+    'Điều N' pattern."""
+    if not target_scope:
+        return None, None
+    ts = target_scope.lower()
+    am = re.search(r"điều\s+(\d+)", ts)
+    cm = re.search(r"khoản\s+(\d+)", ts)
+    return (int(am.group(1)) if am else None), (int(cm.group(1)) if cm else None)
+
+
+def find_cohort_scoped_citations(docs):
+    """Returns a list of {doc_id, article, clause, superseded_by, cohort_boundary} for
+    every (article[, clause]) that is the OLD side of a supersedes_for_cohort event —
+    a citation to it is only STILL correct for cohorts on the old side of the boundary,
+    and may be stale for a newer one.
+
+    Unlike find_fully_repealed_docs, this can't be resolved unconditionally: which side
+    of the boundary is correct depends on the citing QA item's own cohort framing (free
+    text in its question, not a structured field), and this function deliberately
+    doesn't attempt that judgment call — matching --check-stale's no-LLM-calls design.
+    It only makes this previously invisible class of "citation is stale for SOME
+    cohorts" visible for review, the same ambiguity-surfacing principle already applied
+    at retrieval time in rag_experiment.py's event_makes_old_invalid_cohort (see
+    docs/rag-design.md §3.3) — surfaced here rather than silently assumed either way."""
+    from load_neo4j import event_origin, normalize_doc_number
+
+    lookup = {}
+    for d in docs.values():
+        num = normalize_doc_number(d["document"].get("document_number"))
+        if num:
+            lookup[num] = d["doc_id"]
+
+    scoped = []
+    for d in docs.values():
+        issued_date = d["document"].get("issued_date")
+        for a in d["articles"]:
+            for c in a["clauses"]:
+                for s in c.get("supersedes") or []:
+                    if s.get("action") != "supersedes_for_cohort":
+                        continue
+                    target_doc_id = lookup.get(normalize_doc_number(s.get("target_document_number")))
+                    if not target_doc_id or target_doc_id == d["doc_id"]:
+                        continue
+                    effective_target_date = s.get("target_date") or docs[target_doc_id]["document"].get("issued_date")
+                    if event_origin(issued_date, effective_target_date) != "self_declared":
+                        continue
+                    article, clause = parse_target_scope(s.get("target_scope"))
+                    if article is None:
+                        continue  # not localized to a specific citation -> nothing to match sources against
+                    scoped.append({
+                        "doc_id": target_doc_id, "article": article, "clause": clause,
+                        "superseded_by": d["doc_id"], "cohort_boundary": s.get("cohort_boundary"),
+                    })
+    return scoped
+
+
+def check_cohort_scoped_citations(items, cohort_scoped):
+    """Items citing a (doc_id, article[, clause]) that is the OLD side of a
+    supersedes_for_cohort event -> returns {item_id, question, doc_id, article, clause,
+    superseded_by, cohort_boundary} for manual/LLM review. NOT necessarily wrong —
+    correct if the item's own stated cohort falls on the old side of the boundary — see
+    find_cohort_scoped_citations for why this stays a flag, not an automatic verdict."""
+    flagged = []
+    for it in items:
+        for s in it.get("sources", []):
+            for cs in cohort_scoped:
+                if s.get("doc_id") != cs["doc_id"] or s.get("article") != cs["article"]:
+                    continue
+                if cs["clause"] is not None and str(s.get("clause")) != str(cs["clause"]):
+                    continue
+                flagged.append({
+                    "item_id": it["id"], "question": it["question"],
+                    "doc_id": cs["doc_id"], "article": cs["article"], "clause": s.get("clause"),
+                    "superseded_by": cs["superseded_by"], "cohort_boundary": cs["cohort_boundary"],
                 })
                 break
     return flagged
@@ -336,16 +420,27 @@ def majority(verdict_list):
 
 def run_check_stale():
     """Fast mode, NO LLM calls: checks qa_approved.json + qa_generated.json for any item
-    citing a document that has since been fully repealed after the item was generated.
-    Prints a report, saves it to data/qa/stale_citations_report.json (not committed,
-    like other data/qa/* files) for manual review/fix decisions."""
+    citing a document that has since been fully repealed after the item was generated,
+    plus (separately) any item citing the OLD side of a partial, cohort-scoped
+    supersession — flagged for review rather than auto-judged, see
+    find_cohort_scoped_citations. Prints a report, saves it to
+    data/qa/stale_citations_report.json (not committed, like other data/qa/* files) for
+    manual review/fix decisions."""
     docs = load_all_docs()
     fully_repealed = find_fully_repealed_docs(docs)
     print(f"Văn bản đã bị bãi bỏ TOÀN BỘ trong corpus hiện tại: {len(fully_repealed)}")
     for old_id, new_id in fully_repealed.items():
         print(f"  {old_id}  ->  bị thay bởi  {new_id}")
 
+    cohort_scoped = find_cohort_scoped_citations(docs)
+    print(f"\nTrích dẫn thuộc diện supersedes_for_cohort (chỉ cũ hóa 1 PHẦN cohort): {len(cohort_scoped)}")
+    for cs in cohort_scoped:
+        print(f"  {cs['doc_id']} Điều {cs['article']}"
+              + (f" Khoản {cs['clause']}" if cs["clause"] is not None else "")
+              + f"  ->  bị thay 1 phần bởi {cs['superseded_by']} ({cs['cohort_boundary']})")
+
     all_flags = {}
+    all_cohort_flags = {}
     for fname in ["qa_approved.json", "qa_generated.json"]:
         path = QA_DIR / fname
         if not path.exists():
@@ -359,9 +454,20 @@ def run_check_stale():
         if len(flagged) > 10:
             print(f"  ... và {len(flagged) - 10} câu khác (xem file report đầy đủ)")
 
+        cohort_flagged = check_cohort_scoped_citations(items, cohort_scoped)
+        all_cohort_flags[fname] = cohort_flagged
+        print(f"{fname}: {len(cohort_flagged)}/{len(items)} câu trích diện supersedes_for_cohort (CẦN ĐỌC LẠI câu hỏi để biết đúng/sai theo cohort)")
+        for f in cohort_flagged[:10]:
+            print(f"  [{f['item_id']}] trích {f['doc_id']} Điều {f['article']} (1 phần bị thay bởi {f['superseded_by']}): {f['question'][:70]}")
+        if len(cohort_flagged) > 10:
+            print(f"  ... và {len(cohort_flagged) - 10} câu khác (xem file report đầy đủ)")
+
     report_path = QA_DIR / "stale_citations_report.json"
     report_path.write_text(
-        json.dumps({"fully_repealed_docs": fully_repealed, "flagged_by_file": all_flags}, ensure_ascii=False, indent=2),
+        json.dumps({
+            "fully_repealed_docs": fully_repealed, "flagged_by_file": all_flags,
+            "cohort_scoped_citations": cohort_scoped, "cohort_scoped_flagged_by_file": all_cohort_flags,
+        }, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     print(f"\nĐã lưu báo cáo đầy đủ: {report_path}")
