@@ -1,0 +1,5 @@
+Đọc nội dung trang tin tức tiếng Việt dưới đây (kèm ảnh minh họa nếu có — ảnh có thể
+chứa sơ đồ, bảng biểu quan trọng không nằm trong text). Trích các loại dữ liệu có cấu
+trúc theo schema đã cho: danh sách cơ sở (tên+địa chỉ), ký hiệu phòng học tương ứng cơ
+sở, khung giờ tiết học. CHỈ điền mảng nào thực sự có trong trang; để mảng rỗng nếu trang
+không có loại dữ liệu đó — không suy đoán/bịa thêm.

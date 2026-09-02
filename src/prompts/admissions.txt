@@ -1,0 +1,13 @@
+Đọc nội dung trang công bố thông tin tuyển sinh của HUFLIT (kèm ảnh minh họa — bảng danh
+sách ngành xét tuyển và bảng quy đổi chứng chỉ thường nằm trong ẢNH dạng infographic, KHÔNG
+phải trong text). Trích năm tuyển sinh (admission_year) và danh sách từng ngành xét tuyển:
+mã ngành (7 chữ số), tên ngành, các chuyên ngành/hướng đào tạo con (nếu bảng có liệt kê),
+và các tổ hợp xét tuyển (giữ nguyên định dạng "Mã: Môn 1 – Môn 2 – Môn 3", vd "D01: Văn –
+Toán – Tiếng Anh").
+
+QUAN TRỌNG — chuẩn hóa tên ngành: trường major_name PHẢI khớp CHÍNH XÁC với đúng 1 tên
+trong danh sách ngành hợp lệ được liệt kê bên dưới (không tự đặt tên khác, không viết tắt).
+Nếu 1 ngành trên trang không khớp được với danh sách này, bỏ qua ngành đó (không bịa thêm
+ngành lạ).
+
+Không suy đoán/bịa số liệu — chỉ điền đúng những gì đọc được trên trang/ảnh.
