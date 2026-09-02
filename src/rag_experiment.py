@@ -1,23 +1,31 @@
-"""Preliminary experiment: compares 3 retrieval systems on exactly the "hard"
-applicability-dependent QA slices (cohort/major/time) — see docs/rag-design.md for the
-full related-work survey + the proposed technique's design (Dual-Axis
-Applicability-Constrained Retrieval).
+"""Experiment: compares 5 retrieval systems on the "hard" applicability-dependent QA
+slices (cohort/major/time) plus a control slice — see docs/rag-design.md for the full
+related-work survey + the proposed technique's design (Dual-Axis Applicability-
+Constrained Retrieval).
 
-3 systems compared (per the finalized design):
+5 systems compared (per the finalized design, docs/rag-design.md#4-5):
   B0 — Flat RAG: dense retrieval (cosine similarity) over ALL Clauses as flat text, no
        graph structure used.
-  B1 — Graph-aware, NO applicability filter: expands the candidate set by following
-       AmendmentEvent edges (adds related old/new versions) but applies NO hard
-       constraint to exclude the wrong version — treats these edges as a pure expansion
-       signal.
-  Proposed — B1 + hard filtering on both axes (temporal via AmendmentEvent, major via
-       content/the APPLIES_TO_MAJOR edge) BEFORE semantic ranking, with a "comparison
-       mode" (skips the temporal filter when the query's intent is an old-vs-new
-       comparison).
+  B1 — Graph-aware, NO applicability filter (= ablation A0): expands the candidate set
+       by following AmendmentEvent edges (adds related old/new versions) but applies NO
+       hard constraint to exclude the wrong version — treats these edges as a pure
+       expansion signal.
+  A1 — B1 + temporal filter only (a plain replaces/repeals/amends supersession).
+  A2 — B1 + cohort/major filter only (major-content matching + the
+       supersedes_for_cohort cohort-boundary case).
+  Proposed (= A3) — B1 + both filters together, with a "comparison mode" (skips the
+       temporal filter when the query's intent is an old-vs-new comparison).
+
+Optionally also runs the Synthesizer+Auditor generation stage (pipeline step 5,
+docs/rag-design.md#6) on B0/B1/Proposed for the control slice: an LLM synthesizes a
+final answer from each system's retrieved context, and a second LLM judges it for
+faithfulness and relevancy — a RAGAS-style secondary metric layered on top of the
+primary citation-match metric.
 
 Usage:
-    python src/rag_experiment.py                # run all 4 slices + the control slice
-    python src/rag_experiment.py --k 5           # change top-k (default 5)
+    python src/rag_experiment.py                     # run all 5 slices, all 5 systems
+    python src/rag_experiment.py --k 5                # change top-k (default 5)
+    python src/rag_experiment.py --with-generation    # also run Synthesizer+Auditor
 
 Output: prints a results table to stdout + saves detailed results to
 results/rag_experiment_<timestamp>.json (not committed — see README).
@@ -25,7 +33,9 @@ results/rag_experiment_<timestamp>.json (not committed — see README).
 Embeddings: openai/text-embedding-3-small via OpenRouter (the same API key used
 throughout the project — /embeddings doesn't appear in /models but the endpoint does
 work, directly verified). Embedding results are cached by content hash to
-results/.embed_cache.json so a re-run doesn't cost anything a second time.
+results/.embed_cache.json so a re-run doesn't cost anything a second time. The
+Synthesizer/Auditor stage is cached the same way, to results/.synth_cache.json and
+results/.audit_cache.json.
 """
 
 import argparse
@@ -48,6 +58,11 @@ QA_DIR = REPO_ROOT / "data" / "qa"
 RESULTS_DIR = REPO_ROOT / "results"
 EMBED_CACHE_PATH = RESULTS_DIR / ".embed_cache.json"
 SIGNAL_CACHE_PATH = RESULTS_DIR / ".signal_cache.json"
+SYNTH_CACHE_PATH = RESULTS_DIR / ".synth_cache.json"
+AUDIT_CACHE_PATH = RESULTS_DIR / ".audit_cache.json"
+
+GENERATION_SLICE = "control_single_hop_plain"
+GENERATION_SYSTEMS = ["B0_flat", "B1_graph_nofilter", "Proposed_dualaxis"]
 
 load_dotenv(REPO_ROOT / ".env")
 API_KEY = os.environ["OPENROUTER_API_KEY"]
@@ -282,26 +297,45 @@ def normalize(s):
     return s
 
 
+_MAJOR_CONNECTOR = re.compile(r"\s+(?:và|va|and)\s+|\s*[,&]\s*", re.IGNORECASE)
+
+
+def split_target_majors(target_major):
+    """A comparison question can name several majors at once (e.g. 'Ngôn ngữ Nhật và
+    Nhật Bản học') — the resolver returns that as one string, but a single clause is
+    only ever about one major, so matching the WHOLE compound string against a clause's
+    content or major_text would almost never succeed (no clause mentions two majors
+    joined by "và" in a row). Splits on common Vietnamese/English connectors so each
+    named major can be checked independently; a plain single-major string comes back
+    as a 1-element list unchanged."""
+    if not target_major:
+        return []
+    return [p.strip() for p in _MAJOR_CONNECTOR.split(target_major) if p.strip()]
+
+
 def major_mismatch(candidate_major_text, target_major, candidate_content=""):
     """True = excludes the candidate. major_text is usually only tagged with the
     BROADER major name (limited to majors.MAJOR_NAMES via the APPLIES_TO_MAJOR edge),
     while the question/an AmendmentEvent's target_scope often mentions a more specific
     SPECIALIZATION (e.g. 'Nhật Bản học' is a specialization under 'Đông phương học' —
     not in MAJOR_NAMES, so the edge can only be tagged with the broader major). So this
-    ONLY concludes a mismatch when target_major matches NEITHER major_text NOR appears
-    in the clause's content — avoids wrongly excluding cases where the specialization is
-    narrower than the major name on the edge."""
-    if not target_major:
+    ONLY concludes a mismatch when NONE of the target majors (see split_target_majors)
+    matches major_text or appears in the clause's content — avoids wrongly excluding
+    cases where the specialization is narrower than the major name on the edge, and
+    avoids wrongly excluding one side of a two-major comparison question."""
+    targets = split_target_majors(target_major)
+    if not targets:
         return False
-    tm = normalize(target_major)
-    if candidate_major_text:
-        parts = [normalize(p) for p in re.split(r"[—,()\-]", candidate_major_text)]
-        parts = [p for p in parts if len(p) >= 3]
-        for p in parts:
-            if tm == p or tm in p or p in tm:
-                return False
-    if candidate_content and tm in normalize(candidate_content):
-        return False
+    for target in targets:
+        tm = normalize(target)
+        if candidate_major_text:
+            parts = [normalize(p) for p in re.split(r"[—,()\-]", candidate_major_text)]
+            parts = [p for p in parts if len(p) >= 3]
+            for p in parts:
+                if tm == p or tm in p or p in tm:
+                    return False
+        if candidate_content and tm in normalize(candidate_content):
+            return False
     if not candidate_major_text:
         return False  # this clause's major couldn't be determined -> not enough grounds to exclude
     return True
@@ -322,20 +356,47 @@ def scope_matches(target_scope, article, major_text):
     return False
 
 
-def event_makes_old_invalid(event, cohort_year):
-    action = event["action"]
-    if action in ("replaces", "repeals", "amends"):
-        return True
-    if action == "supersedes_for_cohort":
-        if cohort_year is None:
-            return True  # no specific cohort stated -> treat as asking about the current/latest version
-        f, u = event["src_applies_from_year"], event["src_applies_until_year"]
-        if f is not None and cohort_year >= f:
-            return True
-        if u is not None and cohort_year <= u:
-            return True
+def event_makes_old_invalid_temporal(event):
+    """The temporal axis in isolation (used by the A1 ablation, docs/rag-design.md#5): a
+    full 'replaces'/'repeals'/'amends' event always invalidates the old candidate,
+    regardless of cohort — there's nothing ambiguous about a plain supersession. Ignores
+    'supersedes_for_cohort' entirely; that action is the cohort axis's concern, not the
+    temporal axis's (see event_makes_old_invalid_cohort)."""
+    return event["action"] in ("replaces", "repeals", "amends")
+
+
+def event_makes_old_invalid_cohort(event, cohort_year):
+    """The cohort axis in isolation (used by the A2 ablation, docs/rag-design.md#5): only
+    a 'supersedes_for_cohort' event is this axis's concern; a plain 'replaces'/'repeals'/
+    'amends' event is the temporal axis's (see event_makes_old_invalid_temporal).
+
+    When the question doesn't state a cohort, it's genuinely ambiguous whether "current"
+    means the newest cohort or whether the asker means a document they've already named
+    some other way (e.g. "trong Quyết định 730/QĐ-ĐNT..."). This function is only ever
+    consulted for intent != "compare" (see retrieve_filtered), so it can't rely on
+    comparison mode to cover this case. Per the design's ambiguity-surfacing principle
+    (rag-design.md §3.3), the safer default here is to NOT invalidate the old candidate
+    when the cohort is unstated, rather than silently guessing "current" — both versions
+    stay in the pool and the ranking decides, instead of one being force-excluded on a
+    guess found 2026-09-02 to be wrong often enough to matter (e.g. a question
+    enumerating a document's own content by name, with no cohort framing at all)."""
+    if event["action"] != "supersedes_for_cohort":
         return False
+    if cohort_year is None:
+        return False
+    f, u = event["src_applies_from_year"], event["src_applies_until_year"]
+    if f is not None and cohort_year >= f:
+        return True
+    if u is not None and cohort_year <= u:
+        return True
     return False
+
+
+def event_makes_old_invalid(event, cohort_year):
+    """Both axes combined (used by the full/A3 proposed system) — see
+    event_makes_old_invalid_temporal and event_makes_old_invalid_cohort for what each
+    axis covers individually."""
+    return event_makes_old_invalid_temporal(event) or event_makes_old_invalid_cohort(event, cohort_year)
 
 
 # ---------------------------------------------------------------------------
@@ -413,23 +474,32 @@ def retrieve_b1(query_vec, all_chunks, events_by_target, chunk_by_key, chunks_by
     return semantic_rank(query_vec, pool, k)
 
 
-def major_positive_match(candidate_major_text, target_major, candidate_content=""):
-    """Confirms (not just "doesn't rule out") that this Clause is genuinely about
-    target_major — used to PROACTIVELY search for more candidates in documents already
-    in the pool, something pure semantic retrieval often misses: many '1 row = 1 major'
-    clauses (the graduation-requirement document family) read very similarly (differing
-    only in major name + a few numbers), so embeddings easily rank the wrong major's
-    row above the correct one."""
-    if not target_major:
+def major_positive_match(candidate_major_text, target_major):
+    """Confirms (not just "doesn't rule out") that this Clause is genuinely about one of
+    the target majors (see split_target_majors — target_major may name more than one,
+    e.g. a comparison question) — used to PROACTIVELY search for more candidates in
+    documents already in the pool, something pure semantic retrieval often misses: many
+    '1 row = 1 major' clauses (the graduation-requirement document family) read very
+    similarly (differing only in major name + a few numbers), so embeddings easily rank
+    the wrong major's row above the correct one.
+
+    Deliberately does NOT fall back to a raw content-substring check the way
+    major_mismatch does: this function actively promotes and boosts a candidate as
+    "confirmed" (see confirmed_rank), so a false positive here is far more costly than
+    one in major_mismatch, which only avoids excluding something. A short/common major
+    name like "Công nghệ thông tin" can appear incidentally in an unrelated clause's
+    prose (found 2026-09-02: a general education-law clause discussing IT in passing
+    got wrongly "confirmed" and outranked the real per-major answer) — candidate_major_text
+    is already reliably populated for the table-row case this function targets (every
+    row starts with "Ngành: X."), so nothing legitimate is lost by requiring it."""
+    if not candidate_major_text:
         return False
-    tm = normalize(target_major)
-    if candidate_major_text:
+    for target in split_target_majors(target_major):
+        tm = normalize(target)
         for p in re.split(r"[—,()\-]", candidate_major_text):
             p = normalize(p)
             if len(p) >= 3 and (tm == p or tm in p or p in tm):
                 return True
-    if candidate_content and tm in normalize(candidate_content):
-        return True
     return False
 
 
@@ -457,34 +527,47 @@ def confirmed_rank(query_vec, pool, confirmed_ids, k):
     return [c for c, _ in scored[:k]]
 
 
-def retrieve_proposed(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
+def retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k,
+                       use_temporal=True, use_cohort=True, use_major=True):
+    """Generalized dual-axis retrieval, shared by the full proposed system (A3, both
+    axes on) and the single-axis ablations A1 (use_cohort=use_major=False — temporal
+    only) and A2 (use_temporal=False — cohort/major only), see docs/rag-design.md#5.
+    The 3 flags gate: which half of the supersession check applies (temporal vs.
+    cohort-boundary, see event_makes_old_invalid_temporal/_cohort), whether major
+    filtering (major_mismatch) applies, and whether the proactive major-match candidate
+    boost runs (a major-axis behavior, gated together with use_major)."""
     seed = semantic_rank(query_vec, all_chunks, POOL_N)
     pool_list, confirmed_ids = graph_expand(query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc)
     pool = {c["id"]: c for c in pool_list}
     intent = signals["intent"]
     target_major = signals["target_major"]
     target_year = signals["target_cohort_year"]
-    if target_major:
+    if use_major and target_major:
         # Already know EXACTLY which major to look for (from the resolver) -> proactively
         # re-scans documents already in the pool to add the right Clause for that major,
         # instead of relying only on semantic ranking to surface it in the initial top-N.
         # This is also a form of "structural confirmation".
         for doc_id in {c["doc_id"] for c in pool.values()}:
             for c in chunks_by_doc.get(doc_id, []):
-                if c["id"] not in pool and major_positive_match(c["major_text"], target_major, c["content"]):
+                if c["id"] not in pool and major_positive_match(c["major_text"], target_major):
                     pool[c["id"]] = c
                     confirmed_ids.add(c["id"])
     pool = list(pool.values())
     filtered = []
     for c in pool:
-        if major_mismatch(c["major_text"], target_major, c["content"]):
+        if use_major and major_mismatch(c["major_text"], target_major, c["content"]):
             continue
         if intent != "compare":
             superseded = False
             for e in events_by_target.get(c["doc_id"], []):
                 if e["origin"] != "self_declared":
                     continue  # see the note in graph_expand — the 'footnote' direction is reversed
-                if scope_matches(e["target_scope"], c["article"], c["major_text"]) and event_makes_old_invalid(e, target_year):
+                if not scope_matches(e["target_scope"], c["article"], c["major_text"]):
+                    continue
+                if use_temporal and event_makes_old_invalid_temporal(e):
+                    superseded = True
+                    break
+                if use_cohort and event_makes_old_invalid_cohort(e, target_year):
                     superseded = True
                     break
             if superseded:
@@ -493,6 +576,20 @@ def retrieve_proposed(query_vec, signals, all_chunks, events_by_target, chunk_by
     if not filtered:  # safety net: filtering emptied the pool -> fall back to the unfiltered pool instead of returning nothing
         filtered = pool
     return confirmed_rank(query_vec, filtered, confirmed_ids, k)
+
+
+def retrieve_proposed(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
+    return retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k)
+
+
+def retrieve_a1_temporal_only(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
+    return retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k,
+                              use_cohort=False, use_major=False)
+
+
+def retrieve_a2_cohort_major_only(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
+    return retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k,
+                              use_temporal=False)
 
 
 # ---------------------------------------------------------------------------
@@ -514,20 +611,42 @@ def eval_item(retrieved, item):
     return {"all_hit": all(hits), "recall": sum(hits) / len(hits)}
 
 
+SYSTEM_NAMES = ["B0_flat", "B1_graph_nofilter", "A1_temporal_only", "A2_cohort_major_only", "Proposed_dualaxis"]
+
+
+def strip_embedding(c):
+    return {k: v for k, v in c.items() if k != "embedding"}
+
+
 def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, signals_map, k):
-    systems = {"B0_flat": [], "B1_graph_nofilter": [], "Proposed_dualaxis": []}
+    """Runs all 5 systems from SYSTEM_NAMES (B0/B1 baselines, A1/A2 single-axis
+    ablations, Proposed = A3 = both axes — see docs/rag-design.md#4-5) on one slice of
+    QA items. Also returns each system's raw retrieved chunks per item
+    (_retrieved_by_system, embeddings stripped) so the caller can feed them into the
+    optional Synthesizer+Auditor generation stage (run_generation_eval) without
+    re-running retrieval — this key is internal and excluded before the results JSON is
+    written (embeddings aside, it would otherwise bloat the file with duplicated
+    context text)."""
+    systems = {n: [] for n in SYSTEM_NAMES}
     detail = []
+    retrieved_by_system = {n: {} for n in SYSTEM_NAMES}
     for it in items:
         q_vec = it["_qvec"]
-        r_b0 = retrieve_b0(q_vec, all_chunks, k)
-        r_b1 = retrieve_b1(q_vec, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k)
-        r_pr = retrieve_proposed(q_vec, signals_map[it["id"]], all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k)
-        e_b0, e_b1, e_pr = eval_item(r_b0, it), eval_item(r_b1, it), eval_item(r_pr, it)
-        systems["B0_flat"].append(e_b0)
-        systems["B1_graph_nofilter"].append(e_b1)
-        systems["Proposed_dualaxis"].append(e_pr)
-        detail.append({"id": it["id"], "question": it["question"], "signals": signals_map[it["id"]],
-                        "B0_flat": e_b0, "B1_graph_nofilter": e_b1, "Proposed_dualaxis": e_pr})
+        sig = signals_map[it["id"]]
+        retrieved = {
+            "B0_flat": retrieve_b0(q_vec, all_chunks, k),
+            "B1_graph_nofilter": retrieve_b1(q_vec, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
+            "A1_temporal_only": retrieve_a1_temporal_only(q_vec, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
+            "A2_cohort_major_only": retrieve_a2_cohort_major_only(q_vec, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
+            "Proposed_dualaxis": retrieve_proposed(q_vec, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
+        }
+        evals = {n: eval_item(r, it) for n, r in retrieved.items()}
+        item_detail = {"id": it["id"], "question": it["question"], "signals": sig}
+        for n in SYSTEM_NAMES:
+            systems[n].append(evals[n])
+            retrieved_by_system[n][it["id"]] = [strip_embedding(c) for c in retrieved[n]]
+            item_detail[n] = evals[n]
+        detail.append(item_detail)
     summary = {}
     for sys_name, results in systems.items():
         n = len(results)
@@ -535,7 +654,145 @@ def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_b
             "all_sources_hit@k": sum(r["all_hit"] for r in results) / n,
             "mean_recall@k": sum(r["recall"] for r in results) / n,
         }
-    return {"n": len(items), "summary": summary, "detail": detail}
+    return {"n": len(items), "summary": summary, "detail": detail, "_retrieved_by_system": retrieved_by_system}
+
+
+# ---------------------------------------------------------------------------
+# Generation: Synthesizer + Auditor (docs/rag-design.md, pipeline step 5 / §6)
+# ---------------------------------------------------------------------------
+
+def format_context(retrieved):
+    return "\n".join(f"[{c['doc_id']} Điều {c['article']} Khoản {c['clause']}] {c['content']}" for c in retrieved)
+
+
+SYNTH_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answers": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "item_id": {"type": "string"},
+                    "answer": {"type": "string", "description": "Câu trả lời ngắn gọn, chỉ dựa vào đúng đoạn trích nguồn được cung cấp cho item_id này."},
+                },
+                "required": ["item_id", "answer"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["answers"],
+    "additionalProperties": False,
+}
+
+SYNTH_PROMPT = """Bạn là trợ lý học vụ trả lời câu hỏi cho sinh viên đại học. Với MỖI câu hỏi dưới đây, viết 1 câu trả lời ngắn gọn, chính xác, CHỈ dựa vào đúng các đoạn trích nguồn đi kèm câu đó (không dùng kiến thức ngoài, không trộn nguồn của câu khác). Nếu đoạn trích không đủ để trả lời chắc chắn, hãy nói rõ điều đó thay vì đoán. Trả lời cho ĐỦ và ĐÚNG THỨ TỰ item_id được liệt kê.
+
+DANH SÁCH CÂU HỎI + NGUỒN:
+{batch_text}
+"""
+
+AUDIT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "audits": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "item_id": {"type": "string"},
+                    "faithful": {"type": "boolean", "description": "true nếu MỌI thông tin trong câu trả lời đều có căn cứ trong đoạn trích nguồn của chính câu đó, không suy diễn/bịa thêm."},
+                    "relevancy": {"type": "integer", "description": "1-5, câu trả lời có giải quyết đúng và đủ trọng tâm câu hỏi hay không (5 = đúng và đủ hoàn toàn, 1 = lạc đề/không trả lời được)."},
+                    "reason": {"type": "string", "description": "1 câu giải thích ngắn gọn"},
+                },
+                "required": ["item_id", "faithful", "relevancy", "reason"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["audits"],
+    "additionalProperties": False,
+}
+
+AUDIT_PROMPT = """Bạn là giám khảo đánh giá chất lượng câu trả lời do hệ thống RAG sinh ra, chỉ dựa vào đúng các đoạn trích nguồn được cung cấp cho từng câu (không dùng kiến thức ngoài để chấm). Với MỖI câu dưới đây, chấm 2 tiêu chí: faithful (đúng/sai câu trả lời có bịa thêm thông tin ngoài nguồn không) và relevancy (1-5, mức độ trả lời đúng trọng tâm câu hỏi). Chấm ĐỘC LẬP từng câu theo ĐÚNG đoạn trích nguồn của câu đó. Trả lời cho ĐỦ và ĐÚNG THỨ TỰ item_id được liệt kê.
+
+DANH SÁCH CÂU CẦN CHẤM:
+{batch_text}
+"""
+
+
+def synthesize_batch(items_with_context, cache):
+    """items_with_context: list of (item, retrieved_chunks). Runs the Synthesizer stage
+    (pipeline step 5) — a Vietnamese answer grounded ONLY in that item's own retrieved
+    context, so generation quality reflects that system's retrieval quality. Cached by
+    hash(item id + retrieved chunk ids), so a re-run only re-queries items whose actual
+    retrieved context changed."""
+    def key_of(it, retrieved):
+        return _hash(it["id"] + "|" + ",".join(c["id"] for c in retrieved))
+
+    to_query = [(it, retrieved, key_of(it, retrieved)) for it, retrieved in items_with_context if key_of(it, retrieved) not in cache]
+    for start in range(0, len(to_query), SIGNAL_BATCH):
+        batch = to_query[start : start + SIGNAL_BATCH]
+        batch_text = "\n\n".join(
+            f"- item_id: {it['id']}\n  Câu hỏi: {it['question']}\n  Nguồn:\n{format_context(retrieved)}"
+            for it, retrieved, _ in batch
+        )
+        parsed, cost = call_llm_json(CHAT_MODEL, SYNTH_PROMPT.format(batch_text=batch_text), "answers", SYNTH_SCHEMA)
+        by_id = {a["item_id"]: a["answer"] for a in parsed["answers"]}
+        for it, retrieved, key in batch:
+            cache[key] = by_id.get(it["id"], "")
+        print(f"    synthesize {min(start + SIGNAL_BATCH, len(to_query))}/{len(to_query)} (${cost:.4f})")
+    return {it["id"]: cache[key_of(it, retrieved)] for it, retrieved in items_with_context}
+
+
+def audit_batch(items_with_context_and_answer, cache):
+    """The Auditor stage: an independent LLM judge scores each Synthesizer answer for
+    faithfulness (grounded in its own retrieved context, no hallucination) and
+    relevancy (actually addresses the question) — the RAGAS-style secondary metric from
+    docs/rag-design.md#6, approximated with an LLM judge rather than the ragas library
+    itself, consistent with the judge-based approach already used for dataset
+    verification (see verify_qa.py). Context precision/recall, the other 2 RAGAS-style
+    metrics named in that section, are already covered by this file's deterministic
+    citation-match metric (mean_recall@k / all_sources_hit@k, see eval_item) — they
+    don't need a second, less reliable LLM judgment on top."""
+    def key_of(it, retrieved, answer):
+        return _hash(it["id"] + "|" + answer + "|" + ",".join(c["id"] for c in retrieved))
+
+    to_query = [(it, retrieved, answer, key_of(it, retrieved, answer))
+                for it, retrieved, answer in items_with_context_and_answer if key_of(it, retrieved, answer) not in cache]
+    for start in range(0, len(to_query), SIGNAL_BATCH):
+        batch = to_query[start : start + SIGNAL_BATCH]
+        batch_text = "\n\n".join(
+            f"- item_id: {it['id']}\n  Câu hỏi: {it['question']}\n  Nguồn:\n{format_context(retrieved)}\n  Câu trả lời cần chấm: {answer}"
+            for it, retrieved, answer, _ in batch
+        )
+        parsed, cost = call_llm_json(CHAT_MODEL, AUDIT_PROMPT.format(batch_text=batch_text), "audits", AUDIT_SCHEMA)
+        by_id = {a["item_id"]: a for a in parsed["audits"]}
+        for it, retrieved, answer, key in batch:
+            cache[key] = by_id.get(it["id"], {"faithful": False, "relevancy": 1, "reason": "no response"})
+        print(f"    audit {min(start + SIGNAL_BATCH, len(to_query))}/{len(to_query)} (${cost:.4f})")
+    return {it["id"]: cache[key_of(it, retrieved, answer)] for it, retrieved, answer in items_with_context_and_answer}
+
+
+def run_generation_eval(items, retrieved_by_system, system_names, synth_cache, audit_cache):
+    """Runs Synthesizer + Auditor on top of each named system's already-computed
+    retrieval output, for one slice of items. Returns {system_name: {"faithful_rate":
+    float, "mean_relevancy": float}} — whether better retrieval (per this file's
+    primary citation-match metric) also translates into better final-answer quality,
+    not just better raw context."""
+    gen_summary = {}
+    for sys_name in system_names:
+        items_with_context = [(it, retrieved_by_system[sys_name][it["id"]]) for it in items]
+        print(f"  [{sys_name}] Synthesizer...")
+        answers = synthesize_batch(items_with_context, synth_cache)
+        items_with_context_and_answer = [(it, retrieved_by_system[sys_name][it["id"]], answers[it["id"]]) for it in items]
+        print(f"  [{sys_name}] Auditor...")
+        audits = audit_batch(items_with_context_and_answer, audit_cache)
+        n = len(items)
+        gen_summary[sys_name] = {
+            "faithful_rate": sum(1 for a in audits.values() if a["faithful"]) / n,
+            "mean_relevancy": sum(a["relevancy"] for a in audits.values()) / n,
+        }
+    return gen_summary
 
 
 # ---------------------------------------------------------------------------
@@ -593,11 +850,15 @@ def build_subsets(qa_items, fully_repealed_docs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=K_DEFAULT)
+    ap.add_argument("--with-generation", action="store_true",
+                     help=f"also run the Synthesizer+Auditor generation stage on the {GENERATION_SLICE} slice for {GENERATION_SYSTEMS} (extra LLM cost)")
     args = ap.parse_args()
 
     RESULTS_DIR.mkdir(exist_ok=True)
     embed_cache = load_cache(EMBED_CACHE_PATH)
     signal_cache = load_cache(SIGNAL_CACHE_PATH)
+    synth_cache = load_cache(SYNTH_CACHE_PATH)
+    audit_cache = load_cache(AUDIT_CACHE_PATH)
 
     print("Nạp dữ liệu từ Neo4j...")
     driver = get_driver()
@@ -653,12 +914,30 @@ def main():
             print(f"  {sys_name:22s}  all_sources_hit@{args.k}={m['all_sources_hit@k']*100:5.1f}%   mean_recall@{args.k}={m['mean_recall@k']*100:5.1f}%")
         print()
 
+    if args.with_generation and results.get(GENERATION_SLICE):
+        print(f"Chạy Synthesizer + Auditor trên slice '{GENERATION_SLICE}'...\n")
+        gen_res = results[GENERATION_SLICE]
+        gen_summary = run_generation_eval(
+            subsets[GENERATION_SLICE], gen_res["_retrieved_by_system"], GENERATION_SYSTEMS, synth_cache, audit_cache,
+        )
+        save_cache(SYNTH_CACHE_PATH, synth_cache)
+        save_cache(AUDIT_CACHE_PATH, audit_cache)
+        gen_res["generation"] = gen_summary
+        print(f"=== {GENERATION_SLICE} — generation quality (Synthesizer+Auditor) ===")
+        for sys_name, m in gen_summary.items():
+            print(f"  {sys_name:22s}  faithful_rate={m['faithful_rate']*100:5.1f}%   mean_relevancy={m['mean_relevancy']:.2f}/5")
+        print()
+
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out_path = RESULTS_DIR / f"rag_experiment_{ts}.json"
+    results_for_json = {
+        name: {k: v for k, v in res.items() if k != "_retrieved_by_system"}
+        for name, res in results.items()
+    }
     out_path.write_text(json.dumps({
         "k": args.k, "embed_model": EMBED_MODEL,
         "fully_repealed_docs_excluded_from_gold": sorted(fully_repealed_docs),
-        "results": results,
+        "results": results_for_json,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Đã lưu kết quả chi tiết: {out_path}")
 

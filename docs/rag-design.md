@@ -184,7 +184,12 @@ Evaluated against slices of the approved QA set, drawn along `hop_type` (see
 - **Secondary, RAGAS-style**: faithfulness, answer relevancy, context precision/recall —
   applied to the remaining single-hop, non-applicability-dependent items, where the
   applicability failure mode this project is specifically studying doesn't apply and an
-  LLM judge is less likely to be systematically fooled.
+  LLM judge is less likely to be systematically fooled. Faithfulness and answer
+  relevancy are LLM-judged (an Auditor call scoring a Synthesizer-generated answer
+  against its own retrieved context); context precision/recall reuse the primary
+  citation-match metric above rather than a second, less reliable LLM judgment, since
+  that metric already answers the same question (did the retrieved context contain the
+  correct source) deterministically.
 - **A citation-match evaluation is only as fair as its gold citations stay current.**
   Because the benchmark and the corpus both grow incrementally, a gold citation that was
   correct when an item was generated can go stale if a later-ingested document fully
@@ -197,10 +202,10 @@ Evaluated against slices of the approved QA set, drawn along `hop_type` (see
 
 ## 7. Implementation notes
 
-`src/rag_experiment.py` implements B0, B1, and the proposed system's candidate
-selection + filtering logic (steps 1–4 above), evaluated by the primary citation-match
-metric from §6; it does not yet include the synthesizer/auditor generation stage in
-step 5. Notable implementation choices, and their limitations:
+`src/rag_experiment.py` implements B0, B1, the A1/A2 single-axis ablations, the proposed
+system's candidate selection + filtering logic (steps 1–4 above), and an optional
+Synthesizer+Auditor generation stage (step 5) evaluated by the secondary RAGAS-style
+metric from §6. Notable implementation choices, and their limitations:
 
 - **Chunking**: one chunk per `Clause` node (its own content plus any child `Point`
   content concatenated in). This matches the citation granularity most QA items use.
@@ -211,11 +216,21 @@ step 5. Notable implementation choices, and their limitations:
 - **Major-scope signal**: `APPLIES_TO_MAJOR` edges now cover both explicit exceptions
   *and* the "one table row = one major" structure most of this project's compound
   applicability cases actually use — the detection pass originally only looked for the
-  former. The experiment script still keeps a lightweight content-pattern fallback
-  (matching a major name against the clause's own text) as a second signal, since a
-  handful of clauses cite a narrower sub-major (e.g. a named track under a broader major)
-  that the graph edge, constrained to the canonical major list, can only represent at the
-  broader level.
+  former. A question can itself name more than one major at once (a comparison
+  question asking about two programs together); the resolver's extracted target is
+  split into individual majors before being checked against any single clause, since
+  no one clause is ever about more than one major.
+- **Asymmetric permissiveness in major matching.** The system uses two different
+  checks depending on direction: a *don't wrongly exclude* check, used to avoid
+  dropping a candidate from the pool, can safely stay permissive — including a
+  lightweight content-pattern fallback (matching a major name loosely against the
+  clause's own text) for the handful of clauses that cite a narrower sub-major a
+  canonical-list graph edge can't represent. A *actively confirm* check, used to boost
+  a candidate as structurally verified (see the boosting note below), is held to a
+  stricter standard with no content-pattern fallback — a false positive there directly
+  pollutes the top of the ranking, which is a materially worse failure than the
+  permissive check's false negative (a slightly diluted, but not wrong, candidate
+  pool).
 - **Comparison-mode / cohort / major detection**: done with a single LLM call per
   question rather than hand-written rules, since the target cohort/major is stated in
   natural language in the question and varies too much in phrasing for a fixed pattern
@@ -228,6 +243,24 @@ step 5. Notable implementation choices, and their limitations:
   scratch. Graph expansion handles this by re-running semantic ranking scoped to just
   the replacement document, rather than following a specific clause-to-clause edge as
   it does for a granular amendment.
+- **How the A1/A2 ablation axes map to `AmendmentEvent.action`.** The temporal filter
+  (A1) counts only a plain, unconditional supersession (`replaces`/`repeals`/`amends`).
+  The cohort/major filter (A2) counts major-content matching plus the cohort-boundary
+  case (`supersedes_for_cohort`) — this action is kept on the cohort side of the split
+  rather than the temporal one because resolving it correctly requires the cohort
+  signal (see the ambiguity-surfacing note below); a plain temporal check has no way to
+  decide it on its own. One practical consequence: a QA slice whose underlying
+  amendment evidence is entirely `supersedes_for_cohort`-typed gets its improvement
+  entirely from A2, with A1 contributing nothing extra on top — the two axes are only
+  additive when a slice's evidence is a genuine mix of both action families.
+- **Cohort ambiguity at the filtering step realizes §3.3.** A `supersedes_for_cohort`
+  amendment event only invalidates the old candidate for cohorts the new document
+  actually covers; when the question states no cohort at all, the filter cannot tell
+  whether "current" is the intended reading or whether the asker means a document
+  they've already identified some other way. Rather than defaulting to "current" and
+  silently dropping the old candidate, the filter keeps both versions in the pool and
+  lets ranking decide — the same principle as §3.3, applied one step earlier, at
+  candidate selection rather than at answer construction.
 - **Structurally-derived candidates are boosted, not strictly ranked above semantic
   matches.** A candidate reached through the graph (a matched amendment target, an
   explicitly major-tagged row) is more trustworthy per query than one found by
