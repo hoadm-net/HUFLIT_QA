@@ -1,0 +1,667 @@
+"""Preliminary experiment: compares 3 retrieval systems on exactly the "hard"
+applicability-dependent QA slices (cohort/major/time) — see docs/rag-design.md for the
+full related-work survey + the proposed technique's design (Dual-Axis
+Applicability-Constrained Retrieval).
+
+3 systems compared (per the finalized design):
+  B0 — Flat RAG: dense retrieval (cosine similarity) over ALL Clauses as flat text, no
+       graph structure used.
+  B1 — Graph-aware, NO applicability filter: expands the candidate set by following
+       AmendmentEvent edges (adds related old/new versions) but applies NO hard
+       constraint to exclude the wrong version — treats these edges as a pure expansion
+       signal.
+  Proposed — B1 + hard filtering on both axes (temporal via AmendmentEvent, major via
+       content/the APPLIES_TO_MAJOR edge) BEFORE semantic ranking, with a "comparison
+       mode" (skips the temporal filter when the query's intent is an old-vs-new
+       comparison).
+
+Usage:
+    python src/rag_experiment.py                # run all 4 slices + the control slice
+    python src/rag_experiment.py --k 5           # change top-k (default 5)
+
+Output: prints a results table to stdout + saves detailed results to
+results/rag_experiment_<timestamp>.json (not committed — see README).
+
+Embeddings: openai/text-embedding-3-small via OpenRouter (the same API key used
+throughout the project — /embeddings doesn't appear in /models but the endpoint does
+work, directly verified). Embedding results are cached by content hash to
+results/.embed_cache.json so a re-run doesn't cost anything a second time.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import unicodedata
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import requests
+from dotenv import load_dotenv
+from neo4j import GraphDatabase
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+QA_DIR = REPO_ROOT / "data" / "qa"
+RESULTS_DIR = REPO_ROOT / "results"
+EMBED_CACHE_PATH = RESULTS_DIR / ".embed_cache.json"
+SIGNAL_CACHE_PATH = RESULTS_DIR / ".signal_cache.json"
+
+load_dotenv(REPO_ROOT / ".env")
+API_KEY = os.environ["OPENROUTER_API_KEY"]
+CHAT_MODEL = os.environ["OPENROUTER_MODEL"]
+EMBED_MODEL = "openai/text-embedding-3-small"
+
+K_DEFAULT = 5
+POOL_N = 20  # kích thước tập ứng viên ngữ nghĩa ban đầu, trước khi mở rộng/lọc đồ thị
+EMBED_BATCH = 96
+SIGNAL_BATCH = 15
+
+
+# ---------------------------------------------------------------------------
+# Load data from Neo4j
+# ---------------------------------------------------------------------------
+
+def get_driver():
+    return GraphDatabase.driver(
+        os.environ["NEO4J_URI"],
+        auth=(os.environ["NEO4J_USERNAME"], os.environ["NEO4J_PASSWORD"]),
+    )
+
+
+MAJOR_PATTERN = re.compile(r"Ngành:\s*([^.]+)\.")
+
+
+def extract_major_fallback(content):
+    m = MAJOR_PATTERN.match(content or "")
+    return m.group(1).strip() if m else None
+
+
+def load_chunks(driver, database):
+    """1 chunk = 1 Clause (the clause's content + all child Points merged in). major_text
+    prefers the APPLIES_TO_MAJOR edge if present, and falls back to matching the
+    'Ngành: X.' pattern in content otherwise — mainly needed for a narrower
+    specialization within a major (e.g. a language track) that the edge can only
+    represent at the broader major level, since it's constrained to the canonical
+    major list (see docs/architecture.md, "Applicability & scope detection")."""
+    query = """
+    MATCH (d:Document)-[:HAS_ARTICLE]->(a:Article)-[:HAS_CLAUSE]->(c:Clause)
+    OPTIONAL MATCH (c)-[:HAS_POINT]->(p:Point)
+    OPTIONAL MATCH (c)-[:APPLIES_TO_MAJOR]->(m:Major)
+    WITH d, a, c, collect(DISTINCT p.content) AS point_texts, collect(DISTINCT m.name) AS edge_majors
+    RETURN d.id AS doc_id, a.number AS article, a.number_suffix AS number_suffix,
+           c.number AS clause, c.content AS content, point_texts, edge_majors,
+           c.applies_from_year AS applies_from_year, c.applies_until_year AS applies_until_year
+    """
+    chunks = []
+    with driver.session(database=database) as s:
+        for r in s.run(query):
+            content = r["content"] or ""
+            points = [p for p in r["point_texts"] if p]
+            full_text = content if not points else content + "\n" + "\n".join(points)
+            edge_majors = [m for m in r["edge_majors"] if m]
+            major_text = "; ".join(edge_majors) if edge_majors else extract_major_fallback(content)
+            chunks.append({
+                "id": f"{r['doc_id']}#{r['article']}#{r['clause']}",
+                "doc_id": r["doc_id"],
+                "article": r["article"],
+                "clause": r["clause"],
+                "content": full_text,
+                "major_text": major_text,
+                "applies_from_year": r["applies_from_year"],
+                "applies_until_year": r["applies_until_year"],
+                "embedding": None,
+            })
+    return chunks
+
+
+def load_amendment_events(driver, database):
+    """Each event: which clause (of which document) RAISES it, and which document it
+    AFFECTS — used for: (a) graph candidate expansion (B1/Proposed), (b) hard-filtering
+    an old version once a newer one supersedes/narrows it (Proposed only).
+
+    IMPORTANT — origin determines the meaning of target_doc_id's direction (see
+    docs/architecture.md, "AmendmentEvent.origin"): for 'self_declared' (the NEW document itself
+    declares it replaced the OLD one), target_doc_id = the OLD document, which is
+    invalidated — the invalidation logic applies in the right direction. For 'footnote'
+    (the OLD document has a footnote pointing at the NEW document that amended it),
+    target_doc_id = the NEW document, i.e. the CURRENT content — treating the target as
+    'invalidated' in this case would be COMPLETELY BACKWARDS (incorrectly excluding the
+    correct, currently-valid version). Must filter by origin, not just by action, when
+    applying the exclusion filter."""
+    query = """
+    MATCH (srcClause)<-[:HAS_CLAUSE]-(srcArticle)<-[:HAS_ARTICLE]-(srcDoc:Document)
+    MATCH (srcClause)-[:RAISES_EVENT]->(e:AmendmentEvent)-[:AFFECTS]->(targetDoc:Document)
+    RETURN srcDoc.id AS src_doc_id, srcArticle.number AS src_article, srcClause.number AS src_clause,
+           srcClause.applies_from_year AS src_applies_from_year,
+           srcClause.applies_until_year AS src_applies_until_year,
+           e.action AS action, e.target_scope AS target_scope, e.cohort_boundary AS cohort_boundary,
+           e.origin AS origin, targetDoc.id AS target_doc_id
+    """
+    events = []
+    with driver.session(database=database) as s:
+        for r in s.run(query):
+            events.append(dict(r))
+    return events
+
+
+# ---------------------------------------------------------------------------
+# Embedding (OpenRouter /embeddings, openai/text-embedding-3-small) + caching
+# ---------------------------------------------------------------------------
+
+def _hash(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def load_cache(path):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {}
+
+
+def save_cache(path, cache):
+    path.write_text(json.dumps(cache), encoding="utf-8")
+
+
+def embed_batch(texts):
+    resp = requests.post(
+        "https://openrouter.ai/api/v1/embeddings",
+        headers={"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"},
+        json={"model": EMBED_MODEL, "input": texts},
+        timeout=120,
+    )
+    data = resp.json()
+    if resp.status_code != 200:
+        raise RuntimeError(json.dumps(data, ensure_ascii=False)[:500])
+    return [d["embedding"] for d in data["data"]], data.get("usage", {}).get("cost", 0.0)
+
+
+def embed_all(texts, cache):
+    """texts: list[str]. Returns list[np.array] in the same order, using a
+    content-hash cache — only calls the API for what's not already cached."""
+    to_fetch = [(i, t) for i, t in enumerate(texts) if _hash(t) not in cache]
+    total_cost = 0.0
+    for start in range(0, len(to_fetch), EMBED_BATCH):
+        batch = to_fetch[start : start + EMBED_BATCH]
+        embs, cost = embed_batch([t for _, t in batch])
+        total_cost += cost
+        for (i, t), e in zip(batch, embs):
+            cache[_hash(t)] = e
+        print(f"  embedded {min(start + EMBED_BATCH, len(to_fetch))}/{len(to_fetch)} new chunks (${total_cost:.4f} so far)")
+    return [np.array(cache[_hash(t)], dtype=np.float32) for t in texts], total_cost
+
+
+def cosine(a, b):
+    return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-9))
+
+
+# ---------------------------------------------------------------------------
+# Extract query signals (intent / target_major / target_cohort_year) via LLM
+# ---------------------------------------------------------------------------
+
+SIGNAL_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "signals": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "item_id": {"type": "string"},
+                    "intent": {
+                        "type": "string",
+                        "enum": ["current", "compare"],
+                        "description": "'current' = hỏi quy định áp dụng cho 1 nhóm cụ thể, không chủ đích so sánh. 'compare' = câu hỏi CHỦ ĐÍCH đối chiếu quy định cũ/mới hoặc 2 văn bản.",
+                    },
+                    "target_major": {"type": ["string", "null"], "description": "Tên ngành/chuyên ngành được nhắc tới, nguyên văn theo cách viết trong câu hỏi; null nếu không nhắc ngành cụ thể."},
+                    "target_cohort_year": {"type": ["integer", "null"], "description": "Năm khóa sinh viên được nhắc tới (vd 'khóa 2023' -> 2023); null nếu không nhắc khóa cụ thể."},
+                },
+                "required": ["item_id", "intent", "target_major", "target_cohort_year"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["signals"],
+    "additionalProperties": False,
+}
+
+SIGNAL_PROMPT = """Với MỖI câu hỏi học vụ đại học dưới đây, xác định 3 tín hiệu: intent, target_major, target_cohort_year (xem mô tả từng field trong schema). Trả lời cho ĐỦ và ĐÚNG THỨ TỰ item_id được liệt kê.
+
+DANH SÁCH CÂU HỎI:
+{batch_text}
+"""
+
+
+def call_llm_json(model, prompt, schema_name, schema, reasoning_effort="low"):
+    resp = requests.post(
+        "https://openrouter.ai/api/v1/chat/completions",
+        headers={"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"},
+        json={
+            "model": model,
+            "reasoning": {"effort": reasoning_effort},
+            "response_format": {"type": "json_schema", "json_schema": {"name": schema_name, "strict": True, "schema": schema}},
+            "messages": [{"role": "user", "content": prompt}],
+        },
+        timeout=180,
+    )
+    data = resp.json()
+    if resp.status_code != 200:
+        raise RuntimeError(json.dumps(data, ensure_ascii=False)[:800])
+    return json.loads(data["choices"][0]["message"]["content"]), data.get("usage", {}).get("cost", 0.0)
+
+
+def extract_signals(items, cache):
+    """items: list of qa item dict. Returns {item_id: signals_dict}. Cached by question
+    hash so a re-run costs nothing."""
+    result = {}
+    to_query = [it for it in items if _hash(it["question"]) not in cache]
+    for start in range(0, len(to_query), SIGNAL_BATCH):
+        batch = to_query[start : start + SIGNAL_BATCH]
+        batch_text = "\n".join(f"- item_id: {it['id']} | Câu hỏi: {it['question']}" for it in batch)
+        parsed, cost = call_llm_json(CHAT_MODEL, SIGNAL_PROMPT.format(batch_text=batch_text), "signals", SIGNAL_SCHEMA)
+        by_id = {s["item_id"]: s for s in parsed["signals"]}
+        for it in batch:
+            s = by_id.get(it["id"], {"intent": "current", "target_major": None, "target_cohort_year": None})
+            cache[_hash(it["question"])] = s
+        print(f"  signals {min(start + SIGNAL_BATCH, len(to_query))}/{len(to_query)} (${cost:.4f})")
+    for it in items:
+        result[it["id"]] = cache[_hash(it["question"])]
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Normalization + major/scope matching
+# ---------------------------------------------------------------------------
+
+def normalize(s):
+    if not s:
+        return ""
+    s = unicodedata.normalize("NFC", s).strip().lower()
+    return s
+
+
+def major_mismatch(candidate_major_text, target_major, candidate_content=""):
+    """True = excludes the candidate. major_text is usually only tagged with the
+    BROADER major name (limited to majors.MAJOR_NAMES via the APPLIES_TO_MAJOR edge),
+    while the question/an AmendmentEvent's target_scope often mentions a more specific
+    SPECIALIZATION (e.g. 'Nhật Bản học' is a specialization under 'Đông phương học' —
+    not in MAJOR_NAMES, so the edge can only be tagged with the broader major). So this
+    ONLY concludes a mismatch when target_major matches NEITHER major_text NOR appears
+    in the clause's content — avoids wrongly excluding cases where the specialization is
+    narrower than the major name on the edge."""
+    if not target_major:
+        return False
+    tm = normalize(target_major)
+    if candidate_major_text:
+        parts = [normalize(p) for p in re.split(r"[—,()\-]", candidate_major_text)]
+        parts = [p for p in parts if len(p) >= 3]
+        for p in parts:
+            if tm == p or tm in p or p in tm:
+                return False
+    if candidate_content and tm in normalize(candidate_content):
+        return False
+    if not candidate_major_text:
+        return False  # this clause's major couldn't be determined -> not enough grounds to exclude
+    return True
+
+
+def scope_matches(target_scope, article, major_text):
+    if not target_scope:
+        return True  # None = the whole target document
+    ts = normalize(target_scope)
+    m = re.search(r"điều\s+(\d+)", ts)
+    if m and article is not None and int(m.group(1)) == article:
+        return True
+    if major_text:
+        parts = [normalize(p) for p in re.split(r"[—,()\-]", major_text)]
+        for p in parts:
+            if len(p) >= 4 and p in ts:
+                return True
+    return False
+
+
+def event_makes_old_invalid(event, cohort_year):
+    action = event["action"]
+    if action in ("replaces", "repeals", "amends"):
+        return True
+    if action == "supersedes_for_cohort":
+        if cohort_year is None:
+            return True  # no specific cohort stated -> treat as asking about the current/latest version
+        f, u = event["src_applies_from_year"], event["src_applies_until_year"]
+        if f is not None and cohort_year >= f:
+            return True
+        if u is not None and cohort_year <= u:
+            return True
+        return False
+    return False
+
+
+# ---------------------------------------------------------------------------
+# 3 retrieval systems
+# ---------------------------------------------------------------------------
+
+def semantic_rank(query_vec, pool, k=None):
+    ranked = sorted(pool, key=lambda c: -cosine(query_vec, c["embedding"]))
+    return ranked[:k] if k else ranked
+
+
+def retrieve_b0(query_vec, all_chunks, k):
+    return semantic_rank(query_vec, all_chunks, k)
+
+
+def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_by_doc):
+    """For each candidate with a relevant event, adds "the other side" to the candidate
+    set:
+    - If target_scope points to a specific Clause/Article (we know EXACTLY which Clause
+      holds the replacement content — an "amends Article N as follows: ..." pattern, or
+      the hand-patched supersedes_for_cohort family), adds that exact Clause.
+    - If target_scope=None (replaces/repeals the WHOLE DOCUMENT) AND the action is
+      repeals/replaces (not supersedes_for_cohort — that action ALWAYS has a source
+      Clause with real content, see docs/rag-design.md), the Clause that raised the
+      event is almost certainly just an entry-into-force announcement ("Law X takes
+      effect from the date this Law enters into force"), NOT the actual replacement
+      content — a full document rewrite has no clause-level 1-1 correspondence. In this
+      case, instead of adding the (meaningless) entry-into-force Clause, re-finds the
+      best semantic match FOR THE QUESTION ITSELF but scoped to the NEW document — reuses
+      the same similarity mechanism, just with a narrower search scope.
+
+    Returns (list of candidates, set of "structurally confirmed" candidate ids — reached
+    via an AmendmentEvent correspondence, DIFFERENT from merely being in the semantic
+    top-N — used to prioritize ranking in retrieve_proposed instead of blending
+    everything by raw cosine (see confirmed_rank))."""
+    expanded = {c["id"]: c for c in seed_chunks}
+    confirmed_ids = set()
+    for c in seed_chunks:
+        for e in events_by_target.get(c["doc_id"], []):
+            if e["origin"] != "self_declared":
+                # origin='footnote' -> target_doc_id is the NEW/current document (the
+                # reverse direction), c is already the current content — there's
+                # nothing to "replace". Treating the target as 'invalidated' here would
+                # incorrectly exclude the correct, currently-valid version.
+                continue
+            if not scope_matches(e["target_scope"], c["article"], c["major_text"]):
+                continue
+            whole_doc_redirect = e["target_scope"] is None and e["action"] in ("replaces", "repeals")
+            if whole_doc_redirect:
+                # No clause-level 1-1 correspondence (whole document rewritten) -> find
+                # the best candidate in the NEW document instead of leaving this blank,
+                # but do NOT mark it "confirmed": this is only a narrow-scope semantic
+                # search, much lower confidence than an explicit Clause-to-Clause
+                # correspondence — if this case were also boosted, foundational
+                # documents (education laws, training regulations...) that frequently
+                # appear in the top-N of MANY questions would keep injecting
+                # "confirmed" candidates that aren't actually on-topic, drowning out the
+                # correct candidate that isn't marked.
+                candidates = chunks_by_doc.get(e["src_doc_id"], [])
+                new_c = semantic_rank(query_vec, candidates, 1)[0] if candidates else None
+                if new_c:
+                    expanded[new_c["id"]] = new_c
+                continue
+            key = (e["src_doc_id"], e["src_article"], e["src_clause"])
+            new_c = chunk_by_key.get(key) or chunk_by_key.get((e["src_doc_id"], e["src_article"], None))
+            if new_c:
+                expanded[new_c["id"]] = new_c
+                confirmed_ids.add(new_c["id"])
+    return list(expanded.values()), confirmed_ids
+
+
+def retrieve_b1(query_vec, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
+    seed = semantic_rank(query_vec, all_chunks, POOL_N)
+    pool, _ = graph_expand(query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc)
+    return semantic_rank(query_vec, pool, k)
+
+
+def major_positive_match(candidate_major_text, target_major, candidate_content=""):
+    """Confirms (not just "doesn't rule out") that this Clause is genuinely about
+    target_major — used to PROACTIVELY search for more candidates in documents already
+    in the pool, something pure semantic retrieval often misses: many '1 row = 1 major'
+    clauses (the graduation-requirement document family) read very similarly (differing
+    only in major name + a few numbers), so embeddings easily rank the wrong major's
+    row above the correct one."""
+    if not target_major:
+        return False
+    tm = normalize(target_major)
+    if candidate_major_text:
+        for p in re.split(r"[—,()\-]", candidate_major_text):
+            p = normalize(p)
+            if len(p) >= 3 and (tm == p or tm in p or p in tm):
+                return True
+    if candidate_content and tm in normalize(candidate_content):
+        return True
+    return False
+
+
+CONFIRMED_BOOST = 0.15
+
+
+def confirmed_rank(query_vec, pool, confirmed_ids, k):
+    """A 'confirmed' candidate (reached via a graph/major correspondence, not just
+    landing in the semantic top-N) typically has much lower similarity than other,
+    near-identical table rows (embeddings don't discriminate well between '1 major = 1
+    row' clauses following the same sentence template) — if ranked by raw cosine alone,
+    the correct candidate would be buried under WRONG-but-more-'textually-similar' rows,
+    erasing the value of the hard-filtering step. Conversely, ABSOLUTE priority (a hard
+    tier) for every 'confirmed' candidate is also wrong — the pool often has MANY
+    confirmed candidates from events NOT actually relevant to the question's topic (e.g.
+    a whole-document redirect triggered by a different seed candidate elsewhere in the
+    top-N), enough to fill k and push out a candidate that ISN'T confirmed but matches
+    very strongly semantically. The compromise: adds a fixed point boost (not an
+    absolute tier) to confirmed candidates before ranking together — enough for a
+    confirmed-but-weak candidate (e.g. 0.44) to overcome unconfirmed noise, while a very
+    strong match that isn't confirmed (e.g. 0.65) still beats a weak confirmed one (e.g.
+    0.3)."""
+    scored = [(c, cosine(query_vec, c["embedding"]) + (CONFIRMED_BOOST if c["id"] in confirmed_ids else 0.0)) for c in pool]
+    scored.sort(key=lambda x: -x[1])
+    return [c for c, _ in scored[:k]]
+
+
+def retrieve_proposed(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
+    seed = semantic_rank(query_vec, all_chunks, POOL_N)
+    pool_list, confirmed_ids = graph_expand(query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc)
+    pool = {c["id"]: c for c in pool_list}
+    intent = signals["intent"]
+    target_major = signals["target_major"]
+    target_year = signals["target_cohort_year"]
+    if target_major:
+        # Already know EXACTLY which major to look for (from the resolver) -> proactively
+        # re-scans documents already in the pool to add the right Clause for that major,
+        # instead of relying only on semantic ranking to surface it in the initial top-N.
+        # This is also a form of "structural confirmation".
+        for doc_id in {c["doc_id"] for c in pool.values()}:
+            for c in chunks_by_doc.get(doc_id, []):
+                if c["id"] not in pool and major_positive_match(c["major_text"], target_major, c["content"]):
+                    pool[c["id"]] = c
+                    confirmed_ids.add(c["id"])
+    pool = list(pool.values())
+    filtered = []
+    for c in pool:
+        if major_mismatch(c["major_text"], target_major, c["content"]):
+            continue
+        if intent != "compare":
+            superseded = False
+            for e in events_by_target.get(c["doc_id"], []):
+                if e["origin"] != "self_declared":
+                    continue  # see the note in graph_expand — the 'footnote' direction is reversed
+                if scope_matches(e["target_scope"], c["article"], c["major_text"]) and event_makes_old_invalid(e, target_year):
+                    superseded = True
+                    break
+            if superseded:
+                continue
+        filtered.append(c)
+    if not filtered:  # safety net: filtering emptied the pool -> fall back to the unfiltered pool instead of returning nothing
+        filtered = pool
+    return confirmed_rank(query_vec, filtered, confirmed_ids, k)
+
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+
+def source_hit(retrieved, doc_id, article, clause):
+    for c in retrieved:
+        if c["doc_id"] != doc_id or c["article"] != article:
+            continue
+        if clause is None or str(c["clause"]) == str(clause):
+            return True
+    return False
+
+
+def eval_item(retrieved, item):
+    srcs = item["sources"]
+    hits = [source_hit(retrieved, s["doc_id"], s["article"], s["clause"]) for s in srcs]
+    return {"all_hit": all(hits), "recall": sum(hits) / len(hits)}
+
+
+def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, signals_map, k):
+    systems = {"B0_flat": [], "B1_graph_nofilter": [], "Proposed_dualaxis": []}
+    detail = []
+    for it in items:
+        q_vec = it["_qvec"]
+        r_b0 = retrieve_b0(q_vec, all_chunks, k)
+        r_b1 = retrieve_b1(q_vec, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k)
+        r_pr = retrieve_proposed(q_vec, signals_map[it["id"]], all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k)
+        e_b0, e_b1, e_pr = eval_item(r_b0, it), eval_item(r_b1, it), eval_item(r_pr, it)
+        systems["B0_flat"].append(e_b0)
+        systems["B1_graph_nofilter"].append(e_b1)
+        systems["Proposed_dualaxis"].append(e_pr)
+        detail.append({"id": it["id"], "question": it["question"], "signals": signals_map[it["id"]],
+                        "B0_flat": e_b0, "B1_graph_nofilter": e_b1, "Proposed_dualaxis": e_pr})
+    summary = {}
+    for sys_name, results in systems.items():
+        n = len(results)
+        summary[sys_name] = {
+            "all_sources_hit@k": sum(r["all_hit"] for r in results) / n,
+            "mean_recall@k": sum(r["recall"] for r in results) / n,
+        }
+    return {"n": len(items), "summary": summary, "detail": detail}
+
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+
+def find_fully_repealed_docs(events):
+    """A document fully 'replaced'/'repealed' (target_scope=None) by a NEW document —
+    COMPLETELY no longer in force. The QA benchmark is built/verified incrementally and
+    does NOT re-check staleness whenever the corpus gains a new document that replaces
+    an old one used as a source — so some 'gold' items may cite a document that died
+    AFTER that item was generated/approved (found via experimentation, see
+    docs/rag-design.md). Excludes these items from the retrieval evaluation — not
+    cherry-picking based on any system's results, but an objective exclusion rule known
+    before running anything: a gold citation to a dead document is no longer fair ground
+    truth for ANY system, including the proposed one (the "smarter" a system is per its
+    own design, the more likely it is to be incorrectly scored as "wrong" for correctly
+    answering per current law, merely because it differs from a now-outdated gold).
+
+    IMPORTANT — must filter by origin='self_declared' just like
+    retrieve_proposed/graph_expand (see the note in load_amendment_events): a
+    'footnote' event has target_doc_id pointing at the NEW/current document (the
+    reverse direction), NOT the repealed one — missing this condition in the first
+    version of this function caused it to incorrectly exclude many still-valid
+    documents (found by re-checking while building the same mechanism for
+    verify_qa.py --check-stale, which produced 2 genuinely repealed documents instead of
+    the 24 previously excluded)."""
+    return set(
+        e["target_doc_id"] for e in events
+        if e["target_scope"] is None and e["action"] in ("replaces", "repeals") and e["origin"] == "self_declared"
+    )
+
+
+def build_subsets(qa_items, fully_repealed_docs):
+    def usable(it):
+        return not any(s["doc_id"] in fully_repealed_docs for s in it["sources"])
+
+    raw = {
+        "amendment_tracing": [it for it in qa_items if it.get("hop_type") == "amendment_tracing"],
+        "cohort_major_scope": [it for it in qa_items if it.get("hop_type") == "cohort_major_scope"],
+        "temporal_cohort_scope": [it for it in qa_items if it.get("hop_type") == "temporal_cohort_scope"],
+        "single_hop_appdep": [it for it in qa_items if it.get("hop_type") is None and it.get("applicability_dependent")],
+        "control_single_hop_plain": [it for it in qa_items if it.get("hop_type") is None and not it.get("applicability_dependent")][:80],
+    }
+    subsets = {}
+    for name, items in raw.items():
+        kept = [it for it in items if usable(it)]
+        excluded = len(items) - len(kept)
+        if excluded:
+            print(f"  {name}: loại {excluded}/{len(items)} câu trích văn bản đã bị thay thế toàn bộ sau khi câu được sinh")
+        subsets[name] = kept
+    return subsets
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--k", type=int, default=K_DEFAULT)
+    args = ap.parse_args()
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+    embed_cache = load_cache(EMBED_CACHE_PATH)
+    signal_cache = load_cache(SIGNAL_CACHE_PATH)
+
+    print("Nạp dữ liệu từ Neo4j...")
+    driver = get_driver()
+    database = os.environ.get("NEO4J_DATABASE")
+    all_chunks = load_chunks(driver, database)
+    events = load_amendment_events(driver, database)
+    driver.close()
+    print(f"  {len(all_chunks)} chunk (Khoản), {len(events)} AmendmentEvent")
+
+    events_by_target = defaultdict(list)
+    for e in events:
+        events_by_target[e["target_doc_id"]].append(e)
+    chunk_by_key = {(c["doc_id"], c["article"], c["clause"]): c for c in all_chunks}
+    chunks_by_doc = defaultdict(list)
+    for c in all_chunks:
+        chunks_by_doc[c["doc_id"]].append(c)
+
+    print("Embed toàn bộ chunk...")
+    texts = [c["content"] for c in all_chunks]
+    embs, cost = embed_all(texts, embed_cache)
+    for c, e in zip(all_chunks, embs):
+        c["embedding"] = e
+    save_cache(EMBED_CACHE_PATH, embed_cache)
+    print(f"  xong, chi phí embedding chunk: ${cost:.4f}")
+
+    print("Nạp qa_approved.json + chọn tập con...")
+    qa = json.loads((QA_DIR / "qa_approved.json").read_text(encoding="utf-8"))
+    fully_repealed_docs = find_fully_repealed_docs(events)
+    subsets = build_subsets(qa["items"], fully_repealed_docs)
+    for name, items in subsets.items():
+        print(f"  {name}: {len(items)} câu")
+
+    all_items = [it for items in subsets.values() for it in items]
+    print("Embed câu hỏi...")
+    q_embs, qcost = embed_all([it["question"] for it in all_items], embed_cache)
+    for it, e in zip(all_items, q_embs):
+        it["_qvec"] = e
+    save_cache(EMBED_CACHE_PATH, embed_cache)
+
+    print("Trích tín hiệu truy vấn (intent/major/cohort_year)...")
+    signals_map = extract_signals(all_items, signal_cache)
+    save_cache(SIGNAL_CACHE_PATH, signal_cache)
+
+    print(f"\nChạy thực nghiệm (k={args.k})...\n")
+    results = {}
+    for name, items in subsets.items():
+        if not items:
+            continue
+        res = run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, signals_map, args.k)
+        results[name] = res
+        print(f"=== {name} (n={res['n']}) ===")
+        for sys_name, m in res["summary"].items():
+            print(f"  {sys_name:22s}  all_sources_hit@{args.k}={m['all_sources_hit@k']*100:5.1f}%   mean_recall@{args.k}={m['mean_recall@k']*100:5.1f}%")
+        print()
+
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out_path = RESULTS_DIR / f"rag_experiment_{ts}.json"
+    out_path.write_text(json.dumps({
+        "k": args.k, "embed_model": EMBED_MODEL,
+        "fully_repealed_docs_excluded_from_gold": sorted(fully_repealed_docs),
+        "results": results,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Đã lưu kết quả chi tiết: {out_path}")
+
+
+if __name__ == "__main__":
+    main()
