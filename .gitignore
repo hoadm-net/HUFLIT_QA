@@ -1,0 +1,39 @@
+# Môi trường / khóa bí mật (không commit API key, endpoint LLM...)
+.env
+.env.*
+!.env.example
+*.key
+secrets/
+
+# Ghi chú làm việc nội bộ (nhật ký tiến độ, thảo luận, điều tra) — không phải tài liệu
+# kiến trúc công khai, giữ riêng cho người dùng + Claude theo dõi qua các phiên làm việc
+.notes/
+
+# Dữ liệu & kết quả nghiên cứu (không commit)
+data/raw/*
+data/processed/*
+data/qa/*
+data/download/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/qa/.gitkeep
+!data/download/.gitkeep
+results/*
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+
+# Log
+*.log
