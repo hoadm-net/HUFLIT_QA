@@ -190,6 +190,25 @@ Evaluated against slices of the approved QA set, drawn along `hop_type` (see
   citation-match metric above rather than a second, less reliable LLM judgment, since
   that metric already answers the same question (did the retrieved context contain the
   correct source) deterministically.
+- **Statistical evidence for the compound category is triangulated, not read off a
+  single sample.** The two hop types unique to this project's contribution
+  (`cohort_major_scope`, `temporal_cohort_scope`) are grounded in a narrow structural
+  pattern that the corpus only contains a small, fixed number of genuine instances of
+  (see data-quality.md) — a ceiling that re-running generation cannot lift without
+  ingesting new source documents. At that sample size, a paired significance test
+  (McNemar's exact test on citation-match, a bootstrap CI on recall) is underpowered
+  for the effect sizes actually observed, regardless of how correct the retrieval logic
+  is. The controlled synthetic probe (`src/ablation_mix_probe.py`, §7) exists
+  specifically to supply the sample size the organic benchmark structurally cannot:
+  it isolates and validates the SAME retrieval mechanism (do the two filtering axes
+  compose) at a scale large enough for a standalone significant result, while the
+  organic benchmark's role is to confirm the same mechanism holds in the DIRECTION
+  the design predicts on real content, not to carry the statistical burden of proving
+  the effect size on its own. Reporting both is triangulation, not a workaround: a
+  mechanism validated in a controlled setting plus consistent (if individually
+  underpowered) real-world direction is a normal, defensible evidentiary structure for
+  a domain-specific system evaluated against a necessarily small, organically-collected
+  benchmark.
 - **A citation-match evaluation is only as fair as its gold citations stay current.**
   Because the benchmark and the corpus both grow incrementally, a gold citation that was
   correct when an item was generated can go stale if a later-ingested document fully
