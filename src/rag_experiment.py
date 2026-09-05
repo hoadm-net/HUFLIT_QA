@@ -1,14 +1,17 @@
-"""Experiment: compares 6 retrieval systems on the "hard" applicability-dependent QA
+"""Experiment: compares 7 retrieval systems on the "hard" applicability-dependent QA
 slices (cohort/major/time) plus a control slice — see docs/rag-design.md for the full
 related-work survey + the proposed technique's design (Dual-Axis Applicability-
 Constrained Retrieval).
 
-6 systems compared (per the finalized design, docs/rag-design.md#4-5):
+7 systems compared (per the finalized design, docs/rag-design.md#4-5):
   BM25 — Classic sparse lexical retrieval (Okapi BM25) over ALL Clauses, no embeddings
        or graph structure at all — the standard "does the semantic/graph machinery earn
        its cost over keyword matching" baseline.
   B0 — Flat RAG: dense retrieval (cosine similarity) over ALL Clauses as flat text, no
        graph structure used.
+  RRF — Training-free Reciprocal Rank Fusion of BM25 and B0's rankings, no graph — tests
+       whether combining the two single-signal baselines already closes some of the gap
+       to the graph-based systems, before crediting the graph specifically.
   B1 — Graph-aware, NO applicability filter (= ablation A0): expands the candidate set
        by following AmendmentEvent edges (adds related old/new versions) but applies NO
        hard constraint to exclude the wrong version — treats these edges as a pure
@@ -461,6 +464,33 @@ def retrieve_bm25(query_text, bm25_index, all_chunks, k):
     return [c for c, _ in ranked[:k]]
 
 
+RRF_K = 60  # the constant from the original paper (Cormack, Clarke & Buettcher, SIGIR 2009); not tuned
+
+
+def retrieve_rrf_hybrid(query_vec, query_text, bm25_index, all_chunks, k):
+    """Reciprocal Rank Fusion of BM25 (sparse) and B0 (dense): score(d) = sum, over
+    each ranking d appears in, of 1/(RRF_K + rank). Fuses on RANKS rather than raw
+    scores, sidestepping the need to calibrate BM25 and cosine onto a common scale —
+    the same reason production hybrid-search systems (and the closely related
+    SBV-LawGraph system for Vietnamese legal RAG, which fuses BM25+dense the same way
+    before its own cross-encoder rerank stage) default to it. A completely
+    training-free way to test whether combining the two single-signal baselines already
+    closes some of the gap to the graph-based systems, before crediting the graph
+    specifically."""
+    bm25_ranked = retrieve_bm25(query_text, bm25_index, all_chunks, POOL_N)
+    dense_ranked = semantic_rank(query_vec, all_chunks, POOL_N)
+    scores = defaultdict(float)
+    chunk_lookup = {}
+    for rank, c in enumerate(bm25_ranked):
+        scores[c["id"]] += 1.0 / (RRF_K + rank + 1)
+        chunk_lookup[c["id"]] = c
+    for rank, c in enumerate(dense_ranked):
+        scores[c["id"]] += 1.0 / (RRF_K + rank + 1)
+        chunk_lookup[c["id"]] = c
+    ranked_ids = sorted(scores, key=lambda i: -scores[i])
+    return [chunk_lookup[i] for i in ranked_ids[:k]]
+
+
 def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_by_doc, target_year=None):
     """For each candidate with a relevant event, adds "the other side" to the candidate
     set:
@@ -704,7 +734,7 @@ def eval_item(retrieved, item):
     return {"all_hit": all(hits), "recall": sum(hits) / len(hits)}
 
 
-SYSTEM_NAMES = ["BM25_flat", "B0_flat", "B1_graph_nofilter", "A1_temporal_only", "A2_cohort_major_only", "Proposed_dualaxis"]
+SYSTEM_NAMES = ["BM25_flat", "B0_flat", "RRF_hybrid", "B1_graph_nofilter", "A1_temporal_only", "A2_cohort_major_only", "Proposed_dualaxis"]
 
 
 def strip_embedding(c):
@@ -712,9 +742,9 @@ def strip_embedding(c):
 
 
 def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, signals_map, k, bm25_index):
-    """Runs all 6 systems from SYSTEM_NAMES (BM25/B0/B1 baselines, A1/A2 single-axis
-    ablations, Proposed = A3 = both axes — see docs/rag-design.md#4-5) on one slice of
-    QA items. Also returns each system's raw retrieved chunks per item
+    """Runs all 7 systems from SYSTEM_NAMES (BM25/B0/RRF baselines, B1, A1/A2
+    single-axis ablations, Proposed = A3 = both axes — see docs/rag-design.md#4-5) on
+    one slice of QA items. Also returns each system's raw retrieved chunks per item
     (_retrieved_by_system, embeddings stripped) so the caller can feed them into the
     optional Synthesizer+Auditor generation stage (run_generation_eval) without
     re-running retrieval — this key is internal and excluded before the results JSON is
@@ -729,6 +759,7 @@ def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_b
         retrieved = {
             "BM25_flat": retrieve_bm25(it["question"], bm25_index, all_chunks, k),
             "B0_flat": retrieve_b0(q_vec, all_chunks, k),
+            "RRF_hybrid": retrieve_rrf_hybrid(q_vec, it["question"], bm25_index, all_chunks, k),
             "B1_graph_nofilter": retrieve_b1(q_vec, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
             "A1_temporal_only": retrieve_a1_temporal_only(q_vec, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
             "A2_cohort_major_only": retrieve_a2_cohort_major_only(q_vec, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),

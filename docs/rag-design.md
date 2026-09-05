@@ -53,6 +53,22 @@ under the assumption that "current" is what's always being asked about. This is 
 motivation for treating applicability as a first-class retrieval constraint rather than
 an afterthought.
 
+**SBV-LawGraph** (2026), a hybrid RAG system for Vietnamese central-bank regulatory
+documents, is the closest work in both domain and mechanism: it combines a
+sparse+dense hybrid retriever (fused via Reciprocal Rank Fusion, then reranked) with a
+Legal Knowledge Graph capturing amend/repeal/replace/guidance relationships between
+documents. Two differences matter for positioning this project's contribution. First,
+its graph relationships are surfaced as *additional context* for the generator to
+reason over, not used to *hard-exclude* candidates before ranking — the retrieval stage
+itself has no notion of "this candidate is currently invalid," only "this candidate is
+related to another one." Second, and more fundamentally, its relationship types are
+purely inter-document (one law amends, repeals, or is issued under another) with no
+representation of a second, orthogonal applicability dimension — there is nothing in
+that model for "this document is current for group A but a different, still-valid
+document applies to group B." University regulation's cohort/major structure is
+exactly this second dimension, absent from that system's design by construction rather
+than by an implementation gap.
+
 **"The Applicability Problem in RAG"** (Pinecone, "Beyond Retrieval" series) names the
 general failure mode precisely: retrieval can return several individually-correct-looking
 chunks that belong to mutually exclusive variants of a policy, and a generator that
@@ -63,7 +79,8 @@ details from variants that were never simultaneously true. Pinecone's own materi
 RBAC-RAG) solve an adjacent but distinct problem — *who is allowed to see which
 document* — not *which document is substantively the correct one to answer with*.
 
-**The gap**: nothing surveyed combines a temporal resolution mechanism (SAT-Graph
+**The gap**: nothing surveyed — including the most closely related Vietnamese
+legal-domain system, SBV-LawGraph — combines a temporal resolution mechanism (SAT-Graph
 RAG's contribution) with a parallel-variant resolution mechanism (the applicability
 axis Pinecone names but doesn't solve) into one retrieval-time filtering step. University
 regulation is a domain where both axes occur naturally and simultaneously — a rule can
@@ -145,6 +162,7 @@ correctly).
 |---|---|---|
 | **BM25 — Sparse lexical** | Classic keyword-frequency retrieval (Okapi BM25) over the entire corpus as plain text; no embeddings, no graph. | A strong baseline on plainly-worded lookups where the question's own vocabulary overlaps the source text (Vietnamese legal/regulatory writing tends to reuse fixed terminology), but with no notion of applicability at all — expected to fail the same way B0 does whenever the *wrong* version happens to share more vocabulary with the question than the *right* one. |
 | **B0 — Flat RAG** | Dense retrieval over the entire corpus as plain text; no graph structure at all. | `amendment_tracing`, `temporal_cohort_scope` — reproduces the Temporal Misgrounding finding: retrieval picks the textually-*closest* version, not the *applicable* one. |
+| **RRF — Sparse+dense fusion, no graph** | Training-free Reciprocal Rank Fusion of the BM25 and B0 rankings (the same fusion mechanism SBV-LawGraph uses ahead of its own reranker, §2) — tests whether the cheapest possible combination of the two single-signal baselines already recovers some of the applicability-handling gap before crediting the graph specifically. | Same failure mode as its two inputs: fusing two signals that both lack any applicability notion doesn't manufacture one — expected to still fail on the applicability-dependent slices, just not identically to either input alone. |
 | **B1 — Graph-aware, no filter** | Retrieves and expands candidates along graph edges (so it can technically "see" every version) but applies no hard constraint to pick among them — the amendment/applicability edges are treated as ordinary structure, not as a resolution signal. | Still wrong at boundary cases (e.g. a cohort that falls just before/after a `supersedes_for_cohort` boundary) because it sees both versions but has no rule for choosing. |
 | **Proposed system** | Full pipeline in §3.1: router/resolver, graph expansion, hard dual-axis filter, then ranking. | Expected correct on both axes, including the compound case where they interact. |
 
