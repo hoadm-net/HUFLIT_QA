@@ -143,9 +143,16 @@ correctly).
 
 | | Description | Expected failure mode |
 |---|---|---|
+| **BM25 — Sparse lexical** | Classic keyword-frequency retrieval (Okapi BM25) over the entire corpus as plain text; no embeddings, no graph. | A strong baseline on plainly-worded lookups where the question's own vocabulary overlaps the source text (Vietnamese legal/regulatory writing tends to reuse fixed terminology), but with no notion of applicability at all — expected to fail the same way B0 does whenever the *wrong* version happens to share more vocabulary with the question than the *right* one. |
 | **B0 — Flat RAG** | Dense retrieval over the entire corpus as plain text; no graph structure at all. | `amendment_tracing`, `temporal_cohort_scope` — reproduces the Temporal Misgrounding finding: retrieval picks the textually-*closest* version, not the *applicable* one. |
 | **B1 — Graph-aware, no filter** | Retrieves and expands candidates along graph edges (so it can technically "see" every version) but applies no hard constraint to pick among them — the amendment/applicability edges are treated as ordinary structure, not as a resolution signal. | Still wrong at boundary cases (e.g. a cohort that falls just before/after a `supersedes_for_cohort` boundary) because it sees both versions but has no rule for choosing. |
 | **Proposed system** | Full pipeline in §3.1: router/resolver, graph expansion, hard dual-axis filter, then ranking. | Expected correct on both axes, including the compound case where they interact. |
+
+Including a sparse baseline matters specifically because this project's contribution is
+scoped to *applicability resolution*, not retrieval quality in general — the proposed
+system isn't expected to (and doesn't need to) beat every baseline on every slice to
+support its claim, only on the slices where picking the *applicable* version, not just a
+*relevant* one, is what the question actually requires.
 
 ## 5. Ablation
 

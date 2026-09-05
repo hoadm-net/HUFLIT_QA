@@ -1,9 +1,12 @@
-"""Experiment: compares 5 retrieval systems on the "hard" applicability-dependent QA
+"""Experiment: compares 6 retrieval systems on the "hard" applicability-dependent QA
 slices (cohort/major/time) plus a control slice — see docs/rag-design.md for the full
 related-work survey + the proposed technique's design (Dual-Axis Applicability-
 Constrained Retrieval).
 
-5 systems compared (per the finalized design, docs/rag-design.md#4-5):
+6 systems compared (per the finalized design, docs/rag-design.md#4-5):
+  BM25 — Classic sparse lexical retrieval (Okapi BM25) over ALL Clauses, no embeddings
+       or graph structure at all — the standard "does the semantic/graph machinery earn
+       its cost over keyword matching" baseline.
   B0 — Flat RAG: dense retrieval (cosine similarity) over ALL Clauses as flat text, no
        graph structure used.
   B1 — Graph-aware, NO applicability filter (= ablation A0): expands the candidate set
@@ -424,7 +427,7 @@ def event_makes_old_invalid(event, cohort_year):
 
 
 # ---------------------------------------------------------------------------
-# 3 retrieval systems
+# Retrieval systems
 # ---------------------------------------------------------------------------
 
 def semantic_rank(query_vec, pool, k=None):
@@ -434,6 +437,28 @@ def semantic_rank(query_vec, pool, k=None):
 
 def retrieve_b0(query_vec, all_chunks, k):
     return semantic_rank(query_vec, all_chunks, k)
+
+
+def bm25_tokenize(text):
+    return normalize(text).split()
+
+
+def build_bm25_index(all_chunks):
+    """A classic sparse lexical baseline (Okapi BM25), independent of the embedding
+    model — answers the standard reviewer question of whether the semantic/graph
+    machinery earns its cost over simple keyword matching. Tokenization is plain
+    whitespace-split on the same NFC-normalized, lowercased text used elsewhere in this
+    file (see normalize()) — Vietnamese is already written with the space-delimited
+    syllable/word boundaries this needs, so no separate word-segmentation step is
+    required for a baseline of this kind."""
+    from rank_bm25 import BM25Okapi
+    return BM25Okapi([bm25_tokenize(c["content"]) for c in all_chunks])
+
+
+def retrieve_bm25(query_text, bm25_index, all_chunks, k):
+    scores = bm25_index.get_scores(bm25_tokenize(query_text))
+    ranked = sorted(zip(all_chunks, scores), key=lambda x: -x[1])
+    return [c for c, _ in ranked[:k]]
 
 
 def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_by_doc, target_year=None):
@@ -679,15 +704,15 @@ def eval_item(retrieved, item):
     return {"all_hit": all(hits), "recall": sum(hits) / len(hits)}
 
 
-SYSTEM_NAMES = ["B0_flat", "B1_graph_nofilter", "A1_temporal_only", "A2_cohort_major_only", "Proposed_dualaxis"]
+SYSTEM_NAMES = ["BM25_flat", "B0_flat", "B1_graph_nofilter", "A1_temporal_only", "A2_cohort_major_only", "Proposed_dualaxis"]
 
 
 def strip_embedding(c):
     return {k: v for k, v in c.items() if k != "embedding"}
 
 
-def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, signals_map, k):
-    """Runs all 5 systems from SYSTEM_NAMES (B0/B1 baselines, A1/A2 single-axis
+def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, signals_map, k, bm25_index):
+    """Runs all 6 systems from SYSTEM_NAMES (BM25/B0/B1 baselines, A1/A2 single-axis
     ablations, Proposed = A3 = both axes — see docs/rag-design.md#4-5) on one slice of
     QA items. Also returns each system's raw retrieved chunks per item
     (_retrieved_by_system, embeddings stripped) so the caller can feed them into the
@@ -702,6 +727,7 @@ def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_b
         q_vec = it["_qvec"]
         sig = signals_map[it["id"]]
         retrieved = {
+            "BM25_flat": retrieve_bm25(it["question"], bm25_index, all_chunks, k),
             "B0_flat": retrieve_b0(q_vec, all_chunks, k),
             "B1_graph_nofilter": retrieve_b1(q_vec, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
             "A1_temporal_only": retrieve_a1_temporal_only(q_vec, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
@@ -1044,6 +1070,9 @@ def main():
     save_cache(EMBED_CACHE_PATH, embed_cache)
     print(f"  xong, chi phí embedding chunk: ${cost:.4f}")
 
+    print("Dựng chỉ mục BM25...")
+    bm25_index = build_bm25_index(all_chunks)
+
     print("Nạp qa_approved.json + chọn tập con...")
     qa = json.loads((QA_DIR / "qa_approved.json").read_text(encoding="utf-8"))
     fully_repealed_docs = find_fully_repealed_docs(events)
@@ -1067,7 +1096,7 @@ def main():
     for name, items in subsets.items():
         if not items:
             continue
-        res = run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, signals_map, args.k)
+        res = run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, signals_map, args.k, bm25_index)
         results[name] = res
         print(f"=== {name} (n={res['n']}) ===")
         for sys_name, m in res["summary"].items():

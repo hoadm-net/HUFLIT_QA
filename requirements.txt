@@ -5,3 +5,4 @@ python-dotenv==1.2.1
 neo4j==5.28.5
 beautifulsoup4==4.15.0
 lxml==6.1.2
+rank-bm25==0.2.2
