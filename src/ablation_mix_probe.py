@@ -7,17 +7,27 @@ turned out to be resolved by the cohort/major axis (A2) alone, because every
 supersedes_for_cohort event backing that slice in the actual corpus happens to be the
 sole amendment mechanism involved — there's no case in the real corpus where a single
 question's gold answer spans BOTH a plain temporal supersession and a separate
-cohort-boundary one. This script builds a small, explicitly synthetic scenario — two
-independent amendment "families" injected in memory alongside the real corpus, nothing
-written to Neo4j or data/qa/ — where a compound question's gold sources span one clause
-invalidated by a plain temporal event and a different clause invalidated by a
-cohort-boundary event, so a genuine A1+A2 interaction can actually be observed and
-measured.
+cohort-boundary one. Worse, the real corpus turns out to be fully exhausted for both
+`cohort_major_scope` and `temporal_cohort_scope`: exactly 3/3 eligible documents
+(for the compound family) and 3/3 eligible (document, article) pairs (for the cohort
+family) are already used as QA-generation seeds (found 2026-09-05) — there is no
+additional real source material to grow those slices past n=13 without ingesting new
+HUFLIT documents.
+
+This script substitutes a much larger CONTROLLED SYNTHETIC scenario for statistical
+power: 15 independent "topic clusters" (e.g. scholarship GPA threshold, tuition fee,
+minimum credits to graduate, ...), each contributing its own temporal-only amendment
+pair and its own cohort-boundary amendment pair, injected in memory alongside the real
+corpus — nothing written to Neo4j or data/qa/. Compound questions pair each cluster's
+temporal fact with its own cohort fact, so a genuine A1+A2 interaction can be measured
+at n≈135 instead of n=6.
 
 This is a targeted robustness check of the retrieval/filtering logic, NOT a benchmark
 extension: content below is clearly fictional (doc IDs prefixed "SYN-", not resembling
-any real HUFLIT/state document numbering), not citable as corpus evidence, and kept
-completely separate from data/qa/qa_approved.json.
+any real HUFLIT/state document numbering, and topics/values invented for this test),
+not citable as corpus evidence, and kept completely separate from
+data/qa/qa_approved.json. Findings from it support a claim about the RETRIEVAL
+MECHANISM's behavior, not about the real QA benchmark's content.
 
 Usage:
     python src/ablation_mix_probe.py
@@ -48,152 +58,125 @@ from rag_experiment import (
     retrieve_proposed,
     eval_item,
 )
+from significance_analysis import mcnemar_exact_p, paired_bootstrap_recall_diff
 import os
 
 # ---------------------------------------------------------------------------
-# Synthetic scenario: 2 independent amendment families
+# Synthetic scenario: 15 independent topic clusters, each with its own
+# temporal-only amendment pair and its own cohort-boundary amendment pair.
 # ---------------------------------------------------------------------------
 
-# Family 1 (temporal axis only): SYN-TEMPORAL-NEW fully replaces one specific clause of
-# SYN-TEMPORAL-OLD, with no cohort dimension at all — the old GPA threshold is invalid
-# for everyone, regardless of when they ask.
-SYN_TEMPORAL_OLD = "SYN-TEMPORAL-OLD"
-SYN_TEMPORAL_NEW = "SYN-TEMPORAL-NEW"
+# (key, subject phrase — a full noun phrase usable as "<subject> là <value>.", old value, new value)
+TEMPORAL_TOPICS = [
+    ("hocbong_gpa", "Điểm trung bình chung học kỳ tối thiểu để xét học bổng khuyến khích học tập mức khá", "từ 3.2 trở lên", "từ 3.5 trở lên"),
+    ("tinchi_totnghiep", "Số tín chỉ tối thiểu để được xét tốt nghiệp", "120 tín chỉ", "128 tín chỉ"),
+    ("thoigian_toida", "Thời gian tối đa để hoàn thành khóa học", "6 năm", "8 năm"),
+    ("solanthilai", "Số lần được thi lại tối đa mỗi học phần", "2 lần", "3 lần"),
+    ("diemrenluyen_hocbong", "Điểm rèn luyện tối thiểu để được xét học bổng", "70 điểm", "80 điểm"),
+    ("vangmat_toida", "Số tiết vắng mặt tối đa cho phép mỗi học phần", "20% tổng số tiết", "15% tổng số tiết"),
+    ("phat_nopcham", "Mức phạt nộp bài tiểu luận trễ hạn", "50.000 đồng/ngày", "100.000 đồng/ngày"),
+    ("nop_khoaluan", "Thời hạn nộp khóa luận tốt nghiệp sau khi bảo vệ", "15 ngày", "10 ngày"),
+    ("chuan_tinhoc", "Chứng chỉ tin học tối thiểu theo chuẩn đầu ra", "IC3", "MOS"),
+    ("thoigian_thuctap", "Thời gian thực tập tốt nghiệp tối thiểu", "8 tuần", "10 tuần"),
+    ("baoluu_hocky", "Số học kỳ tối đa được bảo lưu kết quả học tập", "2 học kỳ", "4 học kỳ"),
+    ("tinchi_toida_hocky", "Số tín chỉ tối đa được đăng ký mỗi học kỳ", "24 tín chỉ", "26 tín chỉ"),
+    ("diem_canhbao", "Điểm rèn luyện tối thiểu để không bị cảnh báo học tập", "50 điểm", "55 điểm"),
+    ("thoigian_phuckhao", "Thời gian tối thiểu giữa 2 lần nộp đơn phúc khảo", "3 ngày", "5 ngày"),
+    ("baohiem_yte", "Mức đóng bảo hiểm y tế bắt buộc mỗi năm", "680.000 đồng", "750.000 đồng"),
+]
 
-# Family 2 (cohort axis only): SYN-COHORT-NEW supersedes one specific clause of
-# SYN-COHORT-OLD, but only for cohorts from 2023 onward — SYN-COHORT-OLD stays valid
-# for any cohort before that boundary.
-SYN_COHORT_OLD = "SYN-COHORT-OLD"
-SYN_COHORT_NEW = "SYN-COHORT-NEW"
+# (key, subject phrase, old value, new value, boundary cohort year — new value applies from this year onward)
+COHORT_TOPICS = [
+    ("hocphi", "Mức học phí một năm học", "15.000.000 đồng", "18.000.000 đồng", 2023),
+    ("le_phi_ktx", "Lệ phí ký túc xá một năm", "3.000.000 đồng", "3.600.000 đồng", 2024),
+    ("tinchi_ngoaingu", "Số tín chỉ ngoại ngữ bắt buộc", "12 tín chỉ", "15 tín chỉ", 2022),
+    ("chuan_ngoaingu", "Chuẩn đầu ra ngoại ngữ tối thiểu", "Bậc 3", "Bậc 4", 2025),
+    ("phi_giuccho", "Mức phí giữ chỗ ký túc xá", "500.000 đồng", "800.000 đồng", 2023),
+    ("tinchi_theduc", "Số tín chỉ giáo dục thể chất bắt buộc", "3 tín chỉ", "4 tín chỉ", 2024),
+    ("hocbong_tainang", "Mức học bổng khuyến khích tài năng mỗi năm", "8.000.000 đồng", "10.000.000 đồng", 2022),
+    ("thoigian_toankhoa", "Thời gian đào tạo toàn khóa", "4 năm", "4.5 năm", 2025),
+    ("tinchi_thuctap_dn", "Số tín chỉ thực tập doanh nghiệp bắt buộc", "6 tín chỉ", "8 tín chỉ", 2023),
+    ("baohiem_thanthe", "Mức phí bảo hiểm thân thể sinh viên mỗi năm", "60.000 đồng", "90.000 đồng", 2024),
+    ("hocbong_traodoi", "Điểm trung bình tối thiểu để xét học bổng trao đổi quốc tế", "3.0", "3.2", 2022),
+    ("sinhhoat_congdan", "Số buổi sinh hoạt công dân bắt buộc mỗi năm", "2 buổi", "3 buổi", 2025),
+    ("lephi_thilai", "Mức lệ phí thi lại mỗi tín chỉ", "80.000 đồng", "120.000 đồng", 2023),
+    ("tinchi_tuchon", "Số tín chỉ tự chọn tối thiểu", "10 tín chỉ", "12 tín chỉ", 2024),
+    ("mien_gdqp", "Chứng chỉ tối thiểu để được miễn học phần giáo dục quốc phòng", "Chứng chỉ B1", "Chứng chỉ B2", 2022),
+]
 
-COHORT_BOUNDARY_YEAR = 2023
+
+def lower_first(s):
+    return s[0].lower() + s[1:] if s else s
 
 
-def make_chunk(doc_id, article, clause, content, applies_from_year=None, applies_until_year=None):
+def make_chunk(doc_id, content):
     return {
-        "id": f"{doc_id}#{article}#{clause}",
-        "doc_id": doc_id,
-        "article": article,
-        "clause": clause,
-        "content": content,
-        "major_text": None,
-        "applies_from_year": applies_from_year,
-        "applies_until_year": applies_until_year,
-        "embedding": None,
+        "id": f"{doc_id}#1#1", "doc_id": doc_id, "article": 1, "clause": 1,
+        "content": content, "major_text": None,
+        "applies_from_year": None, "applies_until_year": None, "embedding": None,
     }
 
 
-SYNTHETIC_CHUNKS = [
-    make_chunk(SYN_TEMPORAL_OLD, 5, 1,
-               "Sinh viên đạt điểm trung bình chung học kỳ từ 3.2 trở lên được xét cấp "
-               "học bổng khuyến khích học tập mức khá."),
-    make_chunk(SYN_TEMPORAL_NEW, 5, 1,
-               "Sinh viên đạt điểm trung bình chung học kỳ từ 3.5 trở lên được xét cấp "
-               "học bổng khuyến khích học tập mức khá."),
-    make_chunk(SYN_COHORT_OLD, 3, 2,
-               "Sinh viên áp dụng mức học phí 15.000.000 đồng/năm học theo quy định "
-               "trước khóa 2023.",
-               applies_until_year=COHORT_BOUNDARY_YEAR - 1),
-    make_chunk(SYN_COHORT_NEW, 3, 2,
-               "Sinh viên khóa 2023 trở đi áp dụng mức học phí 18.000.000 đồng/năm học.",
-               applies_from_year=COHORT_BOUNDARY_YEAR),
-]
+def src(doc_id):
+    return {"doc_id": doc_id, "article": 1, "clause": 1, "point": None}
 
-SYNTHETIC_EVENTS = [
-    {  # Family 1: plain clause-level amendment, no cohort dimension.
-        "src_doc_id": SYN_TEMPORAL_NEW, "src_article": 5, "src_clause": 1,
+
+SYNTHETIC_CHUNKS = []
+SYNTHETIC_EVENTS = []
+SYNTHETIC_ITEMS = []
+TEMPORAL_NEW_SRC = {}   # topic key -> source dict
+COHORT_OLD_SRC = {}
+COHORT_NEW_SRC = {}
+
+for key, subject, old_val, new_val in TEMPORAL_TOPICS:
+    old_id, new_id = f"SYN-T-{key}-OLD", f"SYN-T-{key}-NEW"
+    SYNTHETIC_CHUNKS.append(make_chunk(old_id, f"{subject} là {old_val}."))
+    SYNTHETIC_CHUNKS.append(make_chunk(new_id, f"{subject} là {new_val}."))
+    SYNTHETIC_EVENTS.append({
+        "src_doc_id": new_id, "src_article": 1, "src_clause": 1,
         "src_applies_from_year": None, "src_applies_until_year": None,
-        "action": "amends", "target_scope": "Điều 5", "cohort_boundary": None,
-        "origin": "self_declared", "target_doc_id": SYN_TEMPORAL_OLD,
-    },
-    {  # Family 2: cohort-boundary supersession.
-        "src_doc_id": SYN_COHORT_NEW, "src_article": 3, "src_clause": 2,
-        "src_applies_from_year": COHORT_BOUNDARY_YEAR, "src_applies_until_year": None,
-        "action": "supersedes_for_cohort", "target_scope": "Điều 3",
-        "cohort_boundary": f"áp dụng từ khóa {COHORT_BOUNDARY_YEAR} trở đi",
-        "origin": "self_declared", "target_doc_id": SYN_COHORT_OLD,
-    },
-]
+        "action": "amends", "target_scope": "Điều 1", "cohort_boundary": None,
+        "origin": "self_declared", "target_doc_id": old_id,
+    })
+    TEMPORAL_NEW_SRC[key] = src(new_id)
+    s = lower_first(subject)
+    for i, q in enumerate([
+        f"Theo quy định hiện hành, {s} là bao nhiêu?",
+        f"Quy định đang áp dụng: {s} là bao nhiêu?",
+        f"Hiện nay, {s} được quy định là bao nhiêu?",
+    ]):
+        SYNTHETIC_ITEMS.append({"id": f"mix-t-{key}-{i}", "group": "temporal_only", "question": q,
+                                 "sources": [TEMPORAL_NEW_SRC[key]]})
 
+for key, subject, old_val, new_val, boundary in COHORT_TOPICS:
+    old_id, new_id = f"SYN-C-{key}-OLD", f"SYN-C-{key}-NEW"
+    SYNTHETIC_CHUNKS.append(make_chunk(old_id, f"{subject} (áp dụng cho khóa trước {boundary}) là {old_val}."))
+    SYNTHETIC_CHUNKS.append(make_chunk(new_id, f"{subject} áp dụng cho khóa {boundary} trở đi là {new_val}."))
+    SYNTHETIC_EVENTS.append({
+        "src_doc_id": new_id, "src_article": 1, "src_clause": 1,
+        "src_applies_from_year": boundary, "src_applies_until_year": None,
+        "action": "supersedes_for_cohort", "target_scope": "Điều 1",
+        "cohort_boundary": f"áp dụng từ khóa {boundary} trở đi", "origin": "self_declared", "target_doc_id": old_id,
+    })
+    COHORT_OLD_SRC[key] = src(old_id)
+    COHORT_NEW_SRC[key] = src(new_id)
+    s = lower_first(subject)
+    for i, (year, gold) in enumerate([(boundary - 1, old_id), (boundary, new_id)]):
+        for j, q in enumerate([
+            f"Sinh viên khóa {year} thì {s} là bao nhiêu?",
+            f"Đối với khóa {year}, {s} được quy định là bao nhiêu?",
+        ]):
+            gold_src = COHORT_OLD_SRC[key] if gold == old_id else COHORT_NEW_SRC[key]
+            SYNTHETIC_ITEMS.append({"id": f"mix-c-{key}-{i}-{j}", "group": "cohort_only", "question": q,
+                                     "sources": [gold_src]})
 
-def src(doc_id, article, clause):
-    return {"doc_id": doc_id, "article": article, "clause": clause, "point": None}
-
-
-TEMPORAL_NEW_SRC = src(SYN_TEMPORAL_NEW, 5, 1)
-COHORT_OLD_SRC = src(SYN_COHORT_OLD, 3, 2)
-COHORT_NEW_SRC = src(SYN_COHORT_NEW, 3, 2)
-
-# 3 groups (7 + 7 + 6 = 20): single-axis controls (mirroring amendment_tracing /
-# cohort_major_scope) plus a compound group whose gold spans BOTH families at once,
-# the only group where a genuine A1+A2 interaction is even possible to observe.
-SYNTHETIC_ITEMS = [
-    # --- temporal-only (family 1), gold always SYN-TEMPORAL-NEW ---
-    {"id": "mix-t01", "group": "temporal_only",
-     "question": "Theo quy định hiện hành, sinh viên cần đạt điểm trung bình chung học kỳ bao nhiêu để được xét học bổng khuyến khích học tập mức khá?",
-     "sources": [TEMPORAL_NEW_SRC]},
-    {"id": "mix-t02", "group": "temporal_only",
-     "question": "Điều kiện điểm trung bình chung học kỳ để nhận học bổng khuyến khích học tập mức khá là gì?",
-     "sources": [TEMPORAL_NEW_SRC]},
-    {"id": "mix-t03", "group": "temporal_only",
-     "question": "Mức điểm trung bình chung học kỳ tối thiểu để xét học bổng khuyến khích học tập mức khá hiện nay là bao nhiêu?",
-     "sources": [TEMPORAL_NEW_SRC]},
-    {"id": "mix-t04", "group": "temporal_only",
-     "question": "Sinh viên cần đạt điểm trung bình chung học kỳ tối thiểu bao nhiêu mới đủ điều kiện xét học bổng khuyến khích học tập mức khá?",
-     "sources": [TEMPORAL_NEW_SRC]},
-    {"id": "mix-t05", "group": "temporal_only",
-     "question": "Theo quy định mới nhất, ngưỡng điểm trung bình chung học kỳ để được xét học bổng khuyến khích học tập mức khá là bao nhiêu?",
-     "sources": [TEMPORAL_NEW_SRC]},
-    {"id": "mix-t06", "group": "temporal_only",
-     "question": "Quy định đang áp dụng yêu cầu điểm trung bình chung học kỳ từ bao nhiêu trở lên để xét học bổng khuyến khích học tập mức khá?",
-     "sources": [TEMPORAL_NEW_SRC]},
-    {"id": "mix-t07", "group": "temporal_only",
-     "question": "Điểm trung bình chung học kỳ cần thiết để được xét cấp học bổng khuyến khích học tập mức khá theo quy định đang áp dụng là bao nhiêu?",
-     "sources": [TEMPORAL_NEW_SRC]},
-
-    # --- cohort-only (family 2), gold depends on which side of 2023 the cohort falls ---
-    {"id": "mix-c01", "group": "cohort_only",
-     "question": "Sinh viên khóa 2024 đóng học phí bao nhiêu một năm?",
-     "sources": [COHORT_NEW_SRC]},
-    {"id": "mix-c02", "group": "cohort_only",
-     "question": "Mức học phí một năm học của sinh viên khóa 2025 là bao nhiêu?",
-     "sources": [COHORT_NEW_SRC]},
-    {"id": "mix-c03", "group": "cohort_only",
-     "question": "Sinh viên khóa 2022 đóng học phí bao nhiêu một năm?",
-     "sources": [COHORT_OLD_SRC]},
-    {"id": "mix-c04", "group": "cohort_only",
-     "question": "Mức học phí một năm học áp dụng cho sinh viên khóa 2021 là bao nhiêu?",
-     "sources": [COHORT_OLD_SRC]},
-    {"id": "mix-c05", "group": "cohort_only",
-     "question": "Sinh viên khóa 2023 đóng học phí một năm bao nhiêu?",
-     "sources": [COHORT_NEW_SRC]},
-    {"id": "mix-c06", "group": "cohort_only",
-     "question": "Học phí một năm học của sinh viên khóa 2026 là bao nhiêu?",
-     "sources": [COHORT_NEW_SRC]},
-    {"id": "mix-c07", "group": "cohort_only",
-     "question": "Sinh viên khóa 2020 phải đóng học phí một năm bao nhiêu?",
-     "sources": [COHORT_OLD_SRC]},
-
-    # --- compound: gold spans BOTH families at once ---
-    {"id": "mix-m01", "group": "compound",
-     "question": "Sinh viên khóa 2024 cần đạt điểm trung bình chung học kỳ bao nhiêu để được xét học bổng khuyến khích học tập mức khá, và phải đóng học phí bao nhiêu một năm?",
-     "sources": [TEMPORAL_NEW_SRC, COHORT_NEW_SRC]},
-    {"id": "mix-m02", "group": "compound",
-     "question": "Theo quy định hiện hành, sinh viên khóa 2022 cần đạt điểm trung bình chung học kỳ bao nhiêu để nhận học bổng khuyến khích học tập mức khá, và đóng học phí bao nhiêu một năm?",
-     "sources": [TEMPORAL_NEW_SRC, COHORT_OLD_SRC]},
-    {"id": "mix-m03", "group": "compound",
-     "question": "Sinh viên khóa 2025 muốn biết mức học phí một năm và điều kiện điểm trung bình chung học kỳ để xét học bổng khuyến khích học tập mức khá là gì?",
-     "sources": [TEMPORAL_NEW_SRC, COHORT_NEW_SRC]},
-    {"id": "mix-m04", "group": "compound",
-     "question": "Sinh viên khóa 2021 cần điểm trung bình chung học kỳ bao nhiêu để được xét học bổng khuyến khích học tập mức khá, và học phí một năm là bao nhiêu?",
-     "sources": [TEMPORAL_NEW_SRC, COHORT_OLD_SRC]},
-    {"id": "mix-m05", "group": "compound",
-     "question": "Sinh viên khóa 2023 cần đạt điểm trung bình chung học kỳ bao nhiêu để nhận học bổng khuyến khích học tập mức khá, và đóng học phí một năm bao nhiêu?",
-     "sources": [TEMPORAL_NEW_SRC, COHORT_NEW_SRC]},
-    {"id": "mix-m06", "group": "compound",
-     "question": "Sinh viên khóa 2026 hỏi: điểm trung bình chung học kỳ cần đạt để xét học bổng khuyến khích học tập mức khá là bao nhiêu, và học phí một năm đóng bao nhiêu?",
-     "sources": [TEMPORAL_NEW_SRC, COHORT_NEW_SRC]},
-]
+for idx, ((tkey, tsubject, _, _), (ckey, csubject, _, _, cboundary)) in enumerate(zip(TEMPORAL_TOPICS, COHORT_TOPICS)):
+    ts = lower_first(tsubject)
+    cs = lower_first(csubject)
+    for i, (year, cgold) in enumerate([(cboundary - 1, COHORT_OLD_SRC[ckey]), (cboundary, COHORT_NEW_SRC[ckey])]):
+        q = f"Sinh viên khóa {year} hỏi: {ts} là bao nhiêu, và {cs} là bao nhiêu?"
+        SYNTHETIC_ITEMS.append({"id": f"mix-m-{idx}-{i}", "group": "compound", "question": q,
+                                 "sources": [TEMPORAL_NEW_SRC[tkey], cgold]})
 
 
 def main():
@@ -213,7 +196,8 @@ def main():
 
     all_chunks = real_chunks + [dict(c) for c in SYNTHETIC_CHUNKS]
     events = real_events + SYNTHETIC_EVENTS
-    print(f"  {len(real_chunks)} chunk thật + {len(SYNTHETIC_CHUNKS)} chunk synthetic")
+    print(f"  {len(real_chunks)} chunk thật + {len(SYNTHETIC_CHUNKS)} chunk synthetic ({len(TEMPORAL_TOPICS)} cụm temporal + {len(COHORT_TOPICS)} cụm cohort)")
+    print(f"  {len(SYNTHETIC_ITEMS)} câu synthetic")
 
     events_by_target = defaultdict(list)
     for e in events:
@@ -256,11 +240,16 @@ def main():
     for group_name in ["temporal_only", "cohort_only", "compound"]:
         items = groups[group_name]
         per_system = {name: [] for name in system_fns}
+        detail = []
         for it in items:
             sig = signals_map[it["id"]]
+            row = {"id": it["id"]}
             for name, fn in system_fns.items():
                 retrieved = fn(it["_qvec"], sig)
-                per_system[name].append(eval_item(retrieved, it))
+                ev = eval_item(retrieved, it)
+                per_system[name].append(ev)
+                row[name] = ev
+            detail.append(row)
         summary = {
             name: {
                 "all_sources_hit@k": sum(r["all_hit"] for r in results) / len(results),
@@ -268,16 +257,30 @@ def main():
             }
             for name, results in per_system.items()
         }
-        all_results[group_name] = {"n": len(items), "summary": summary}
+        all_results[group_name] = {"n": len(items), "summary": summary, "detail": detail}
         print(f"=== {group_name} (n={len(items)}) ===")
         for name, m in summary.items():
             print(f"  {name:22s}  all_sources_hit@{args.k}={m['all_sources_hit@k']*100:5.1f}%   mean_recall@{args.k}={m['mean_recall@k']*100:5.1f}%")
         print()
 
+    print("=== Kiểm định thống kê (compound group, so với Proposed) ===")
+    compound_detail = all_results["compound"]["detail"]
+    n = len(compound_detail)
+    for baseline in ["B0_flat", "B1_graph_nofilter", "A1_temporal_only", "A2_cohort_major_only"]:
+        hits_a = [row[baseline]["all_hit"] for row in compound_detail]
+        hits_b = [row["Proposed_dualaxis"]["all_hit"] for row in compound_detail]
+        recall_a = [row[baseline]["recall"] for row in compound_detail]
+        recall_b = [row["Proposed_dualaxis"]["recall"] for row in compound_detail]
+        b = sum(1 for x, y in zip(hits_a, hits_b) if x and not y)
+        c = sum(1 for x, y in zip(hits_a, hits_b) if y and not x)
+        p = mcnemar_exact_p(b, c)
+        lo, hi = paired_bootstrap_recall_diff(recall_a, recall_b)
+        print(f"  {baseline:22s} vs Proposed_dualaxis  McNemar(b={b},c={c}) p={p:.4f}  recall_diff 95%CI=[{lo*100:+5.1f}%,{hi*100:+5.1f}%]  (n={n})")
+
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out_path = RESULTS_DIR / f"ablation_mix_probe_{ts}.json"
     out_path.write_text(json.dumps({"k": args.k, "results": all_results}, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Đã lưu kết quả: {out_path}")
+    print(f"\nĐã lưu kết quả: {out_path}")
 
 
 if __name__ == "__main__":

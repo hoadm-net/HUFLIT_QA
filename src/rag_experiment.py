@@ -100,14 +100,28 @@ def load_chunks(driver, database):
     'Ngành: X.' pattern in content otherwise — mainly needed for a narrower
     specialization within a major (e.g. a language track) that the edge can only
     represent at the broader major level, since it's constrained to the canonical
-    major list (see docs/architecture.md, "Applicability & scope detection")."""
+    major list (see docs/architecture.md, "Applicability & scope detection").
+
+    The chunk's own 'id' field uses Neo4j's real Clause.id, NOT a
+    f"{doc_id}#{article}#{clause}" string built from c.number alone. A Clause with a
+    duplicate-numbered sibling under the same Article (see load_neo4j.py's occurrence
+    index, e.g. c.number is None for several genuinely distinct Clauses in the same
+    Article — found in 40 (doc_id, article, clause) combinations across the corpus,
+    hiding 70 real Clauses) would otherwise collide onto the SAME constructed id. That
+    collision is silently absorbed wherever this id is used as a dict key downstream
+    (graph_expand's candidate pool, confirmed_rank's scoring) — B0's flat retrieval
+    ranks the raw chunk LIST directly and never hits this, but every other system routes
+    through a dict keyed by this id, so it could silently retrieve one of several
+    same-numbered Clauses while discarding the others from its candidate pool. This was
+    the actual explanation for an unexplained B0 > B1/A1/A2/Proposed anomaly on 2 slices
+    (found 2026-09-02), not a ranking/tie-break artifact as first suspected."""
     query = """
     MATCH (d:Document)-[:HAS_ARTICLE]->(a:Article)-[:HAS_CLAUSE]->(c:Clause)
     OPTIONAL MATCH (c)-[:HAS_POINT]->(p:Point)
     OPTIONAL MATCH (c)-[:APPLIES_TO_MAJOR]->(m:Major)
     WITH d, a, c, collect(DISTINCT p.content) AS point_texts, collect(DISTINCT m.name) AS edge_majors
     RETURN d.id AS doc_id, a.number AS article, a.number_suffix AS number_suffix,
-           c.number AS clause, c.content AS content, point_texts, edge_majors,
+           c.number AS clause, c.id AS neo4j_clause_id, c.content AS content, point_texts, edge_majors,
            c.applies_from_year AS applies_from_year, c.applies_until_year AS applies_until_year
     """
     chunks = []
@@ -119,7 +133,7 @@ def load_chunks(driver, database):
             edge_majors = [m for m in r["edge_majors"] if m]
             major_text = "; ".join(edge_majors) if edge_majors else extract_major_fallback(content)
             chunks.append({
-                "id": f"{r['doc_id']}#{r['article']}#{r['clause']}",
+                "id": r["neo4j_clause_id"],
                 "doc_id": r["doc_id"],
                 "article": r["article"],
                 "clause": r["clause"],
@@ -412,7 +426,7 @@ def retrieve_b0(query_vec, all_chunks, k):
     return semantic_rank(query_vec, all_chunks, k)
 
 
-def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_by_doc):
+def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_by_doc, target_year=None):
     """For each candidate with a relevant event, adds "the other side" to the candidate
     set:
     - If target_scope points to a specific Clause/Article (we know EXACTLY which Clause
@@ -437,7 +451,19 @@ def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_
     EITHER family regardless of which axis's hard exclusion filter is even active,
     silently defeating the ablation's isolation (found 2026-09-02 via a synthetic
     dual-axis probe, src/ablation_mix_probe.py, where A1 and A2 kept scoring identically
-    on a scenario deliberately built so only 1 axis's evidence should help either)."""
+    on a scenario deliberately built so only 1 axis's evidence should help either).
+
+    target_year gates the cohort-boundary branch specifically: a supersedes_for_cohort
+    event's NEW-side candidate is only marked "confirmed" (eligible for the
+    confirmed-rank boost) when target_year actually indicates the new version is the
+    correct one for this query (event_makes_old_invalid_cohort). Discovered at scale
+    (found 2026-09-05, only visible once the synthetic probe grew past its original
+    n=6): without this gate, the NEW candidate got boosted UNCONDITIONALLY whenever the
+    OLD candidate reached the semantic seed — including for a query whose stated cohort
+    falls on the OLD side of the boundary — sometimes pushing the actually-correct OLD
+    candidate out of the top-k. The candidate is still ADDED to the pool regardless (so
+    comparison-mode queries and ambiguous-cohort queries still see both versions), just
+    not unconditionally boosted."""
     expanded = {c["id"]: c for c in seed_chunks}
     confirmed_temporal, confirmed_cohort = set(), set()
     for c in seed_chunks:
@@ -471,7 +497,19 @@ def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_
             if new_c:
                 expanded[new_c["id"]] = new_c
                 if e["action"] == "supersedes_for_cohort":
-                    confirmed_cohort.add(new_c["id"])
+                    if event_makes_old_invalid_cohort(e, target_year):
+                        confirmed_cohort.add(new_c["id"])
+                    elif target_year is not None:
+                        # target_year is stated and explicitly confirms the OLD
+                        # candidate (c itself, the loop variable here) is still current
+                        # for this cohort -> boost c too, symmetric to the branch above.
+                        # Without this, the NEW candidate could still edge out the
+                        # correct OLD one on raw semantic similarity alone (e.g. the NEW
+                        # clause's text happens to mention a cohort/year token that
+                        # reads as more query-similar even though it's the wrong side of
+                        # the boundary) — found 2026-09-05 via the at-scale synthetic
+                        # probe, residual failures even after gating the NEW-side boost.
+                        confirmed_cohort.add(c["id"])
                 else:
                     confirmed_temporal.add(new_c["id"])
     return list(expanded.values()), confirmed_temporal, confirmed_cohort
@@ -549,17 +587,19 @@ def retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by
     without this, a single-axis ablation could still get boosted by the OTHER axis's
     structural evidence even with that axis's own exclusion filter off, defeating the
     isolation the ablation is meant to test."""
+    intent = signals["intent"]
+    target_major = signals["target_major"]
+    target_year = signals["target_cohort_year"]
     seed = semantic_rank(query_vec, all_chunks, POOL_N)
-    pool_list, confirmed_temporal, confirmed_cohort = graph_expand(query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc)
+    pool_list, confirmed_temporal, confirmed_cohort = graph_expand(
+        query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc, target_year=target_year,
+    )
     confirmed_ids = set()
     if use_temporal:
         confirmed_ids |= confirmed_temporal
     if use_cohort:
         confirmed_ids |= confirmed_cohort
     pool = {c["id"]: c for c in pool_list}
-    intent = signals["intent"]
-    target_major = signals["target_major"]
-    target_year = signals["target_cohort_year"]
     if use_major and target_major:
         # Already know EXACTLY which major to look for (from the resolver) -> proactively
         # re-scans documents already in the pool to add the right Clause for that major,

@@ -209,6 +209,28 @@ metric from §6. Notable implementation choices, and their limitations:
 
 - **Chunking**: one chunk per `Clause` node (its own content plus any child `Point`
   content concatenated in). This matches the citation granularity most QA items use.
+  Each chunk's own identity in the experiment script must be the Clause's real graph
+  identity (its own unique node id), not a string rebuilt from `(document, article,
+  clause number)` — a duplicate-numbered Clause under the same Article (the same
+  known data-quality case the graph's own occurrence index exists to disambiguate, see
+  data-quality.md) would otherwise collide onto one candidate id, and every retrieval
+  path that pools candidates through a dict keyed by that id would silently drop the
+  others — a flat, non-deduplicating baseline over the raw candidate list wouldn't hit
+  this, which is exactly what first exposed the gap as an unexplained baseline
+  discrepancy rather than a symptom with an obvious cause.
+- **A cohort-boundary confirmation must be gated by the actual asked cohort, in both
+  directions.** Discovering a `supersedes_for_cohort` correspondence between an old and
+  new candidate (via graph expansion) is one thing; boosting one side as "confirmed"
+  is another — that boost should only ever favor whichever side the asked cohort
+  actually supports, not unconditionally favor the newer document. Symmetrically, when
+  the asked cohort confirms the OLDER document is still current, the boost should favor
+  that side instead — without this second direction, the newer document's text can
+  still edge out the correct older one on raw semantic similarity alone (its own
+  cohort/date mentions can read as more query-similar even on the wrong side of the
+  boundary). An unconditional or one-directional version of this boost is a subtler
+  failure than it looks: it still lets the *unfiltered* exclusion logic work correctly
+  end to end, so it only shows up as a ranking regression on a subset of cohort-scoped
+  queries, not as an obviously broken filter.
 - **Embeddings**: a general-purpose text embedding model reached through the same API
   gateway used throughout the project, rather than a graph-specific or fine-tuned model —
   appropriate for a first pass; not something the retrieval technique's contribution
@@ -259,13 +281,16 @@ metric from §6. Notable implementation choices, and their limitations:
   single-axis ablation could still get boosted by the axis it's meant to exclude, which
   would understate what isolating that axis actually costs.
 - **A synthetic probe validates that the axes genuinely compose, separately from the
-  organic QA benchmark.** `src/ablation_mix_probe.py` injects a small, explicitly
-  fictional scenario (2 independent amendment families, one per axis) alongside the
-  real corpus, purely in memory — nothing is written to Neo4j or to the QA benchmark —
-  and asks compound questions whose gold answer spans one clause from each family. This
+  organic QA benchmark.** `src/ablation_mix_probe.py` injects a set of small, explicitly
+  fictional topic clusters alongside the real corpus, purely in memory — nothing is
+  written to Neo4j or to the QA benchmark — each contributing its own independent
+  temporal-only amendment pair and cohort-boundary amendment pair, then asks compound
+  questions whose gold answer spans one clause from each family within a cluster. This
   is the controlled setting the organic benchmark can't provide (see the point above):
   it isolates whether A1+A2 interact at all, independent of which mechanism happens to
-  dominate any particular real QA slice.
+  dominate any particular real QA slice — and, being synthetic, its sample size isn't
+  bounded by how much real source material the corpus happens to contain, unlike the
+  organic benchmark's applicability-dependent slices (see data-quality.md).
 - **Cohort ambiguity at the filtering step realizes §3.3.** A `supersedes_for_cohort`
   amendment event only invalidates the old candidate for cohorts the new document
   actually covers; when the question states no cohort at all, the filter cannot tell

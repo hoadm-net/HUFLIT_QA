@@ -86,9 +86,20 @@ verified this way.
   `src/verify_qa.py --check-stale` cross-references every item's cited documents
   against the corpus's own `AmendmentEvent` data (self-declared, whole-document
   `replaces`/`repeals` only — see `find_fully_repealed_docs()`) to catch this class of
-  staleness without an LLM call. It does not yet catch the narrower, partial-cohort
-  version of the same problem (a `supersedes_for_cohort` event, where a citation is
-  stale only for cohorts on one side of the boundary).
+  staleness without an LLM call, and separately flags (for manual review, not an
+  automatic verdict) any citation to the OLD side of a partial, cohort-scoped
+  supersession (`supersedes_for_cohort` — see `find_cohort_scoped_citations()`), since
+  which side is correct there depends on the citing item's own cohort framing.
+- **Growing the `cohort_major_scope`/`temporal_cohort_scope` slices further requires
+  ingesting additional source documents, not just re-running generation.** Both hop
+  types are grounded in a narrow structural pattern (a document family with an explicit
+  per-major table plus a cohort-boundary amendment across versions), and every document
+  in the current corpus matching that pattern has already been used as a generation
+  seed — there is no additional distinct source material left to draw new, genuinely
+  different items from without first ingesting a new document with the same structure.
+  A synthetic probe (`src/ablation_mix_probe.py`, see rag-design.md#7) substitutes a
+  much larger, explicitly fictional scenario set to validate the retrieval mechanism at
+  a statistically adequate sample size independent of this ceiling.
 
 ## QA dataset
 
