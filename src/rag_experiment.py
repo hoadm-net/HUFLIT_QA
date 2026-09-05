@@ -20,12 +20,16 @@ Optionally also runs the Synthesizer+Auditor generation stage (pipeline step 5,
 docs/rag-design.md#6) on B0/B1/Proposed for the control slice: an LLM synthesizes a
 final answer from each system's retrieved context, and a second LLM judges it for
 faithfulness and relevancy — a RAGAS-style secondary metric layered on top of the
-primary citation-match metric.
+primary citation-match metric. Separately, an answer-level harm metric can be run on
+the 4 applicability-dependent slices: the Synthesizer's answer is judged against the
+item's own gold answer for whether it reflects the CURRENT regulation or a superseded
+one — the concrete cost the citation-match metric alone only implies.
 
 Usage:
     python src/rag_experiment.py                     # run all 5 slices, all 5 systems
     python src/rag_experiment.py --k 5                # change top-k (default 5)
     python src/rag_experiment.py --with-generation    # also run Synthesizer+Auditor
+    python src/rag_experiment.py --with-harm-eval     # also run the answer-level harm metric
 
 Output: prints a results table to stdout + saves detailed results to
 results/rag_experiment_<timestamp>.json (not committed — see README).
@@ -34,8 +38,8 @@ Embeddings: openai/text-embedding-3-small via OpenRouter (the same API key used
 throughout the project — /embeddings doesn't appear in /models but the endpoint does
 work, directly verified). Embedding results are cached by content hash to
 results/.embed_cache.json so a re-run doesn't cost anything a second time. The
-Synthesizer/Auditor stage is cached the same way, to results/.synth_cache.json and
-results/.audit_cache.json.
+Synthesizer/Auditor/harm-audit stages are cached the same way, to
+results/.synth_cache.json, results/.audit_cache.json, and results/.harm_cache.json.
 """
 
 import argparse
@@ -53,6 +57,8 @@ import requests
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
+from significance_analysis import mcnemar_exact_p
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 QA_DIR = REPO_ROOT / "data" / "qa"
 RESULTS_DIR = REPO_ROOT / "results"
@@ -63,6 +69,10 @@ AUDIT_CACHE_PATH = RESULTS_DIR / ".audit_cache.json"
 
 GENERATION_SLICE = "control_single_hop_plain"
 GENERATION_SYSTEMS = ["B0_flat", "B1_graph_nofilter", "Proposed_dualaxis"]
+
+HARM_CACHE_PATH = RESULTS_DIR / ".harm_cache.json"
+HARM_SLICES = ["amendment_tracing", "cohort_major_scope", "temporal_cohort_scope", "single_hop_appdep"]
+HARM_SYSTEMS = ["B0_flat", "B1_graph_nofilter", "Proposed_dualaxis"]
 
 load_dotenv(REPO_ROOT / ".env")
 API_KEY = os.environ["OPENROUTER_API_KEY"]
@@ -854,6 +864,95 @@ def run_generation_eval(items, retrieved_by_system, system_names, synth_cache, a
 
 
 # ---------------------------------------------------------------------------
+# Answer-level harm metric: does the final answer reflect the CURRENT regulation,
+# or a superseded one? (applicability-dependent slices only)
+# ---------------------------------------------------------------------------
+
+HARM_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "audits": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "item_id": {"type": "string"},
+                    "matches_current": {
+                        "type": "boolean",
+                        "description": "true nếu nội dung cốt lõi (số liệu, điều kiện, mốc thời gian) của câu trả lời hệ thống khớp với đáp án chuẩn; false nếu hệ thống trả lời theo 1 phiên bản/mốc/ngành KHÁC đáp án chuẩn (vd dựa vào quy định đã hết hiệu lực hoặc không áp dụng cho đúng khóa/ngành được hỏi), kể cả khi câu trả lời nghe trôi chảy, hợp lý.",
+                    },
+                    "reason": {"type": "string", "description": "1 câu giải thích ngắn gọn"},
+                },
+                "required": ["item_id", "matches_current", "reason"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["audits"],
+    "additionalProperties": False,
+}
+
+HARM_PROMPT = """Bạn là giám khảo kiểm tra xem câu trả lời do hệ thống RAG sinh ra có PHẢN ÁNH ĐÚNG quy định HIỆN HÀNH (đáp án chuẩn) hay dựa nhầm vào quy định CŨ đã hết hiệu lực / không áp dụng cho đúng khóa, ngành được hỏi trong câu hỏi. Với MỖI câu dưới đây, so sánh câu trả lời của hệ thống với đáp án chuẩn: nội dung cốt lõi (số liệu, điều kiện, mốc thời gian, ngành) khớp đáp án chuẩn -> matches_current=true; hệ thống trả lời theo 1 phiên bản/mốc/ngành KHÁC (dù nghe hợp lý, đúng ngữ pháp) -> matches_current=false. Chấm ĐỘC LẬP từng câu. Trả lời cho ĐỦ và ĐÚNG THỨ TỰ item_id được liệt kê.
+
+DANH SÁCH CÂU CẦN CHẤM:
+{batch_text}
+"""
+
+
+def audit_harm_batch(items_with_answer, cache):
+    """items_with_answer: list of (item, answer). Judges each system's Synthesizer
+    answer against the item's own gold answer_abstractive — a DIFFERENT question from
+    audit_batch's faithfulness/relevancy (which only checks self-consistency with
+    retrieved context, with no access to ground truth): here the question is
+    specifically whether the final answer reflects the CURRENT regulation the gold
+    answer states, or a superseded/wrong-scope one instead. This is the applicability
+    failure mode this project's whole design targets, measured at the answer level
+    rather than the retrieval level (see docs/rag-design.md#6, "answer-level harm
+    metric"). Cached by hash(item id + answer)."""
+    def key_of(it, answer):
+        return _hash(it["id"] + "|" + answer)
+
+    to_query = [(it, answer, key_of(it, answer)) for it, answer in items_with_answer if key_of(it, answer) not in cache]
+    for start in range(0, len(to_query), SIGNAL_BATCH):
+        batch = to_query[start : start + SIGNAL_BATCH]
+        batch_text = "\n\n".join(
+            f"- item_id: {it['id']}\n  Câu hỏi: {it['question']}\n  Đáp án chuẩn: {it['answer_abstractive']}\n  Câu trả lời cần chấm: {answer}"
+            for it, answer, _ in batch
+        )
+        parsed, cost = call_llm_json(CHAT_MODEL, HARM_PROMPT.format(batch_text=batch_text), "audits", HARM_SCHEMA)
+        by_id = {a["item_id"]: a for a in parsed["audits"]}
+        for it, answer, key in batch:
+            cache[key] = by_id.get(it["id"], {"matches_current": False, "reason": "no response"})
+        print(f"    harm-audit {min(start + SIGNAL_BATCH, len(to_query))}/{len(to_query)} (${cost:.4f})")
+    return {it["id"]: cache[key_of(it, answer)] for it, answer in items_with_answer}
+
+
+def run_harm_eval(items, retrieved_by_system, system_names, synth_cache, harm_cache):
+    """Runs Synthesizer + the harm audit on top of each named system's already-computed
+    retrieval output, for one slice of applicability-dependent items. Returns
+    {"summary": {system_name: {"outdated_rate": float}}, "detail": [{"id", sys_name:
+    bool matches_current, ...}]} — the detail rows let a caller run a paired
+    significance test (see significance_analysis.py) on this metric the same way as
+    the primary citation-match one, since a sample this size needs it just as much."""
+    per_system_matches = {}
+    for sys_name in system_names:
+        items_with_context = [(it, retrieved_by_system[sys_name][it["id"]]) for it in items]
+        print(f"  [{sys_name}] Synthesizer...")
+        answers = synthesize_batch(items_with_context, synth_cache)
+        items_with_answer = [(it, answers[it["id"]]) for it in items]
+        print(f"  [{sys_name}] Harm audit...")
+        audits = audit_harm_batch(items_with_answer, harm_cache)
+        per_system_matches[sys_name] = {it["id"]: audits[it["id"]]["matches_current"] for it in items}
+    n = len(items)
+    summary = {
+        sys_name: {"outdated_rate": sum(1 for v in matches.values() if not v) / n}
+        for sys_name, matches in per_system_matches.items()
+    }
+    detail = [{"id": it["id"], **{sys_name: per_system_matches[sys_name][it["id"]] for sys_name in system_names}} for it in items]
+    return {"summary": summary, "detail": detail}
+
+
+# ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
 
@@ -910,6 +1009,8 @@ def main():
     ap.add_argument("--k", type=int, default=K_DEFAULT)
     ap.add_argument("--with-generation", action="store_true",
                      help=f"also run the Synthesizer+Auditor generation stage on the {GENERATION_SLICE} slice for {GENERATION_SYSTEMS} (extra LLM cost)")
+    ap.add_argument("--with-harm-eval", action="store_true",
+                     help=f"also run the answer-level harm metric (outdated_rate) on {HARM_SLICES} for {HARM_SYSTEMS} (extra LLM cost)")
     args = ap.parse_args()
 
     RESULTS_DIR.mkdir(exist_ok=True)
@@ -917,6 +1018,7 @@ def main():
     signal_cache = load_cache(SIGNAL_CACHE_PATH)
     synth_cache = load_cache(SYNTH_CACHE_PATH)
     audit_cache = load_cache(AUDIT_CACHE_PATH)
+    harm_cache = load_cache(HARM_CACHE_PATH)
 
     print("Nạp dữ liệu từ Neo4j...")
     driver = get_driver()
@@ -985,6 +1087,32 @@ def main():
         for sys_name, m in gen_summary.items():
             print(f"  {sys_name:22s}  faithful_rate={m['faithful_rate']*100:5.1f}%   mean_relevancy={m['mean_relevancy']:.2f}/5")
         print()
+
+    if args.with_harm_eval:
+        print("Chạy đo answer-level harm metric (outdated_rate) trên các slice applicability-dependent...\n")
+        for slice_name in HARM_SLICES:
+            if not results.get(slice_name):
+                continue
+            slice_res = results[slice_name]
+            harm_result = run_harm_eval(
+                subsets[slice_name], slice_res["_retrieved_by_system"], HARM_SYSTEMS, synth_cache, harm_cache,
+            )
+            slice_res["harm_eval"] = harm_result
+            print(f"=== {slice_name} — answer-level harm (Synthesizer + harm audit) ===")
+            for sys_name, m in harm_result["summary"].items():
+                print(f"  {sys_name:22s}  outdated_rate={m['outdated_rate']*100:5.1f}%")
+            detail = harm_result["detail"]
+            n = len(detail)
+            for baseline in HARM_SYSTEMS:
+                if baseline == "Proposed_dualaxis":
+                    continue
+                b = sum(1 for row in detail if row[baseline] and not row["Proposed_dualaxis"])
+                c = sum(1 for row in detail if row["Proposed_dualaxis"] and not row[baseline])
+                p = mcnemar_exact_p(b, c)
+                print(f"  {baseline} vs Proposed_dualaxis: McNemar(b={b},c={c}) p={p:.4f} (n={n})")
+            print()
+        save_cache(SYNTH_CACHE_PATH, synth_cache)
+        save_cache(HARM_CACHE_PATH, harm_cache)
 
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out_path = RESULTS_DIR / f"rag_experiment_{ts}.json"
