@@ -38,7 +38,12 @@ item's own gold answer for whether it reflects the CURRENT regulation or a super
 one — the concrete cost the citation-match metric alone only implies. This judgment is
 3-way (matches / confidently cites a wrong version / honestly declines when context is
 insufficient), not a plain boolean, since those last two outcomes carry very different
-real-world risk despite both counting as "doesn't match" in a simpler version.
+real-world risk despite both counting as "doesn't match" in a simpler version. With
+--with-harm-eval, a 9th, non-retrieval baseline ("B2_metadata_in_prompt") is also
+scored: the EXACT SAME unfiltered candidates B1_graph_nofilter retrieves, but with each
+candidate's applicability metadata spelled out inline in the prompt instead of hard-
+excluded beforehand — tests whether an LLM given that metadata can approximate the
+dual-axis filter's own judgment in-context, without Neo4j doing the exclusion.
 
 Usage:
     python src/rag_experiment.py                     # run all 5 slices, all 5 systems
@@ -920,6 +925,28 @@ def format_context(retrieved):
     return "\n".join(f"[{c['doc_id']} Điều {c['article']} Khoản {c['clause']}] {c['content']}" for c in retrieved)
 
 
+def format_context_with_metadata(retrieved):
+    """Same context as format_context, but each chunk is annotated with its own
+    applies_from_year/applies_until_year/major_text — feeds the metadata-in-prompt
+    baseline (B2, docs/rag-design.md#5): the SAME unfiltered, graph-expanded candidates
+    as B1_graph_nofilter, but with the applicability metadata the dual-axis filter uses
+    to hard-exclude spelled out inline instead, so the LLM can attempt the same
+    filtering judgment itself, in-context, with no Neo4j-side exclusion beforehand."""
+    lines = []
+    for c in retrieved:
+        validity = []
+        if c["applies_from_year"] is not None:
+            validity.append(f"áp dụng từ khóa {c['applies_from_year']}")
+        if c["applies_until_year"] is not None:
+            validity.append(f"áp dụng đến hết khóa {c['applies_until_year']}")
+        validity_text = "; ".join(validity) if validity else "không ghi giới hạn khóa áp dụng"
+        major_text = c["major_text"] or "không ghi ngành cụ thể (áp dụng chung)"
+        lines.append(
+            f"[{c['doc_id']} Điều {c['article']} Khoản {c['clause']} | {validity_text} | ngành: {major_text}] {c['content']}"
+        )
+    return "\n".join(lines)
+
+
 SYNTH_SCHEMA = {
     "type": "object",
     "properties": {
@@ -941,6 +968,17 @@ SYNTH_SCHEMA = {
 }
 
 SYNTH_PROMPT = """Bạn là trợ lý học vụ trả lời câu hỏi cho sinh viên đại học. Với MỖI câu hỏi dưới đây, viết 1 câu trả lời ngắn gọn, chính xác, CHỈ dựa vào đúng các đoạn trích nguồn đi kèm câu đó (không dùng kiến thức ngoài, không trộn nguồn của câu khác). Nếu đoạn trích không đủ để trả lời chắc chắn, hãy nói rõ điều đó thay vì đoán. Trả lời cho ĐỦ và ĐÚNG THỨ TỰ item_id được liệt kê.
+
+DANH SÁCH CÂU HỎI + NGUỒN:
+{batch_text}
+"""
+
+# B2 metadata-in-prompt baseline (docs/rag-design.md#5): each source excerpt below is
+# tagged with its own applicability metadata (khóa áp dụng, ngành) instead of having
+# already been hard-filtered — the prompt explicitly tells the model to use that
+# metadata, so a failure here reflects whether metadata-in-context is SUFFICIENT for
+# the model to self-filter, not just whether it happened to notice the tags unprompted.
+SYNTH_PROMPT_METADATA = """Bạn là trợ lý học vụ trả lời câu hỏi cho sinh viên đại học. Với MỖI câu hỏi dưới đây, viết 1 câu trả lời ngắn gọn, chính xác, CHỈ dựa vào đúng các đoạn trích nguồn đi kèm câu đó (không dùng kiến thức ngoài, không trộn nguồn của câu khác). MỖI đoạn trích có ghi kèm khóa áp dụng và ngành áp dụng của chính đoạn đó — đối chiếu kỹ với khóa/ngành nêu trong câu hỏi để chọn ĐÚNG đoạn còn hiệu lực và đúng ngành, bỏ qua đoạn đã hết hiệu lực hoặc sai ngành dù nó vẫn nằm trong danh sách nguồn. Nếu đoạn trích không đủ để trả lời chắc chắn, hãy nói rõ điều đó thay vì đoán. Trả lời cho ĐỦ và ĐÚNG THỨ TỰ item_id được liệt kê.
 
 DANH SÁCH CÂU HỎI + NGUỒN:
 {batch_text}
@@ -975,23 +1013,28 @@ DANH SÁCH CÂU CẦN CHẤM:
 """
 
 
-def synthesize_batch(items_with_context, cache):
+def synthesize_batch(items_with_context, cache, context_formatter=format_context, prompt_template=SYNTH_PROMPT, variant=""):
     """items_with_context: list of (item, retrieved_chunks). Runs the Synthesizer stage
     (pipeline step 5) — a Vietnamese answer grounded ONLY in that item's own retrieved
     context, so generation quality reflects that system's retrieval quality. Cached by
-    hash(item id + retrieved chunk ids), so a re-run only re-queries items whose actual
-    retrieved context changed."""
+    hash(item id + retrieved chunk ids [+ variant]), so a re-run only re-queries items
+    whose actual retrieved context changed. context_formatter/prompt_template/variant
+    default to the plain, unannotated context used everywhere except the B2
+    metadata-in-prompt baseline (run_metadata_baseline_harm_eval) — variant is folded
+    into the cache key ONLY when non-empty, so this default case still produces the
+    exact same keys as before B2 existed, and doesn't invalidate the existing cache."""
     def key_of(it, retrieved):
-        return _hash(it["id"] + "|" + ",".join(c["id"] for c in retrieved))
+        suffix = f"|{variant}" if variant else ""
+        return _hash(it["id"] + "|" + ",".join(c["id"] for c in retrieved) + suffix)
 
     to_query = [(it, retrieved, key_of(it, retrieved)) for it, retrieved in items_with_context if key_of(it, retrieved) not in cache]
     for start in range(0, len(to_query), SIGNAL_BATCH):
         batch = to_query[start : start + SIGNAL_BATCH]
         batch_text = "\n\n".join(
-            f"- item_id: {it['id']}\n  Câu hỏi: {it['question']}\n  Nguồn:\n{format_context(retrieved)}"
+            f"- item_id: {it['id']}\n  Câu hỏi: {it['question']}\n  Nguồn:\n{context_formatter(retrieved)}"
             for it, retrieved, _ in batch
         )
-        parsed, cost = call_llm_json(CHAT_MODEL, SYNTH_PROMPT.format(batch_text=batch_text), "answers", SYNTH_SCHEMA)
+        parsed, cost = call_llm_json(CHAT_MODEL, prompt_template.format(batch_text=batch_text), "answers", SYNTH_SCHEMA)
         by_id = {a["item_id"]: a["answer"] for a in parsed["answers"]}
         for it, retrieved, key in batch:
             cache[key] = by_id.get(it["id"], "")
@@ -1161,6 +1204,45 @@ def run_harm_eval(items, retrieved_by_system, system_names, synth_cache, harm_ca
     return {"summary": summary, "detail": detail}
 
 
+METADATA_BASELINE_NAME = "B2_metadata_in_prompt"
+# Deliberately reuses B1_graph_nofilter's OWN retrieved candidates (not a fresh/wider
+# retrieval) so this baseline isolates exactly one variable versus B1's own harm-eval
+# numbers: whether spelling out each candidate's applicability metadata in the prompt
+# (see format_context_with_metadata) lets the LLM self-filter, given the identical
+# unfiltered, graph-expanded candidate set B1 already gets scored on.
+METADATA_BASELINE_SOURCE_SYSTEM = "B1_graph_nofilter"
+
+
+def run_metadata_baseline_harm_eval(items, retrieved_by_system, synth_cache, harm_cache):
+    """The 'metadata-in-prompt' baseline (B2, docs/rag-design.md#5, added per external
+    review): answers the reviewer question "is the Neo4j graph doing real filtering
+    work, or could the LLM just be told the applicability metadata and self-filter" —
+    if this baseline's outdated_rate approaches RRF_dualaxis's, the hard filter's value
+    is mostly about narrowing the candidate set for the LLM, not about information the
+    LLM couldn't have used on its own. Returns (summary, {item_id: matches_current})
+    in the same shape run_harm_eval's per-system results use, so a caller can fold this
+    baseline into an existing harm_result dict alongside the citation-match systems."""
+    items_with_context = [(it, retrieved_by_system[METADATA_BASELINE_SOURCE_SYSTEM][it["id"]]) for it in items]
+    print(f"  [{METADATA_BASELINE_NAME}] Synthesizer (metadata-in-prompt)...")
+    answers = synthesize_batch(
+        items_with_context, synth_cache,
+        context_formatter=format_context_with_metadata, prompt_template=SYNTH_PROMPT_METADATA,
+        variant="metadata_in_prompt",
+    )
+    items_with_answer = [(it, answers[it["id"]]) for it in items]
+    print(f"  [{METADATA_BASELINE_NAME}] Harm audit...")
+    audits = audit_harm_batch(items_with_answer, harm_cache)
+    n = len(items)
+    wrong = [a for a in audits.values() if not a["matches_current"]]
+    summary = {
+        "outdated_rate": len(wrong) / n,
+        "confidently_wrong_rate": sum(1 for a in wrong if not a["refused"]) / n,
+        "honest_refusal_rate": sum(1 for a in wrong if a["refused"]) / n,
+    }
+    matches = {it["id"]: audits[it["id"]]["matches_current"] for it in items}
+    return summary, matches
+
+
 # ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
@@ -1309,6 +1391,12 @@ def main():
             harm_result = run_harm_eval(
                 subsets[slice_name], slice_res["_retrieved_by_system"], HARM_SYSTEMS, synth_cache, harm_cache,
             )
+            b2_summary, b2_matches = run_metadata_baseline_harm_eval(
+                subsets[slice_name], slice_res["_retrieved_by_system"], synth_cache, harm_cache,
+            )
+            harm_result["summary"][METADATA_BASELINE_NAME] = b2_summary
+            for row in harm_result["detail"]:
+                row[METADATA_BASELINE_NAME] = b2_matches[row["id"]]
             slice_res["harm_eval"] = harm_result
             print(f"=== {slice_name} — answer-level harm (Synthesizer + harm audit) ===")
             for sys_name, m in harm_result["summary"].items():
@@ -1316,7 +1404,7 @@ def main():
                       f"  (tự tin sai={m['confidently_wrong_rate']*100:5.1f}%, từ chối thành thật={m['honest_refusal_rate']*100:5.1f}%)")
             detail = harm_result["detail"]
             n = len(detail)
-            for baseline in HARM_SYSTEMS:
+            for baseline in list(HARM_SYSTEMS) + [METADATA_BASELINE_NAME]:
                 if baseline == "RRF_dualaxis":
                     continue
                 b = sum(1 for row in detail if row[baseline] and not row["RRF_dualaxis"])

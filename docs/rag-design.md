@@ -193,6 +193,18 @@ configuration of the identical filter is reported as an ablation (§5) precisely
 this retriever-independence checkable, not as an alternative candidate for "the
 proposed system."
 
+A further baseline answers a different reviewer question — not "is the graph better
+than another retriever" but "is the graph doing anything an LLM couldn't do on its own
+if just told the same facts": the metadata-in-prompt baseline reuses B1's own unfiltered,
+graph-expanded candidate set unchanged, but spells out each candidate's applicability
+metadata (validity window, applicable major) inline in the prompt instead of having the
+graph hard-exclude the wrong version beforehand, and asks the Synthesizer to use that
+metadata to pick the applicable one itself. Because it shares B1's exact candidate set,
+any difference from B1's own answer-level results is attributable only to giving the
+LLM that metadata directly, not to a different or wider retrieval. Answered at the
+answer level (§6, harm metric) rather than citation-match, since the "filtering" this
+baseline performs happens inside generation, not retrieval.
+
 ## 5. Ablation
 
 Ablating one axis at a time isolates each axis's individual contribution — with the
@@ -230,6 +242,23 @@ Evaluated against slices of the approved QA set, drawn along `hop_type` (see
 | `cohort_major_scope` | A2, A3 clearly outperform A0, A1 |
 | `temporal_cohort_scope` (compound) | **A3 outperforms A0, A1, and A2** — the one slice where correctness requires resolving both axes on the same query, so no single-axis configuration can get it right by construction |
 | single-hop but `applicability_dependent=True` | Stress-test slice — questions that read as simple single-hop lookups but are only answerable correctly by picking the right applicable version; the exact "hidden risk" Pinecone's applicability problem describes, and one with a real, non-trivial incidence in this corpus (a sizable minority of approved single-hop items) |
+
+Item-level inspection of the compound slice's flips (checking each retrieved chunk list
+against its gold citations, rather than trusting the aggregate hit-rate alone) confirms
+the mechanism does what it is designed to do — graph expansion pulls in the applicable
+major-specific clause from both the pre- and post-amendment document when both exist —
+and also surfaces two narrower, specific failure modes worth naming as limitations
+rather than folding into a generic "some items still miss": (1) when an amendment does
+not introduce a distinct per-major clause and the applicable text is instead the
+document's shared general/scope clause, that clause can be crowded out of the ranking
+by the near-duplicate general clause from the superseded document, which graph
+expansion pulls in as a sibling of the (correctly retrieved) superseded major-specific
+clause; (2) base ranking can occasionally match the wrong document's same-numbered
+clause when clause numbering is not semantically aligned across the pre- and
+post-amendment versions for different majors — an ordering artifact upstream of the
+filter, since the filter's exclusion logic operates on document-level applicability
+rather than article/clause-identity alignment, so it has no mechanism to catch a
+same-number, wrong-document match.
 
 ## 6. Metrics
 
