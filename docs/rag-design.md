@@ -267,7 +267,14 @@ same-number, wrong-document match.
   deliberately avoiding the trap the Temporal Misgrounding benchmark warns about: an
   LLM-as-judge can be fooled by a fluent, confident, wrong-version answer just as easily
   as a naive retriever can produce one. Applied to the four applicability-dependent
-  slices above.
+  slices above. Reported at one fixed k (a typical top-k retrieval window for this kind
+  of question), chosen ahead of running the experiment rather than picked after seeing
+  which k looked best — a k-sweep plus rank-aware metrics (MRR, nDCG) checks that the
+  reported pattern isn't an artifact of that one specific cutoff. It mostly holds: one
+  compound slice shows the ordering isn't uniform across every k tested, which is
+  disclosed as a caveat on that slice specifically rather than smoothed over — the
+  reported k is still where the primary claim is made, just not silently treated as
+  where it happens to look best.
 - **Secondary, RAGAS-style**: faithfulness, answer relevancy, context precision/recall —
   applied to the remaining single-hop, non-applicability-dependent items, where the
   applicability failure mode this project is specifically studying doesn't apply and an
@@ -276,7 +283,14 @@ same-number, wrong-document match.
   against its own retrieved context); context precision/recall reuse the primary
   citation-match metric above rather than a second, less reliable LLM judgment, since
   that metric already answers the same question (did the retrieved context contain the
-  correct source) deterministically.
+  correct source) deterministically. Checked for significance across systems on this
+  same slice rather than left as a bare descriptive table: none of the checked pairs
+  differ significantly, which is the expected outcome, not a null result worth
+  worrying about — this is deliberately the slice where the applicability failure mode
+  doesn't apply, so every system's context is already adequate and both faithfulness
+  and relevancy sit near their ceiling for all of them; the table is reported as
+  descriptive precisely because there is nothing for a significance test to find here,
+  not because it was never checked.
 - **The answer-level harm metric (§7) conflates two qualitatively different failure
   modes — now a 3-way judgment rather than a plain boolean, after a manual spot-check
   found that a sizable share of items scored "doesn't match" under an earlier 2-way
@@ -383,6 +397,16 @@ metric from §6. Notable implementation choices, and their limitations:
   gateway used throughout the project, rather than a graph-specific or fine-tuned model —
   appropriate for a first pass; not something the retrieval technique's contribution
   depends on.
+- **The filtering logic itself is cheap; the base retriever it's layered on is where
+  the compute cost actually is.** Measured directly (all graph, embedding, and BM25
+  data already loaded in memory, as the whole pipeline always keeps it — this measures
+  the filtering logic's own compute overhead, not a live per-query graph-database
+  round-trip, since AmendmentEvent data is fetched once for the whole corpus up front
+  rather than per question): adding the dual-axis filter on top of a given base
+  retriever costs only a small fraction of that retriever's own time, on either seed
+  configuration — most of the difference in absolute latency between systems tracks
+  which base retriever they use (a hybrid fusion inherently does more work than a
+  single-signal ranker), not whether the filter itself is active.
 - **Major-scope signal**: `APPLIES_TO_MAJOR` edges now cover both explicit exceptions
   *and* the "one table row = one major" structure most of this project's compound
   applicability cases actually use — the detection pass originally only looked for the
