@@ -451,3 +451,14 @@ metric from §6. Notable implementation choices, and their limitations:
   underlying design intent (a bounded nudge, not an absolute tier) intact under a
   differently-scaled base ranker instead of porting a constant that would silently stop
   meaning the same thing.
+- **The dense-seeded boost's value was checked for sensitivity, not chosen and left
+  untested.** A sweep across a range of values around the one actually used shows a
+  plateau, not a spike: results are stable across a band of "large enough" values and
+  degrade gracefully outside it in both directions, rather than depending on hitting
+  one exact number. Too small, and the boost fails at the job described above (a
+  low-confidence structural match losing to unrelated but more textually-similar
+  noise); too large, and the same crowding failure the boost exists to prevent
+  reappears from the other side (too many structurally-reached but not actually
+  on-topic candidates start winning ranking slots outright) — both directions are
+  explainable from the mechanism itself, not evidence of an arbitrarily fragile
+  constant.
