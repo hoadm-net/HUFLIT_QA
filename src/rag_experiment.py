@@ -1,9 +1,9 @@
-"""Experiment: compares 7 retrieval systems on the "hard" applicability-dependent QA
+"""Experiment: compares 8 retrieval systems on the "hard" applicability-dependent QA
 slices (cohort/major/time) plus a control slice — see docs/rag-design.md for the full
 related-work survey + the proposed technique's design (Dual-Axis Applicability-
 Constrained Retrieval).
 
-7 systems compared (per the finalized design, docs/rag-design.md#4-5):
+8 systems compared (per the finalized design, docs/rag-design.md#4-5):
   BM25 — Classic sparse lexical retrieval (Okapi BM25) over ALL Clauses, no embeddings
        or graph structure at all — the standard "does the semantic/graph machinery earn
        its cost over keyword matching" baseline.
@@ -20,7 +20,13 @@ Constrained Retrieval).
   A2 — B1 + cohort/major filter only (major-content matching + the
        supersedes_for_cohort cohort-boundary case).
   Proposed (= A3) — B1 + both filters together, with a "comparison mode" (skips the
-       temporal filter when the query's intent is an old-vs-new comparison).
+       temporal filter when the query's intent is an old-vs-new comparison). Seeded and
+       ranked by dense retrieval.
+  RRF_dualaxis — the SAME filtering logic as Proposed, seeded and ranked by the RRF
+       hybrid instead of dense alone — tests whether the dual-axis filter is a module
+       that composes with whichever retriever it's layered on, rather than something
+       that only works alongside a comparatively weak dense-only base (see
+       docs/rag-design.md#4, "RRF+dual-axis").
 
 Optionally also runs the Synthesizer+Auditor generation stage (pipeline step 5,
 docs/rag-design.md#6) on B0/B1/Proposed for the control slice: an LLM synthesizes a
@@ -464,35 +470,73 @@ def retrieve_bm25(query_text, bm25_index, all_chunks, k):
     return [c for c, _ in ranked[:k]]
 
 
+def bm25_score_all(query_text, bm25_index, all_chunks):
+    """{chunk_id: bm25_score} for the WHOLE corpus (one vectorized get_scores call) —
+    used to look up a candidate's BM25 score when ranking an arbitrary, possibly small
+    POOL (e.g. a graph-expanded candidate set), since BM25Okapi.get_scores always
+    scores against the full corpus it was indexed on, not a subset."""
+    scores = bm25_index.get_scores(bm25_tokenize(query_text))
+    return {c["id"]: s for c, s in zip(all_chunks, scores)}
+
+
 RRF_K = 60  # the constant from the original paper (Cormack, Clarke & Buettcher, SIGIR 2009); not tuned
 
 
-def retrieve_rrf_hybrid(query_vec, query_text, bm25_index, all_chunks, k):
-    """Reciprocal Rank Fusion of BM25 (sparse) and B0 (dense): score(d) = sum, over
-    each ranking d appears in, of 1/(RRF_K + rank). Fuses on RANKS rather than raw
-    scores, sidestepping the need to calibrate BM25 and cosine onto a common scale —
-    the same reason production hybrid-search systems (and the closely related
-    SBV-LawGraph system for Vietnamese legal RAG, which fuses BM25+dense the same way
-    before its own cross-encoder rerank stage) default to it. A completely
-    training-free way to test whether combining the two single-signal baselines already
-    closes some of the gap to the graph-based systems, before crediting the graph
-    specifically."""
-    bm25_ranked = retrieve_bm25(query_text, bm25_index, all_chunks, POOL_N)
-    dense_ranked = semantic_rank(query_vec, all_chunks, POOL_N)
+def rrf_fused_scores(rankings, rrf_k=RRF_K):
+    """rankings: list of ranked chunk-id lists. Returns {chunk_id: fused_score}, summing
+    1/(rrf_k + rank + 1) over every list a given id appears in — the standard Reciprocal
+    Rank Fusion formula (Cormack, Clarke & Buettcher, SIGIR 2009), operating on RANKS so
+    lists on incompatible score scales (cosine similarity, BM25, an arbitrary boost
+    signal) combine without needing to be calibrated onto a common scale first."""
     scores = defaultdict(float)
-    chunk_lookup = {}
-    for rank, c in enumerate(bm25_ranked):
-        scores[c["id"]] += 1.0 / (RRF_K + rank + 1)
-        chunk_lookup[c["id"]] = c
-    for rank, c in enumerate(dense_ranked):
-        scores[c["id"]] += 1.0 / (RRF_K + rank + 1)
-        chunk_lookup[c["id"]] = c
-    ranked_ids = sorted(scores, key=lambda i: -scores[i])
-    return [chunk_lookup[i] for i in ranked_ids[:k]]
+    for ranking in rankings:
+        for rank, cid in enumerate(ranking):
+            scores[cid] += 1.0 / (rrf_k + rank + 1)
+    return scores
 
 
-def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_by_doc, target_year=None):
-    """For each candidate with a relevant event, adds "the other side" to the candidate
+def rrf_rank_pool(query_vec, bm25_scores, pool, k=None, per_list_k=None):
+    """RRF-fuses a dense (cosine) and a BM25 ranking of `pool`. per_list_k, if given,
+    truncates EACH single-signal ranking to that length before fusing — matching how
+    retrieve_rrf_hybrid was first run/reported (each input capped to POOL_N before
+    fusion). Leave it None to fuse full rankings of the given pool, appropriate when
+    `pool` is already a small, pre-selected candidate set (e.g. a graph-expanded pool,
+    see retrieve_rrf_dualaxis) rather than the flat corpus."""
+    dense_ranking = [c["id"] for c in sorted(pool, key=lambda c: -cosine(query_vec, c["embedding"]))]
+    bm25_ranking = [c["id"] for c in sorted(pool, key=lambda c: -bm25_scores.get(c["id"], 0.0))]
+    if per_list_k:
+        dense_ranking = dense_ranking[:per_list_k]
+        bm25_ranking = bm25_ranking[:per_list_k]
+    scores = rrf_fused_scores([dense_ranking, bm25_ranking])
+    id_to_chunk = {c["id"]: c for c in pool}
+    ranked = [id_to_chunk[i] for i in sorted(scores, key=lambda i: -scores[i])]
+    return ranked[:k] if k else ranked
+
+
+def retrieve_rrf_hybrid(query_vec, query_text, bm25_index, all_chunks, k):
+    """Reciprocal Rank Fusion of BM25 (sparse) and B0 (dense) over the whole corpus,
+    each capped to the top POOL_N before fusing — the same fusion mechanism production
+    hybrid-search systems (and the closely related SBV-LawGraph system for Vietnamese
+    legal RAG, which fuses BM25+dense the same way before its own cross-encoder rerank
+    stage) default to it. A completely training-free way to test whether combining the
+    two single-signal baselines already closes some of the gap to the graph-based
+    systems, before crediting the graph specifically."""
+    bm25_scores = bm25_score_all(query_text, bm25_index, all_chunks)
+    return rrf_rank_pool(query_vec, bm25_scores, all_chunks, k, per_list_k=POOL_N)
+
+
+def graph_expand(rank_fn, seed_chunks, events_by_target, chunk_by_key, chunks_by_doc, target_year=None):
+    """rank_fn(chunks, k) -> top-k ranked chunks; a pluggable base ranker (dense-only,
+    e.g. `lambda chunks, k: semantic_rank(query_vec, chunks, k)`, or an RRF hybrid, see
+    retrieve_rrf_dualaxis) rather than a fixed query_vec — the dual-axis
+    filtering/confirmation logic in this function doesn't care which retriever produced
+    the seed pool, only the whole-document-redirect branch below needs to actually rank
+    anything, and it does so through this same pluggable function so the SAME graph
+    logic works unmodified under either base ranker (see docs/rag-design.md#4,
+    "RRF+dual-axis" — the module is meant to compose with whichever retriever seeds it,
+    not to only work alongside a weak dense-only base).
+
+    For each candidate with a relevant event, adds "the other side" to the candidate
     set:
     - If target_scope points to a specific Clause/Article (we know EXACTLY which Clause
       holds the replacement content — an "amends Article N as follows: ..." pattern, or
@@ -553,7 +597,7 @@ def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_
                 # "confirmed" candidates that aren't actually on-topic, drowning out the
                 # correct candidate that isn't marked.
                 candidates = chunks_by_doc.get(e["src_doc_id"], [])
-                new_c = semantic_rank(query_vec, candidates, 1)[0] if candidates else None
+                new_c = rank_fn(candidates, 1)[0] if candidates else None
                 if new_c:
                     expanded[new_c["id"]] = new_c
                 continue
@@ -581,9 +625,10 @@ def graph_expand(query_vec, seed_chunks, events_by_target, chunk_by_key, chunks_
 
 
 def retrieve_b1(query_vec, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
-    seed = semantic_rank(query_vec, all_chunks, POOL_N)
-    pool, _, _ = graph_expand(query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc)
-    return semantic_rank(query_vec, pool, k)
+    dense_rank = lambda chunks, kk: semantic_rank(query_vec, chunks, kk)  # noqa: E731
+    seed = dense_rank(all_chunks, POOL_N)
+    pool, _, _ = graph_expand(dense_rank, seed, events_by_target, chunk_by_key, chunks_by_doc)
+    return dense_rank(pool, k)
 
 
 def major_positive_match(candidate_major_text, target_major):
@@ -639,32 +684,11 @@ def confirmed_rank(query_vec, pool, confirmed_ids, k):
     return [c for c, _ in scored[:k]]
 
 
-def retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k,
-                       use_temporal=True, use_cohort=True, use_major=True):
-    """Generalized dual-axis retrieval, shared by the full proposed system (A3, both
-    axes on) and the single-axis ablations A1 (use_cohort=use_major=False — temporal
-    only) and A2 (use_temporal=False — cohort/major only), see docs/rag-design.md#5.
-    The 3 flags gate: which half of the supersession check applies (temporal vs.
-    cohort-boundary, see event_makes_old_invalid_temporal/_cohort), whether major
-    filtering (major_mismatch) applies, and whether the proactive major-match candidate
-    boost runs (a major-axis behavior, gated together with use_major). Also gates which
-    half of graph_expand's structural-confirmation boost applies (see graph_expand) —
-    without this, a single-axis ablation could still get boosted by the OTHER axis's
-    structural evidence even with that axis's own exclusion filter off, defeating the
-    isolation the ablation is meant to test."""
-    intent = signals["intent"]
-    target_major = signals["target_major"]
-    target_year = signals["target_cohort_year"]
-    seed = semantic_rank(query_vec, all_chunks, POOL_N)
-    pool_list, confirmed_temporal, confirmed_cohort = graph_expand(
-        query_vec, seed, events_by_target, chunk_by_key, chunks_by_doc, target_year=target_year,
-    )
-    confirmed_ids = set()
-    if use_temporal:
-        confirmed_ids |= confirmed_temporal
-    if use_cohort:
-        confirmed_ids |= confirmed_cohort
-    pool = {c["id"]: c for c in pool_list}
+def apply_major_proactive_add(pool, confirmed_ids, target_major, chunks_by_doc, use_major=True):
+    """Mutates and returns (pool dict, confirmed_ids set): proactively adds any
+    not-yet-pooled Clause elsewhere in the SAME documents that positively matches
+    target_major (see major_positive_match). Factored out of retrieve_filtered so
+    retrieve_rrf_dualaxis reuses the exact same logic instead of a re-typed copy."""
     if use_major and target_major:
         # Already know EXACTLY which major to look for (from the resolver) -> proactively
         # re-scans documents already in the pool to add the right Clause for that major,
@@ -675,7 +699,19 @@ def retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by
                 if c["id"] not in pool and major_positive_match(c["major_text"], target_major):
                     pool[c["id"]] = c
                     confirmed_ids.add(c["id"])
-    pool = list(pool.values())
+    return pool, confirmed_ids
+
+
+def apply_dualaxis_exclusion(pool, signals, events_by_target, use_temporal=True, use_cohort=True, use_major=True):
+    """Pure filtering logic, no ranking involved: applies the major-mismatch check and
+    the temporal/cohort-boundary supersession check to `pool`, gated by the same 3
+    flags as retrieve_filtered. Factored out so retrieve_filtered (dense-seeded) and
+    retrieve_rrf_dualaxis (RRF-seeded, see docs/rag-design.md#4 "RRF+dual-axis") apply
+    IDENTICAL filtering — only the base ranker that seeds/ranks the pool differs
+    between them, never this logic."""
+    intent = signals["intent"]
+    target_major = signals["target_major"]
+    target_year = signals["target_cohort_year"]
     filtered = []
     for c in pool:
         if use_major and major_mismatch(c["major_text"], target_major, c["content"]):
@@ -696,9 +732,91 @@ def retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by
             if superseded:
                 continue
         filtered.append(c)
-    if not filtered:  # safety net: filtering emptied the pool -> fall back to the unfiltered pool instead of returning nothing
-        filtered = pool
+    # safety net: filtering emptied the pool -> fall back to the unfiltered pool instead of returning nothing
+    return filtered if filtered else pool
+
+
+def retrieve_filtered(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k,
+                       use_temporal=True, use_cohort=True, use_major=True):
+    """Generalized dual-axis retrieval, shared by the full proposed system (A3, both
+    axes on) and the single-axis ablations A1 (use_cohort=use_major=False — temporal
+    only) and A2 (use_temporal=False — cohort/major only), see docs/rag-design.md#5.
+    The 3 flags gate: which half of the supersession check applies (temporal vs.
+    cohort-boundary, see event_makes_old_invalid_temporal/_cohort), whether major
+    filtering (major_mismatch) applies, and whether the proactive major-match candidate
+    boost runs (a major-axis behavior, gated together with use_major). Also gates which
+    half of graph_expand's structural-confirmation boost applies (see graph_expand) —
+    without this, a single-axis ablation could still get boosted by the OTHER axis's
+    structural evidence even with that axis's own exclusion filter off, defeating the
+    isolation the ablation is meant to test. Dense-seeded specifically — see
+    retrieve_rrf_dualaxis for the RRF-seeded counterpart, which shares the filtering
+    logic below via apply_major_proactive_add/apply_dualaxis_exclusion."""
+    target_major = signals["target_major"]
+    target_year = signals["target_cohort_year"]
+    dense_rank = lambda chunks, kk: semantic_rank(query_vec, chunks, kk)  # noqa: E731
+    seed = dense_rank(all_chunks, POOL_N)
+    pool_list, confirmed_temporal, confirmed_cohort = graph_expand(
+        dense_rank, seed, events_by_target, chunk_by_key, chunks_by_doc, target_year=target_year,
+    )
+    confirmed_ids = set()
+    if use_temporal:
+        confirmed_ids |= confirmed_temporal
+    if use_cohort:
+        confirmed_ids |= confirmed_cohort
+    pool = {c["id"]: c for c in pool_list}
+    pool, confirmed_ids = apply_major_proactive_add(pool, confirmed_ids, target_major, chunks_by_doc, use_major)
+    filtered = apply_dualaxis_exclusion(list(pool.values()), signals, events_by_target, use_temporal, use_cohort, use_major)
     return confirmed_rank(query_vec, filtered, confirmed_ids, k)
+
+
+def confirmed_rank_rrf(query_vec, bm25_scores, pool, confirmed_ids, k):
+    """RRF-based counterpart to confirmed_rank — see confirmed_rank's docstring for why
+    a boost is applied at all, rather than a hard tier. Represents 'confirmed' as an
+    extra virtual ranked list (every confirmed candidate included; their relative order
+    within it barely matters, since consecutive RRF terms near the top of a list are
+    nearly equal) fused via RRF alongside the dense and BM25 rankings, instead of
+    reusing CONFIRMED_BOOST's flat +0.15 — that constant was calibrated against cosine
+    similarity's ~0-1 range and would be either negligible or completely dominant
+    against an RRF score's much smaller, rank-based scale."""
+    id_to_chunk = {c["id"]: c for c in pool}
+    dense_ranking = [c["id"] for c in sorted(pool, key=lambda c: -cosine(query_vec, c["embedding"]))]
+    bm25_ranking = [c["id"] for c in sorted(pool, key=lambda c: -bm25_scores.get(c["id"], 0.0))]
+    rankings = [dense_ranking, bm25_ranking]
+    # confirmed_ids is computed before exclusion filtering (see retrieve_rrf_dualaxis),
+    # so a confirmed id can point to a candidate the filter has since dropped from
+    # `pool` — restrict to ids actually present here, or the RRF list below would carry
+    # a phantom entry with no chunk to look up.
+    pool_confirmed = [cid for cid in confirmed_ids if cid in id_to_chunk]
+    if pool_confirmed:
+        rankings.append(pool_confirmed)
+    scores = rrf_fused_scores(rankings)
+    ranked = [id_to_chunk[i] for i in sorted(scores, key=lambda i: -scores[i])]
+    return ranked[:k]
+
+
+def retrieve_rrf_dualaxis(query_vec, query_text, bm25_index, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
+    """The dual-axis filter seeded and ranked by the RRF hybrid (BM25+dense, see
+    retrieve_rrf_hybrid) instead of dense alone, running the exact same filtering logic
+    as retrieve_proposed (apply_major_proactive_add + apply_dualaxis_exclusion) —
+    tests whether the dual-axis filter is a module that improves whichever retriever
+    seeds it, rather than something that only helps alongside a comparatively weak
+    dense-only base. Added per external review (2026-09): the original baseline set
+    only ever paired the filter with dense (B1/A1/A2/Proposed all dense-seeded), even
+    though the control slice shows the dense base is itself the weaker of the two
+    single-signal retrievers on this corpus (see docs/rag-design.md#4)."""
+    target_major = signals["target_major"]
+    target_year = signals["target_cohort_year"]
+    bm25_scores = bm25_score_all(query_text, bm25_index, all_chunks)
+    rank_fn = lambda chunks, kk: rrf_rank_pool(query_vec, bm25_scores, chunks, kk)  # noqa: E731
+    seed = rrf_rank_pool(query_vec, bm25_scores, all_chunks, POOL_N, per_list_k=POOL_N)
+    pool_list, confirmed_temporal, confirmed_cohort = graph_expand(
+        rank_fn, seed, events_by_target, chunk_by_key, chunks_by_doc, target_year=target_year,
+    )
+    confirmed_ids = confirmed_temporal | confirmed_cohort
+    pool = {c["id"]: c for c in pool_list}
+    pool, confirmed_ids = apply_major_proactive_add(pool, confirmed_ids, target_major, chunks_by_doc, use_major=True)
+    filtered = apply_dualaxis_exclusion(list(pool.values()), signals, events_by_target, use_temporal=True, use_cohort=True, use_major=True)
+    return confirmed_rank_rrf(query_vec, bm25_scores, filtered, confirmed_ids, k)
 
 
 def retrieve_proposed(query_vec, signals, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k):
@@ -734,7 +852,8 @@ def eval_item(retrieved, item):
     return {"all_hit": all(hits), "recall": sum(hits) / len(hits)}
 
 
-SYSTEM_NAMES = ["BM25_flat", "B0_flat", "RRF_hybrid", "B1_graph_nofilter", "A1_temporal_only", "A2_cohort_major_only", "Proposed_dualaxis"]
+SYSTEM_NAMES = ["BM25_flat", "B0_flat", "RRF_hybrid", "B1_graph_nofilter", "A1_temporal_only", "A2_cohort_major_only",
+                "Proposed_dualaxis", "RRF_dualaxis"]
 
 
 def strip_embedding(c):
@@ -742,14 +861,15 @@ def strip_embedding(c):
 
 
 def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, signals_map, k, bm25_index):
-    """Runs all 7 systems from SYSTEM_NAMES (BM25/B0/RRF baselines, B1, A1/A2
-    single-axis ablations, Proposed = A3 = both axes — see docs/rag-design.md#4-5) on
-    one slice of QA items. Also returns each system's raw retrieved chunks per item
-    (_retrieved_by_system, embeddings stripped) so the caller can feed them into the
-    optional Synthesizer+Auditor generation stage (run_generation_eval) without
-    re-running retrieval — this key is internal and excluded before the results JSON is
-    written (embeddings aside, it would otherwise bloat the file with duplicated
-    context text)."""
+    """Runs all 8 systems from SYSTEM_NAMES (BM25/B0/RRF baselines, B1, A1/A2
+    single-axis ablations, Proposed = A3 = both axes, RRF_dualaxis = the filter seeded
+    by RRF instead of dense — see docs/rag-design.md#4-5) on one slice of QA items.
+    Also returns each system's raw retrieved chunks per item (_retrieved_by_system,
+    embeddings stripped) so the caller can feed them into the optional
+    Synthesizer+Auditor generation stage (run_generation_eval) without re-running
+    retrieval — this key is internal and excluded before the results JSON is written
+    (embeddings aside, it would otherwise bloat the file with duplicated context
+    text)."""
     systems = {n: [] for n in SYSTEM_NAMES}
     detail = []
     retrieved_by_system = {n: {} for n in SYSTEM_NAMES}
@@ -764,6 +884,7 @@ def run_subset(name, items, all_chunks, events_by_target, chunk_by_key, chunks_b
             "A1_temporal_only": retrieve_a1_temporal_only(q_vec, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
             "A2_cohort_major_only": retrieve_a2_cohort_major_only(q_vec, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
             "Proposed_dualaxis": retrieve_proposed(q_vec, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
+            "RRF_dualaxis": retrieve_rrf_dualaxis(q_vec, it["question"], bm25_index, sig, all_chunks, events_by_target, chunk_by_key, chunks_by_doc, k),
         }
         evals = {n: eval_item(r, it) for n, r in retrieved.items()}
         item_detail = {"id": it["id"], "question": it["question"], "signals": sig}

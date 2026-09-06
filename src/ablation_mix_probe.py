@@ -15,12 +15,15 @@ additional real source material to grow those slices past n=13 without ingesting
 HUFLIT documents.
 
 This script substitutes a much larger CONTROLLED SYNTHETIC scenario for statistical
-power: 15 independent "topic clusters" (e.g. scholarship GPA threshold, tuition fee,
+power: independent "topic clusters" (e.g. scholarship GPA threshold, tuition fee,
 minimum credits to graduate, ...), each contributing its own temporal-only amendment
 pair and its own cohort-boundary amendment pair, injected in memory alongside the real
 corpus — nothing written to Neo4j or data/qa/. Compound questions pair each cluster's
 temporal fact with its own cohort fact, so a genuine A1+A2 interaction can be measured
-at n≈135 instead of n=6.
+at a sample size synthetic data isn't bounded by (30 clusters as of 2026-09-06, doubled
+from an initial 15 once the smaller run left the single most theoretically important
+comparison — A2 vs the full proposed system — under McNemar's significance floor for
+its observed discordant-pair count; see docs/rag-design.md#7).
 
 This is a targeted robustness check of the retrieval/filtering logic, NOT a benchmark
 extension: content below is clearly fictional (doc IDs prefixed "SYN-", not resembling
@@ -62,7 +65,7 @@ from significance_analysis import mcnemar_exact_p, paired_bootstrap_recall_diff
 import os
 
 # ---------------------------------------------------------------------------
-# Synthetic scenario: 15 independent topic clusters, each with its own
+# Synthetic scenario: 30 independent topic clusters, each with its own
 # temporal-only amendment pair and its own cohort-boundary amendment pair.
 # ---------------------------------------------------------------------------
 
@@ -83,6 +86,21 @@ TEMPORAL_TOPICS = [
     ("diem_canhbao", "Điểm rèn luyện tối thiểu để không bị cảnh báo học tập", "50 điểm", "55 điểm"),
     ("thoigian_phuckhao", "Thời gian tối thiểu giữa 2 lần nộp đơn phúc khảo", "3 ngày", "5 ngày"),
     ("baohiem_yte", "Mức đóng bảo hiểm y tế bắt buộc mỗi năm", "680.000 đồng", "750.000 đồng"),
+    ("diem_tinhoc_daicuong", "Điểm tối thiểu môn tin học đại cương để được miễn học lại", "5.0", "5.5"),
+    ("han_baoluu_diemthi", "Thời hạn bảo lưu điểm thi kết thúc học phần", "2 năm", "3 năm"),
+    ("nghihoc_baotruoc", "Số buổi nghỉ học tối đa được phép không cần lý do", "3 buổi", "5 buổi"),
+    ("thuong_nckh", "Mức thưởng cho sinh viên đạt giải nghiên cứu khoa học cấp trường", "1.000.000 đồng", "2.000.000 đồng"),
+    ("han_chuyen_nganh", "Thời gian tối thiểu để được nộp đơn xin chuyển ngành học", "sau 1 học kỳ", "sau 2 học kỳ"),
+    ("tinchi_hocbong_toanphan", "Số tín chỉ tối thiểu mỗi học kỳ để được xét học bổng toàn phần", "15 tín chỉ", "18 tín chỉ"),
+    ("han_khieunai", "Thời hạn nộp đơn khiếu nại kết quả học tập", "7 ngày", "10 ngày"),
+    ("solan_hoclai", "Số lần được đăng ký học lại tối đa cho 1 học phần", "3 lần", "4 lần"),
+    ("diem_totnghiep_xuatsac", "Điểm trung bình tích lũy tối thiểu để xếp loại tốt nghiệp xuất sắc", "3.6", "3.65"),
+    ("thoigian_doan_totnghiep", "Thời gian tối thiểu thực hiện đồ án tốt nghiệp", "10 tuần", "12 tuần"),
+    ("lephi_capthe", "Mức lệ phí cấp lại thẻ sinh viên", "20.000 đồng", "30.000 đồng"),
+    ("tinchi_hocky_he", "Số tín chỉ tối đa được đăng ký trong học kỳ hè", "6 tín chỉ", "8 tín chỉ"),
+    ("diem_mienthi", "Điểm quá trình tối thiểu để được miễn thi kết thúc học phần", "9.0", "9.5"),
+    ("sobuoi_thuchanh", "Số buổi thực hành bắt buộc tối thiểu mỗi học phần thí nghiệm", "8 buổi", "10 buổi"),
+    ("muc_buocthoihoc", "Số tín chỉ nợ tối đa trước khi bị buộc thôi học", "24 tín chỉ", "30 tín chỉ"),
 ]
 
 # (key, subject phrase, old value, new value, boundary cohort year — new value applies from this year onward)
@@ -102,6 +120,21 @@ COHORT_TOPICS = [
     ("lephi_thilai", "Mức lệ phí thi lại mỗi tín chỉ", "80.000 đồng", "120.000 đồng", 2023),
     ("tinchi_tuchon", "Số tín chỉ tự chọn tối thiểu", "10 tín chỉ", "12 tín chỉ", 2024),
     ("mien_gdqp", "Chứng chỉ tối thiểu để được miễn học phần giáo dục quốc phòng", "Chứng chỉ B1", "Chứng chỉ B2", 2022),
+    ("hocphi_thacsi", "Mức học phí cao học mỗi tín chỉ", "800.000 đồng", "1.000.000 đồng", 2023),
+    ("phi_thi_dauravn", "Mức lệ phí thi chuẩn đầu ra ngoại ngữ nội bộ", "150.000 đồng", "200.000 đồng", 2024),
+    ("tinchi_toankhoa", "Tổng số tín chỉ tối thiểu toàn khóa", "130 tín chỉ", "135 tín chỉ", 2022),
+    ("chuan_tinhoc_vp", "Chuẩn đầu ra tin học văn phòng tối thiểu", "IC3", "MOS", 2025),
+    ("phi_baohiem_tainan", "Mức phí bảo hiểm tai nạn sinh viên mỗi năm", "40.000 đồng", "60.000 đồng", 2023),
+    ("tinchi_ngoaingu_cn", "Số tín chỉ ngoại ngữ chuyên ngành bắt buộc", "6 tín chỉ", "9 tín chỉ", 2024),
+    ("hocbong_khuyenhoc", "Mức học bổng khuyến học dành cho sinh viên khó khăn", "5.000.000 đồng", "6.000.000 đồng", 2022),
+    ("thoigian_totnghiep_toida", "Thời gian tối đa được phép để hoàn thành chương trình đào tạo", "7 năm", "8 năm", 2025),
+    ("tinchi_xuong", "Số tín chỉ thực hành xưởng bắt buộc", "4 tín chỉ", "6 tín chỉ", 2023),
+    ("phi_hoso_nhaphoc", "Mức lệ phí hồ sơ nhập học", "200.000 đồng", "250.000 đồng", 2024),
+    ("diem_hocbong_taitro", "Điểm trung bình tối thiểu để xét học bổng tài trợ doanh nghiệp", "3.1", "3.3", 2022),
+    ("sobuoi_ngoaikhoa", "Số buổi hoạt động ngoại khóa bắt buộc mỗi năm", "3 buổi", "4 buổi", 2025),
+    ("lephi_capbang", "Mức lệ phí cấp bằng tốt nghiệp", "100.000 đồng", "150.000 đồng", 2023),
+    ("tinchi_khoaluan", "Số tín chỉ khóa luận tốt nghiệp", "8 tín chỉ", "10 tín chỉ", 2024),
+    ("chuan_songnganh", "Điều kiện chứng chỉ ngoại ngữ tối thiểu để học song ngành", "Chứng chỉ B1", "Chứng chỉ B2", 2022),
 ]
 
 

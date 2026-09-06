@@ -164,13 +164,19 @@ correctly).
 | **B0 — Flat RAG** | Dense retrieval over the entire corpus as plain text; no graph structure at all. | `amendment_tracing`, `temporal_cohort_scope` — reproduces the Temporal Misgrounding finding: retrieval picks the textually-*closest* version, not the *applicable* one. |
 | **RRF — Sparse+dense fusion, no graph** | Training-free Reciprocal Rank Fusion of the BM25 and B0 rankings (the same fusion mechanism SBV-LawGraph uses ahead of its own reranker, §2) — tests whether the cheapest possible combination of the two single-signal baselines already recovers some of the applicability-handling gap before crediting the graph specifically. | Same failure mode as its two inputs: fusing two signals that both lack any applicability notion doesn't manufacture one — expected to still fail on the applicability-dependent slices, just not identically to either input alone. |
 | **B1 — Graph-aware, no filter** | Retrieves and expands candidates along graph edges (so it can technically "see" every version) but applies no hard constraint to pick among them — the amendment/applicability edges are treated as ordinary structure, not as a resolution signal. | Still wrong at boundary cases (e.g. a cohort that falls just before/after a `supersedes_for_cohort` boundary) because it sees both versions but has no rule for choosing. |
-| **Proposed system** | Full pipeline in §3.1: router/resolver, graph expansion, hard dual-axis filter, then ranking. | Expected correct on both axes, including the compound case where they interact. |
+| **Proposed system** | Full pipeline in §3.1: router/resolver, graph expansion, hard dual-axis filter, then ranking — seeded and ranked by dense retrieval. | Expected correct on both axes, including the compound case where they interact. |
+| **RRF+dual-axis** | The exact same filtering pipeline as the proposed system, but seeded and ranked by the RRF hybrid (BM25+dense) instead of dense alone. | Tests whether the dual-axis filter is a module that composes with whichever retriever seeds it, rather than a fix that only works alongside a comparatively weak dense-only base — the fair comparison for the claim "hard applicability filtering helps" is against the *best available* retriever, not only the weakest one already in the baseline set. |
 
 Including a sparse baseline matters specifically because this project's contribution is
 scoped to *applicability resolution*, not retrieval quality in general — the proposed
 system isn't expected to (and doesn't need to) beat every baseline on every slice to
 support its claim, only on the slices where picking the *applicable* version, not just a
-*relevant* one, is what the question actually requires.
+*relevant* one, is what the question actually requires. The RRF-seeded variant exists
+for the same reason from the other direction: the filtering mechanism itself is
+retriever-agnostic (it operates on a candidate pool regardless of which ranking
+produced it), so pairing it only with the weaker of the two available base retrievers
+would understate what the mechanism contributes and invite the fair objection that the
+reported gains are partly an artifact of a weak baseline choice, not the filter itself.
 
 ## 5. Ablation
 
@@ -215,6 +221,18 @@ Evaluated against slices of the approved QA set, drawn along `hop_type` (see
   citation-match metric above rather than a second, less reliable LLM judgment, since
   that metric already answers the same question (did the retrieved context contain the
   correct source) deterministically.
+- **The answer-level harm metric (§7) conflates two qualitatively different failure
+  modes, by construction.** A manually spot-checked sample of its judged answers found
+  that a sizable share of items scored as "doesn't match the current answer" were
+  actually the Synthesizer honestly declining to state a fact its own retrieved context
+  didn't contain — a safer outcome than the metric's name suggests, not the confident,
+  wrong-version answer the applicability failure mode is actually about. The metric
+  doesn't distinguish "confidently cites a superseded or wrong-scope regulation" from
+  "correctly admits the retrieved context is insufficient" — both count as a miss —
+  which means its reported rate should be read as an upper bound on genuinely
+  misleading answers, not a direct estimate of that specific harm. Splitting these two
+  outcomes into a 3-way judgment (matches / confidently wrong / honestly insufficient)
+  is the natural refinement if this metric becomes central to a future evaluation round.
 - **Statistical evidence for the compound category is triangulated, not read off a
   single sample.** The two hop types unique to this project's contribution
   (`cohort_major_scope`, `temporal_cohort_scope`) are grounded in a narrow structural
@@ -222,18 +240,21 @@ Evaluated against slices of the approved QA set, drawn along `hop_type` (see
   (see data-quality.md) — a ceiling that re-running generation cannot lift without
   ingesting new source documents. At that sample size, a paired significance test
   (McNemar's exact test on citation-match, a bootstrap CI on recall) is underpowered
-  for the effect sizes actually observed, regardless of how correct the retrieval logic
-  is. The controlled synthetic probe (`src/ablation_mix_probe.py`, §7) exists
-  specifically to supply the sample size the organic benchmark structurally cannot:
-  it isolates and validates the SAME retrieval mechanism (do the two filtering axes
-  compose) at a scale large enough for a standalone significant result, while the
-  organic benchmark's role is to confirm the same mechanism holds in the DIRECTION
-  the design predicts on real content, not to carry the statistical burden of proving
-  the effect size on its own. Reporting both is triangulation, not a workaround: a
-  mechanism validated in a controlled setting plus consistent (if individually
-  underpowered) real-world direction is a normal, defensible evidentiary structure for
-  a domain-specific system evaluated against a necessarily small, organically-collected
-  benchmark.
+  for many of the effect sizes actually observed on the compound-specific slices,
+  regardless of how correct the retrieval logic is — though pairing the dual-axis
+  filter with the stronger of the two available base retrievers (§4, "RRF+dual-axis")
+  does clear that bar on other slices, so the organic benchmark isn't structurally
+  incapable of a significant result, only underpowered for the narrowest, most
+  compound-specific comparisons. The controlled synthetic probe
+  (`src/ablation_mix_probe.py`, §7) exists to supply the sample size those specific
+  comparisons need: it isolates and validates the SAME retrieval mechanism (do the two
+  filtering axes compose) at a scale large enough for a standalone significant result,
+  while the organic benchmark's role is to confirm the same mechanism holds in the
+  DIRECTION the design predicts on real content. Reporting both is triangulation, not a
+  workaround: a mechanism validated in a controlled setting plus consistent real-world
+  direction (and, where the sample size allows, significance on real content too) is a
+  normal, defensible evidentiary structure for a domain-specific system evaluated
+  against a necessarily small, organically-collected benchmark.
 - **A citation-match evaluation is only as fair as its gold citations stay current.**
   Because the benchmark and the corpus both grow incrementally, a gold citation that was
   correct when an item was generated can go stale if a later-ingested document fully
@@ -353,3 +374,14 @@ metric from §6. Notable implementation choices, and their limitations:
   structurally-confirmed candidates rather than a hard precedence tier, so a
   low-confidence structural match and a strong semantic one still compete on the merits
   case by case.
+- **The confirmation boost is re-expressed for the RRF-seeded variant, not reused
+  verbatim.** The dense-seeded system's flat additive boost is calibrated against
+  cosine similarity's ~0-1 range; an RRF score lives on a much smaller, rank-based
+  scale, where that same flat constant would be either negligible or completely
+  dominant. The RRF+dual-axis system instead represents "confirmed" as one more ranked
+  list fed into the same Reciprocal Rank Fusion already combining BM25 and dense — every
+  confirmed candidate included in it, order among them barely mattering since
+  consecutive RRF contributions near the top of a list are nearly equal — keeping the
+  underlying design intent (a bounded nudge, not an absolute tier) intact under a
+  differently-scaled base ranker instead of porting a constant that would silently stop
+  meaning the same thing.
