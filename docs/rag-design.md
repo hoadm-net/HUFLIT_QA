@@ -288,6 +288,24 @@ same-number, wrong-document match.
   insufficient," since conflating them into one "miss" rate — as the original 2-way
   version did — would read as an upper bound on genuinely misleading answers rather
   than a direct estimate of that specific harm.
+- **The harm metric is answered at the generation stage, so it inherits generation's own
+  variance on top of whatever retrieval difference it's meant to reflect.** Checked
+  directly by comparing item-level harm verdicts between two configurations whose
+  retrieved candidates are IDENTICAL for most items on a given slice: even then, the
+  verdict can flip in either direction, purely from how the Synthesizer phrases or
+  hedges an answer given the same context — not something either configuration's
+  filtering logic caused. This means a harm-eval comparison between two configurations
+  with largely overlapping retrieval, at this benchmark's necessarily small per-slice
+  sample size, should not be read as "which configuration filters better" — the
+  citation-match metric (deterministic, retrieval-only) is the more reliable basis for
+  that comparison; the harm metric is best read for what TYPE of failure occurs, not
+  for ranking two similarly-retrieving configurations against each other. Separately,
+  the same check surfaced a real, nameable failure mode distinct from a retrieval miss:
+  a case where the correct source WAS retrieved but ranked low among several
+  incorrect-but-more-prominent candidates, and the Synthesizer's answer used the wrong
+  ones anyway — retrieval recall improving is necessary but not sufficient for the
+  final answer to improve, a limitation worth stating explicitly rather than assuming
+  citation-match gains propagate automatically to answer quality.
 - **Two different comparisons answer two different questions, and only one of them
   isolates the filter's own contribution.** "Does the full proposed system (RRF-seeded
   retrieval plus the dual-axis filter) beat a simple baseline" and "does the filter
