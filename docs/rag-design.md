@@ -92,10 +92,21 @@ mechanism, without claiming either axis alone is novel.
 
 **Core idea**: apply *hard*, graph-derived filtering on both axes — temporal (via
 `AmendmentEvent`) and cohort/major (via `applies_from_year`/`applies_until_year` and
-major scoping) — as a candidate-selection step that runs *before* semantic ranking, not
-as a soft signal blended into it. A chunk that is not applicable to the query's inferred
+major scoping) — as a candidate-selection step that runs *before* ranking, not as a
+soft signal blended into it. A chunk that is not applicable to the query's inferred
 context is removed from the candidate pool outright; it never gets a chance to outrank
 the correct chunk on textual similarity alone.
+
+**The contribution is the filtering step itself, not a commitment to any one base
+retriever.** It operates on whatever candidate pool seeds it, with no dependency on
+how that pool was ranked. The proposed system instantiates it on top of the strongest
+retriever available in this project's own comparison — an RRF-fused hybrid of sparse
+and dense signals (§4) — rather than on dense retrieval alone; pairing a filtering
+contribution with a weaker base retriever than one already has on hand would understate
+what the filter itself contributes and invite the objection that reported gains are an
+artifact of that choice. A dense-seeded configuration of the exact same filter is
+reported separately as an ablation (§5) demonstrating this retriever-independence, not
+as a second, competing proposal.
 
 ### 3.1 Pipeline
 
@@ -109,12 +120,13 @@ question
    │                                   comparison between versions?), target cohort year
    │                                   (if named), target major (if named)
    ▼
-[2] Candidate retrieval + graph       — semantic top-N over the flat chunk index, then
-    expansion                          expanded along AmendmentEvent edges so that a
-   │                                   textually-dissimilar-but-relevant sibling version
-   │                                   (the current text when an old version ranked
-   │                                   higher, or vice versa) is a candidate even if it
-   │                                   wouldn't have made the semantic top-N alone
+[2] Candidate retrieval + graph       — top-N over the flat chunk index (RRF-fused
+    expansion                          sparse+dense in the proposed configuration, see
+   │                                   §4), then expanded along AmendmentEvent edges so
+   │                                   that a textually-dissimilar-but-relevant sibling
+   │                                   version (the current text when an old version
+   │                                   ranked higher, or vice versa) is a candidate even
+   │                                   if it wouldn't have made the top-N alone
    ▼
 [3] Hard applicability filter         — drop candidates whose validity window doesn't
     (skipped in comparison mode)       cover the resolved context, using AmendmentEvent
@@ -164,19 +176,22 @@ correctly).
 | **B0 — Flat RAG** | Dense retrieval over the entire corpus as plain text; no graph structure at all. | `amendment_tracing`, `temporal_cohort_scope` — reproduces the Temporal Misgrounding finding: retrieval picks the textually-*closest* version, not the *applicable* one. |
 | **RRF — Sparse+dense fusion, no graph** | Training-free Reciprocal Rank Fusion of the BM25 and B0 rankings (the same fusion mechanism SBV-LawGraph uses ahead of its own reranker, §2) — tests whether the cheapest possible combination of the two single-signal baselines already recovers some of the applicability-handling gap before crediting the graph specifically. | Same failure mode as its two inputs: fusing two signals that both lack any applicability notion doesn't manufacture one — expected to still fail on the applicability-dependent slices, just not identically to either input alone. |
 | **B1 — Graph-aware, no filter** | Retrieves and expands candidates along graph edges (so it can technically "see" every version) but applies no hard constraint to pick among them — the amendment/applicability edges are treated as ordinary structure, not as a resolution signal. | Still wrong at boundary cases (e.g. a cohort that falls just before/after a `supersedes_for_cohort` boundary) because it sees both versions but has no rule for choosing. |
-| **Proposed system** | Full pipeline in §3.1: router/resolver, graph expansion, hard dual-axis filter, then ranking — seeded and ranked by dense retrieval. | Expected correct on both axes, including the compound case where they interact. |
-| **RRF+dual-axis** | The exact same filtering pipeline as the proposed system, but seeded and ranked by the RRF hybrid (BM25+dense) instead of dense alone. | Tests whether the dual-axis filter is a module that composes with whichever retriever seeds it, rather than a fix that only works alongside a comparatively weak dense-only base — the fair comparison for the claim "hard applicability filtering helps" is against the *best available* retriever, not only the weakest one already in the baseline set. |
+| **Proposed system** | Full pipeline in §3.1: router/resolver, graph expansion, hard dual-axis filter, then ranking — seeded and ranked by the RRF hybrid (BM25+dense), the strongest single-signal base available (see BM25 and B0 above). | Expected correct on both axes, including the compound case where they interact, without needing to concede ground on the slices where a purely lexical or purely dense signal already does well. |
 
 Including a sparse baseline matters specifically because this project's contribution is
 scoped to *applicability resolution*, not retrieval quality in general — the proposed
 system isn't expected to (and doesn't need to) beat every baseline on every slice to
 support its claim, only on the slices where picking the *applicable* version, not just a
-*relevant* one, is what the question actually requires. The RRF-seeded variant exists
-for the same reason from the other direction: the filtering mechanism itself is
+*relevant* one, is what the question actually requires. Seeding it on the strongest
+available retriever rather than the weakest already in the baseline set matters for the
+same reason from the other direction: the filtering mechanism itself is
 retriever-agnostic (it operates on a candidate pool regardless of which ranking
-produced it), so pairing it only with the weaker of the two available base retrievers
-would understate what the mechanism contributes and invite the fair objection that the
-reported gains are partly an artifact of a weak baseline choice, not the filter itself.
+produced it), so pairing it only with a comparatively weak base would understate what
+the mechanism contributes and invite the fair objection that reported gains are partly
+an artifact of a weak baseline choice, not the filter itself. A dense-seeded
+configuration of the identical filter is reported as an ablation (§5) precisely to make
+this retriever-independence checkable, not as an alternative candidate for "the
+proposed system."
 
 ## 5. Ablation
 
@@ -193,6 +208,18 @@ than from any one component alone. That's the specific reason the compound categ
 | A1 | + temporal filter only | Should fix `amendment_tracing` |
 | A2 | + cohort/major filter only | Should fix `cohort_major_scope` |
 | A3 (= proposed) | + both filters | Should fix everything A1/A2 fix individually, **plus** the compound case that neither A1 nor A2 alone can fix |
+
+A0-A3 above ablate *which axis* is filtered, holding the base retriever fixed at the
+RRF hybrid (§4). A second, orthogonal ablation holds both axes on and instead varies
+*which retriever seeds the filter*: dense-only versus the RRF hybrid. This is what
+checks the retriever-independence claim in §3/§4 directly — if hard-filtering only
+helped alongside one particular base retriever, that would undercut describing it as a
+standalone, composable mechanism rather than a fix specific to a weak baseline. This
+ablation isn't expected to show one seed strictly dominating the other on every slice;
+a seed-dependent difference on any individual slice is a legitimate, reportable
+observation about how that axis's evidence interacts with lexical versus semantic
+matching, not a failure of the mechanism itself, since the exclusion/confirmation logic
+applied is identical either way.
 
 Evaluated against slices of the approved QA set, drawn along `hop_type` (see
 [data-quality.md](data-quality.md#qa-dataset) for the taxonomy):
@@ -241,8 +268,7 @@ Evaluated against slices of the approved QA set, drawn along `hop_type` (see
   ingesting new source documents. At that sample size, a paired significance test
   (McNemar's exact test on citation-match, a bootstrap CI on recall) is underpowered
   for many of the effect sizes actually observed on the compound-specific slices,
-  regardless of how correct the retrieval logic is — though pairing the dual-axis
-  filter with the stronger of the two available base retrievers (§4, "RRF+dual-axis")
+  regardless of how correct the retrieval logic is — though the proposed system (§4)
   does clear that bar on other slices, so the organic benchmark isn't structurally
   incapable of a significant result, only underpowered for the narrowest, most
   compound-specific comparisons. The controlled synthetic probe
@@ -374,12 +400,13 @@ metric from §6. Notable implementation choices, and their limitations:
   structurally-confirmed candidates rather than a hard precedence tier, so a
   low-confidence structural match and a strong semantic one still compete on the merits
   case by case.
-- **The confirmation boost is re-expressed for the RRF-seeded variant, not reused
-  verbatim.** The dense-seeded system's flat additive boost is calibrated against
-  cosine similarity's ~0-1 range; an RRF score lives on a much smaller, rank-based
-  scale, where that same flat constant would be either negligible or completely
-  dominant. The RRF+dual-axis system instead represents "confirmed" as one more ranked
-  list fed into the same Reciprocal Rank Fusion already combining BM25 and dense — every
+- **The confirmation boost is re-expressed per base ranker, not shared verbatim between
+  the two seed configurations.** The dense-seeded ablation's flat additive boost is
+  calibrated against cosine similarity's ~0-1 range; an RRF score (used by the proposed
+  system's RRF-seeded configuration) lives on a much smaller, rank-based scale, where
+  that same flat constant would be either negligible or completely dominant. The
+  RRF-seeded configuration instead represents "confirmed" as one more ranked list fed
+  into the same Reciprocal Rank Fusion already combining BM25 and dense — every
   confirmed candidate included in it, order among them barely mattering since
   consecutive RRF contributions near the top of a list are nearly equal — keeping the
   underlying design intent (a bounded nudge, not an absolute tier) intact under a

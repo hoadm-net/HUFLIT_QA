@@ -80,11 +80,14 @@ SYNTH_CACHE_PATH = RESULTS_DIR / ".synth_cache.json"
 AUDIT_CACHE_PATH = RESULTS_DIR / ".audit_cache.json"
 
 GENERATION_SLICE = "control_single_hop_plain"
-GENERATION_SYSTEMS = ["B0_flat", "B1_graph_nofilter", "Proposed_dualaxis"]
+# Proposed_dualaxis (dense-seeded ablation) and RRF_dualaxis (the proposed system's
+# RRF-seeded configuration, see docs/rag-design.md#3-4) are both included so the
+# no-regression check covers the actual proposed configuration, not just its ablation.
+GENERATION_SYSTEMS = ["B0_flat", "B1_graph_nofilter", "Proposed_dualaxis", "RRF_dualaxis"]
 
 HARM_CACHE_PATH = RESULTS_DIR / ".harm_cache.json"
 HARM_SLICES = ["amendment_tracing", "cohort_major_scope", "temporal_cohort_scope", "single_hop_appdep"]
-HARM_SYSTEMS = ["B0_flat", "B1_graph_nofilter", "Proposed_dualaxis"]
+HARM_SYSTEMS = ["B0_flat", "B1_graph_nofilter", "Proposed_dualaxis", "RRF_dualaxis"]
 
 load_dotenv(REPO_ROOT / ".env")
 API_KEY = os.environ["OPENROUTER_API_KEY"]
@@ -1285,12 +1288,12 @@ def main():
             detail = harm_result["detail"]
             n = len(detail)
             for baseline in HARM_SYSTEMS:
-                if baseline == "Proposed_dualaxis":
+                if baseline == "RRF_dualaxis":
                     continue
-                b = sum(1 for row in detail if row[baseline] and not row["Proposed_dualaxis"])
-                c = sum(1 for row in detail if row["Proposed_dualaxis"] and not row[baseline])
+                b = sum(1 for row in detail if row[baseline] and not row["RRF_dualaxis"])
+                c = sum(1 for row in detail if row["RRF_dualaxis"] and not row[baseline])
                 p = mcnemar_exact_p(b, c)
-                print(f"  {baseline} vs Proposed_dualaxis: McNemar(b={b},c={c}) p={p:.4f} (n={n})")
+                print(f"  {baseline} vs RRF_dualaxis: McNemar(b={b},c={c}) p={p:.4f} (n={n})")
             print()
         save_cache(SYNTH_CACHE_PATH, synth_cache)
         save_cache(HARM_CACHE_PATH, harm_cache)
