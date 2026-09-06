@@ -249,38 +249,48 @@ Evaluated against slices of the approved QA set, drawn along `hop_type` (see
   that metric already answers the same question (did the retrieved context contain the
   correct source) deterministically.
 - **The answer-level harm metric (§7) conflates two qualitatively different failure
-  modes, by construction.** A manually spot-checked sample of its judged answers found
-  that a sizable share of items scored as "doesn't match the current answer" were
-  actually the Synthesizer honestly declining to state a fact its own retrieved context
-  didn't contain — a safer outcome than the metric's name suggests, not the confident,
-  wrong-version answer the applicability failure mode is actually about. The metric
-  doesn't distinguish "confidently cites a superseded or wrong-scope regulation" from
-  "correctly admits the retrieved context is insufficient" — both count as a miss —
-  which means its reported rate should be read as an upper bound on genuinely
-  misleading answers, not a direct estimate of that specific harm. Splitting these two
-  outcomes into a 3-way judgment (matches / confidently wrong / honestly insufficient)
-  is the natural refinement if this metric becomes central to a future evaluation round.
+  modes — now a 3-way judgment rather than a plain boolean, after a manual spot-check
+  found that a sizable share of items scored "doesn't match" under an earlier 2-way
+  version were actually the Synthesizer honestly declining to state a fact its own
+  retrieved context didn't contain, a materially safer outcome than the metric's name
+  suggests, not the confident, wrong-version answer the applicability failure mode is
+  actually about. The 3-way version separates "confidently cites a superseded or
+  wrong-scope regulation" from "correctly admits the retrieved context is
+  insufficient," since conflating them into one "miss" rate — as the original 2-way
+  version did — would read as an upper bound on genuinely misleading answers rather
+  than a direct estimate of that specific harm.
+- **Two different comparisons answer two different questions, and only one of them
+  isolates the filter's own contribution.** "Does the full proposed system (RRF-seeded
+  retrieval plus the dual-axis filter) beat a simple baseline" and "does the filter
+  itself add anything once the base retriever is already fixed at its best available
+  choice" are not the same claim, and a significant result on the first does not
+  establish the second — if the baseline being compared against uses a different base
+  retriever, part of any measured gain is attributable to that retriever choice, not to
+  the filter. The comparison that isolates the filter's own contribution holds the base
+  retriever fixed (RRF hybrid vs. the same RRF hybrid plus the filter, see §5's
+  retriever-independence ablation run the other way — same two configurations,
+  read for the filter's effect rather than the seed's) and is inherently the more
+  demanding one to power, since it can only detect what the filter changes on top of an
+  already-strong signal.
 - **Statistical evidence for the compound category is triangulated, not read off a
   single sample.** The two hop types unique to this project's contribution
   (`cohort_major_scope`, `temporal_cohort_scope`) are grounded in a narrow structural
   pattern that the corpus only contains a small, fixed number of genuine instances of
   (see data-quality.md) — a ceiling that re-running generation cannot lift without
-  ingesting new source documents. At that sample size, a paired significance test
-  (McNemar's exact test on citation-match, a bootstrap CI on recall) is underpowered
-  for many of the effect sizes actually observed on the compound-specific slices,
-  regardless of how correct the retrieval logic is — though the proposed system (§4)
-  does clear that bar on other slices, so the organic benchmark isn't structurally
-  incapable of a significant result, only underpowered for the narrowest, most
-  compound-specific comparisons. The controlled synthetic probe
-  (`src/ablation_mix_probe.py`, §7) exists to supply the sample size those specific
-  comparisons need: it isolates and validates the SAME retrieval mechanism (do the two
-  filtering axes compose) at a scale large enough for a standalone significant result,
-  while the organic benchmark's role is to confirm the same mechanism holds in the
-  DIRECTION the design predicts on real content. Reporting both is triangulation, not a
+  ingesting new source documents. At that sample size, the retriever-fixed filter
+  ablation above is underpowered for a significant result on citation-match hit-rate in
+  most slices (it reaches significance on recall only, and only on the compound slice),
+  regardless of how correct the filtering logic is. The controlled synthetic probe
+  (`src/ablation_mix_probe.py`, §7) exists to supply the sample size that specific,
+  filter-isolating comparison needs: it isolates and validates the SAME retrieval
+  mechanism (do the two filtering axes compose) at a scale large enough for a
+  standalone significant result, while the organic benchmark's role is to confirm the
+  same mechanism holds in the DIRECTION the design predicts on real content — and, on
+  the compound slice specifically, that the recall-level effect is real even before the
+  hit-rate test has enough power to confirm it. Reporting both is triangulation, not a
   workaround: a mechanism validated in a controlled setting plus consistent real-world
-  direction (and, where the sample size allows, significance on real content too) is a
-  normal, defensible evidentiary structure for a domain-specific system evaluated
-  against a necessarily small, organically-collected benchmark.
+  direction is a normal, defensible evidentiary structure for a domain-specific system
+  evaluated against a necessarily small, organically-collected benchmark.
 - **A citation-match evaluation is only as fair as its gold citations stay current.**
   Because the benchmark and the corpus both grow incrementally, a gold citation that was
   correct when an item was generated can go stale if a later-ingested document fully

@@ -35,7 +35,10 @@ faithfulness and relevancy — a RAGAS-style secondary metric layered on top of 
 primary citation-match metric. Separately, an answer-level harm metric can be run on
 the 4 applicability-dependent slices: the Synthesizer's answer is judged against the
 item's own gold answer for whether it reflects the CURRENT regulation or a superseded
-one — the concrete cost the citation-match metric alone only implies.
+one — the concrete cost the citation-match metric alone only implies. This judgment is
+3-way (matches / confidently cites a wrong version / honestly declines when context is
+insufficient), not a plain boolean, since those last two outcomes carry very different
+real-world risk despite both counting as "doesn't match" in a simpler version.
 
 Usage:
     python src/rag_experiment.py                     # run all 5 slices, all 5 systems
@@ -51,7 +54,7 @@ throughout the project — /embeddings doesn't appear in /models but the endpoin
 work, directly verified). Embedding results are cached by content hash to
 results/.embed_cache.json so a re-run doesn't cost anything a second time. The
 Synthesizer/Auditor/harm-audit stages are cached the same way, to
-results/.synth_cache.json, results/.audit_cache.json, and results/.harm_cache.json.
+results/.synth_cache.json, results/.audit_cache.json, and results/.harm_cache_v2.json.
 """
 
 import argparse
@@ -85,7 +88,10 @@ GENERATION_SLICE = "control_single_hop_plain"
 # no-regression check covers the actual proposed configuration, not just its ablation.
 GENERATION_SYSTEMS = ["B0_flat", "B1_graph_nofilter", "Proposed_dualaxis", "RRF_dualaxis"]
 
-HARM_CACHE_PATH = RESULTS_DIR / ".harm_cache.json"
+# v2: 3-way judgment (matches / confidently wrong / honestly refused) added the
+# "refused" field to the schema — a new cache file avoids stale 2-field entries from
+# the earlier boolean-only version silently missing that key.
+HARM_CACHE_PATH = RESULTS_DIR / ".harm_cache_v2.json"
 HARM_SLICES = ["amendment_tracing", "cohort_major_scope", "temporal_cohort_scope", "single_hop_appdep"]
 HARM_SYSTEMS = ["B0_flat", "B1_graph_nofilter", "Proposed_dualaxis", "RRF_dualaxis"]
 
@@ -1062,9 +1068,13 @@ HARM_SCHEMA = {
                         "type": "boolean",
                         "description": "true nếu nội dung cốt lõi (số liệu, điều kiện, mốc thời gian) của câu trả lời hệ thống khớp với đáp án chuẩn; false nếu hệ thống trả lời theo 1 phiên bản/mốc/ngành KHÁC đáp án chuẩn (vd dựa vào quy định đã hết hiệu lực hoặc không áp dụng cho đúng khóa/ngành được hỏi), kể cả khi câu trả lời nghe trôi chảy, hợp lý.",
                     },
+                    "refused": {
+                        "type": "boolean",
+                        "description": "CHỈ có ý nghĩa khi matches_current=false (để false nếu matches_current=true). true nếu câu trả lời KHÔNG tự tin khẳng định 1 nội dung sai — mà thừa nhận/né tránh vì ngữ cảnh không đủ (vd 'không đủ nguồn để xác định', 'không nêu rõ khóa nào', 'đoạn trích không cho biết'); false nếu câu trả lời tự tin nêu ra 1 số liệu/quy định CỤ THỂ nhưng SAI (không phải đáp án chuẩn) mà không có dấu hiệu nghi ngờ/né tránh.",
+                    },
                     "reason": {"type": "string", "description": "1 câu giải thích ngắn gọn"},
                 },
-                "required": ["item_id", "matches_current", "reason"],
+                "required": ["item_id", "matches_current", "refused", "reason"],
                 "additionalProperties": False,
             },
         }
@@ -1073,7 +1083,12 @@ HARM_SCHEMA = {
     "additionalProperties": False,
 }
 
-HARM_PROMPT = """Bạn là giám khảo kiểm tra xem câu trả lời do hệ thống RAG sinh ra có PHẢN ÁNH ĐÚNG quy định HIỆN HÀNH (đáp án chuẩn) hay dựa nhầm vào quy định CŨ đã hết hiệu lực / không áp dụng cho đúng khóa, ngành được hỏi trong câu hỏi. Với MỖI câu dưới đây, so sánh câu trả lời của hệ thống với đáp án chuẩn: nội dung cốt lõi (số liệu, điều kiện, mốc thời gian, ngành) khớp đáp án chuẩn -> matches_current=true; hệ thống trả lời theo 1 phiên bản/mốc/ngành KHÁC (dù nghe hợp lý, đúng ngữ pháp) -> matches_current=false. Chấm ĐỘC LẬP từng câu. Trả lời cho ĐỦ và ĐÚNG THỨ TỰ item_id được liệt kê.
+HARM_PROMPT = """Bạn là giám khảo kiểm tra xem câu trả lời do hệ thống RAG sinh ra có PHẢN ÁNH ĐÚNG quy định HIỆN HÀNH (đáp án chuẩn) hay dựa nhầm vào quy định CŨ đã hết hiệu lực / không áp dụng cho đúng khóa, ngành được hỏi trong câu hỏi. Với MỖI câu dưới đây, so sánh câu trả lời của hệ thống với đáp án chuẩn:
+- Nội dung cốt lõi (số liệu, điều kiện, mốc thời gian, ngành) khớp đáp án chuẩn -> matches_current=true, refused=false.
+- KHÔNG khớp NHƯNG câu trả lời thừa nhận/né tránh vì ngữ cảnh không đủ (không tự tin khẳng định 1 nội dung cụ thể sai) -> matches_current=false, refused=true. Đây là từ chối AN TOÀN, khác hẳn việc bịa/trích sai.
+- KHÔNG khớp VÀ câu trả lời tự tin nêu ra 1 nội dung cụ thể nhưng SAI (dựa quy định cũ/sai khóa/sai ngành, không có dấu hiệu nghi ngờ) -> matches_current=false, refused=false. Đây là loại lỗi NGUY HẠI nhất — trả lời sai mà nghe như chắc chắn đúng.
+
+Chấm ĐỘC LẬP từng câu. Trả lời cho ĐỦ và ĐÚNG THỨ TỰ item_id được liệt kê.
 
 DANH SÁCH CÂU CẦN CHẤM:
 {batch_text}
@@ -1089,7 +1104,12 @@ def audit_harm_batch(items_with_answer, cache):
     answer states, or a superseded/wrong-scope one instead. This is the applicability
     failure mode this project's whole design targets, measured at the answer level
     rather than the retrieval level (see docs/rag-design.md#6, "answer-level harm
-    metric"). Cached by hash(item id + answer)."""
+    metric"). A 3-way judgment (matches / confidently wrong / honestly refused, via the
+    `refused` field) rather than a plain boolean — a manual spot-check of an earlier
+    2-way version found that a majority of "doesn't match" verdicts were actually the
+    Synthesizer safely declining to state a fact its context didn't support, a very
+    different outcome from confidently citing a superseded regulation, which the plain
+    boolean version couldn't distinguish. Cached by hash(item id + answer)."""
     def key_of(it, answer):
         return _hash(it["id"] + "|" + answer)
 
@@ -1103,7 +1123,7 @@ def audit_harm_batch(items_with_answer, cache):
         parsed, cost = call_llm_json(CHAT_MODEL, HARM_PROMPT.format(batch_text=batch_text), "audits", HARM_SCHEMA)
         by_id = {a["item_id"]: a for a in parsed["audits"]}
         for it, answer, key in batch:
-            cache[key] = by_id.get(it["id"], {"matches_current": False, "reason": "no response"})
+            cache[key] = by_id.get(it["id"], {"matches_current": False, "refused": False, "reason": "no response"})
         print(f"    harm-audit {min(start + SIGNAL_BATCH, len(to_query))}/{len(to_query)} (${cost:.4f})")
     return {it["id"]: cache[key_of(it, answer)] for it, answer in items_with_answer}
 
@@ -1111,11 +1131,14 @@ def audit_harm_batch(items_with_answer, cache):
 def run_harm_eval(items, retrieved_by_system, system_names, synth_cache, harm_cache):
     """Runs Synthesizer + the harm audit on top of each named system's already-computed
     retrieval output, for one slice of applicability-dependent items. Returns
-    {"summary": {system_name: {"outdated_rate": float}}, "detail": [{"id", sys_name:
-    bool matches_current, ...}]} — the detail rows let a caller run a paired
-    significance test (see significance_analysis.py) on this metric the same way as
-    the primary citation-match one, since a sample this size needs it just as much."""
-    per_system_matches = {}
+    {"summary": {system_name: {"outdated_rate", "confidently_wrong_rate",
+    "honest_refusal_rate"}}, "detail": [...]} — outdated_rate is the original 2-way
+    metric (kept for continuity/comparability with earlier runs); confidently_wrong_rate
+    and honest_refusal_rate split it into the two qualitatively different outcomes the
+    2-way version couldn't tell apart (see audit_harm_batch). The detail rows let a
+    caller run a paired significance test (see significance_analysis.py) the same way
+    as the primary citation-match metric."""
+    per_system_audits = {}
     for sys_name in system_names:
         items_with_context = [(it, retrieved_by_system[sys_name][it["id"]]) for it in items]
         print(f"  [{sys_name}] Synthesizer...")
@@ -1123,12 +1146,17 @@ def run_harm_eval(items, retrieved_by_system, system_names, synth_cache, harm_ca
         items_with_answer = [(it, answers[it["id"]]) for it in items]
         print(f"  [{sys_name}] Harm audit...")
         audits = audit_harm_batch(items_with_answer, harm_cache)
-        per_system_matches[sys_name] = {it["id"]: audits[it["id"]]["matches_current"] for it in items}
+        per_system_audits[sys_name] = {it["id"]: audits[it["id"]] for it in items}
     n = len(items)
-    summary = {
-        sys_name: {"outdated_rate": sum(1 for v in matches.values() if not v) / n}
-        for sys_name, matches in per_system_matches.items()
-    }
+    summary = {}
+    for sys_name, audits in per_system_audits.items():
+        wrong = [a for a in audits.values() if not a["matches_current"]]
+        summary[sys_name] = {
+            "outdated_rate": len(wrong) / n,
+            "confidently_wrong_rate": sum(1 for a in wrong if not a["refused"]) / n,
+            "honest_refusal_rate": sum(1 for a in wrong if a["refused"]) / n,
+        }
+    per_system_matches = {sys_name: {iid: a["matches_current"] for iid, a in audits.items()} for sys_name, audits in per_system_audits.items()}
     detail = [{"id": it["id"], **{sys_name: per_system_matches[sys_name][it["id"]] for sys_name in system_names}} for it in items]
     return {"summary": summary, "detail": detail}
 
@@ -1284,7 +1312,8 @@ def main():
             slice_res["harm_eval"] = harm_result
             print(f"=== {slice_name} — answer-level harm (Synthesizer + harm audit) ===")
             for sys_name, m in harm_result["summary"].items():
-                print(f"  {sys_name:22s}  outdated_rate={m['outdated_rate']*100:5.1f}%")
+                print(f"  {sys_name:22s}  outdated_rate={m['outdated_rate']*100:5.1f}%"
+                      f"  (tự tin sai={m['confidently_wrong_rate']*100:5.1f}%, từ chối thành thật={m['honest_refusal_rate']*100:5.1f}%)")
             detail = harm_result["detail"]
             n = len(detail)
             for baseline in HARM_SYSTEMS:
