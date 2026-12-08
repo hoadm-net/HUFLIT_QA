@@ -1,0 +1,219 @@
+[
+  {
+    "id": "gen-0140",
+    "slice": "single_hop_appdep",
+    "reason": "context",
+    "original": "Quy định này áp dụng đối với sinh viên các khóa đào tạo từ năm nào?",
+    "revised": "Quy định về giảng dạy trên hệ thống HLMS áp dụng đối với sinh viên các khóa đào tạo từ năm nào?"
+  },
+  {
+    "id": "gen-0238",
+    "slice": "single_hop_appdep",
+    "reason": "context",
+    "original": "Quyết định này được áp dụng từ khóa nào?",
+    "revised": "Quyết định 730/QĐ-ĐNT về chuẩn đầu ra ngoại ngữ, tin học được áp dụng từ khóa nào?"
+  },
+  {
+    "id": "gen-0253",
+    "slice": "single_hop_appdep",
+    "reason": "context",
+    "original": "Những sinh viên nào thuộc diện được áp dụng quy định hỗ trợ này?",
+    "revised": "Những sinh viên nào thuộc diện được áp dụng Quy định sử dụng Quỹ hỗ trợ sinh viên của HUFLIT?"
+  },
+  {
+    "id": "gen-0449",
+    "slice": "single_hop_appdep",
+    "reason": "context",
+    "original": "Quy chế này áp dụng cho sinh viên thuộc những khóa nào?",
+    "revised": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ của HUFLIT ban hành năm 2021 áp dụng cho sinh viên thuộc những khóa nào?"
+  },
+  {
+    "id": "gen-0044",
+    "slice": "control_single_hop_plain",
+    "reason": "context",
+    "original": "Quy tắc ứng xử này áp dụng cho những ai đang học tập và công tác tại trường?",
+    "revised": "Quy tắc ứng xử trong Nhà trường của HUFLIT áp dụng cho những ai đang học tập và công tác tại trường?"
+  },
+  {
+    "id": "gen-0073",
+    "slice": "control_single_hop_plain",
+    "reason": "context",
+    "original": "Luật này bắt đầu có hiệu lực từ ngày nào?",
+    "revised": "Luật sửa đổi, bổ sung một số điều của Luật Giáo dục (Luật số 123/2025/QH15) bắt đầu có hiệu lực từ ngày nào?"
+  },
+  {
+    "id": "gen-0078",
+    "slice": "control_single_hop_plain",
+    "reason": "context",
+    "original": "Luật này áp dụng cho những đối tượng nào?",
+    "revised": "Luật Giáo dục đại học năm 2025 áp dụng cho những đối tượng nào?"
+  },
+  {
+    "id": "gen-0074",
+    "slice": "control_single_hop_plain",
+    "reason": "context",
+    "original": "Những quy định nào có hiệu lực từ ngày 1 tháng 7 năm 2026?",
+    "revised": "Những quy định nào của Luật số 123/2025/QH15 sửa đổi Luật Giáo dục có hiệu lực từ ngày 1 tháng 7 năm 2026?"
+  },
+  {
+    "id": "gen-0357",
+    "slice": "amendment_tracing",
+    "reason": "context",
+    "original": "Những quy định trước đây nào đã hết hiệu lực khi quy định mới được ban hành, và thời điểm chấm dứt hiệu lực là khi nào?",
+    "revised": "Quy định về tổ chức kiểm tra, đánh giá kết quả học tập của sinh viên HUFLIT ban hành năm 2022 đã bãi bỏ những quy định nào trước đó, và các quy định ấy hết hiệu lực từ khi nào?"
+  },
+  {
+    "id": "gen-0358",
+    "slice": "amendment_tracing",
+    "reason": "context",
+    "original": "Văn bản sửa đổi đã bãi bỏ những quy định và văn bản nào liên quan đến giáo dục đại học?",
+    "revised": "Nghị định 99/2019/NĐ-CP đã bãi bỏ những quy định và văn bản nào liên quan đến giáo dục đại học?"
+  },
+  {
+    "id": "gen-0361",
+    "slice": "amendment_tracing",
+    "reason": "context",
+    "original": "Văn bản mới nêu phạm vi xử lý đối với luật giáo dục như thế nào?",
+    "revised": "Luật số 123/2025/QH15 xử lý các quy định của Luật Giáo dục theo những hình thức nào?"
+  },
+  {
+    "id": "gen-0351",
+    "slice": "amendment_tracing",
+    "reason": "context",
+    "original": "Luật sửa đổi đã biến đổi mô hình và vai trò của cơ quan quản trị ở trường đại học tư thục như thế nào so với quy định trước đây?",
+    "revised": "Luật sửa đổi, bổ sung Luật Giáo dục đại học năm 2018 đã thay đổi mô hình và vai trò của cơ quan quản trị ở trường đại học tư thục như thế nào so với quy định trước đây?"
+  },
+  {
+    "id": "gen-0255",
+    "slice": "single_hop_appdep",
+    "reason": "subject",
+    "original": "Sinh viên năm nhất cần đạt điều kiện học tập nào để được hỗ trợ?",
+    "revised": "Sinh viên năm nhất cần đạt điều kiện học tập nào để được Quỹ hỗ trợ sinh viên của trường hỗ trợ?"
+  },
+  {
+    "id": "gen-0257",
+    "slice": "single_hop_appdep",
+    "reason": "subject",
+    "original": "Sinh viên có kết quả học tập khá được hỗ trợ tối đa bao nhiêu phần trăm học phí mỗi học kỳ?",
+    "revised": "Sinh viên có kết quả học tập khá được Quỹ hỗ trợ sinh viên hỗ trợ tối đa bao nhiêu phần trăm học phí mỗi học kỳ?"
+  },
+  {
+    "id": "gen-0260",
+    "slice": "single_hop_appdep",
+    "reason": "subject",
+    "original": "Khi tiếp tục được hỗ trợ, sinh viên phải hoàn trả bao nhiêu phần trăm số tiền đang mượn trước ngày 31 tháng 7 hằng năm?",
+    "revised": "Để tiếp tục được Quỹ hỗ trợ sinh viên hỗ trợ, sinh viên phải hoàn trả bao nhiêu phần trăm số tiền đang mượn trước ngày 31 tháng 7 hằng năm?"
+  },
+  {
+    "id": "gen-0485",
+    "slice": "single_hop_appdep",
+    "reason": "subject",
+    "original": "Những trường hợp nào về hoàn cảnh gia đình có thể đủ điều kiện được hỗ trợ?",
+    "revised": "Những hoàn cảnh gia đình nào có thể đủ điều kiện được Quỹ hỗ trợ sinh viên hỗ trợ?"
+  },
+  {
+    "id": "gen-0486",
+    "slice": "single_hop_appdep",
+    "reason": "subject",
+    "original": "Hồ sơ mượn tiền từ Quỹ có phải nộp lại đầy đủ mỗi năm không?",
+    "revised": "Hồ sơ mượn tiền từ Quỹ hỗ trợ sinh viên có phải nộp lại đầy đủ mỗi năm không?"
+  },
+  {
+    "id": "gen-0487",
+    "slice": "single_hop_appdep",
+    "reason": "subject",
+    "original": "Sinh viên cần nộp hồ sơ đề nghị hỗ trợ ở đâu và vào thời gian nào?",
+    "revised": "Sinh viên cần nộp hồ sơ đề nghị Quỹ hỗ trợ sinh viên hỗ trợ ở đâu và vào thời gian nào?"
+  },
+  {
+    "id": "gen-0092",
+    "slice": "control_single_hop_plain",
+    "reason": "subject",
+    "original": "Sinh viên trình bày báo cáo trước hội đồng trong khoảng thời gian bao lâu?",
+    "revised": "Khi bảo vệ khóa luận tốt nghiệp, sinh viên trình bày trước hội đồng trong bao lâu?"
+  },
+  {
+    "id": "gen-0062",
+    "slice": "single_hop_appdep",
+    "reason": "subject",
+    "original": "Sinh viên du học tham gia các hoạt động phong trào, ngoại khóa, tình nguyện được cộng bao nhiêu điểm?",
+    "revised": "Sinh viên du học tham gia các hoạt động phong trào, ngoại khóa, tình nguyện được cộng bao nhiêu điểm rèn luyện?"
+  },
+  {
+    "id": "gen-0063",
+    "slice": "single_hop_appdep",
+    "reason": "subject",
+    "original": "Hỗ trợ tích cực các hoạt động được bộ môn, khoa hoặc trường phân công được cộng bao nhiêu điểm?",
+    "revised": "Sinh viên du học hỗ trợ tích cực các hoạt động được bộ môn, khoa hoặc trường phân công thì được cộng bao nhiêu điểm rèn luyện?"
+  },
+  {
+    "id": "gen-0065",
+    "slice": "control_single_hop_plain",
+    "reason": "subject",
+    "original": "Tham gia đề tài nghiên cứu khoa học cấp Bộ được nghiệm thu đạt thì được cộng bao nhiêu điểm?",
+    "revised": "Tham gia đề tài nghiên cứu khoa học cấp Bộ được nghiệm thu đạt thì được cộng bao nhiêu điểm rèn luyện?"
+  },
+  {
+    "id": "gen-0068",
+    "slice": "control_single_hop_plain",
+    "reason": "subject",
+    "original": "Một giấy khen hoặc bằng khen được cộng thêm bao nhiêu điểm?",
+    "revised": "Mỗi giấy khen hoặc bằng khen được cộng thêm bao nhiêu điểm rèn luyện?"
+  },
+  {
+    "id": "gen-0564",
+    "slice": "temporal_cohort_scope",
+    "reason": "subject",
+    "original": "Sinh viên khóa 2023 ngành Kinh doanh quốc tế áp dụng quy định mới hay quy định cũ?",
+    "revised": "Sinh viên khóa 2023 ngành Kinh doanh quốc tế áp dụng chuẩn đầu ra ngoại ngữ, tin học theo quy định mới hay quy định cũ?"
+  },
+  {
+    "id": "gen-0571",
+    "slice": "temporal_cohort_scope",
+    "reason": "machine",
+    "original": "Sinh viên ngành Đông Phương học, chuyên ngành Nhật Bản học, đúng khóa 2019 — khóa bắt đầu vùng chuyển tiếp — phải theo chuẩn đầu ra tiếng Nhật của văn bản nào?",
+    "revised": "Sinh viên ngành Đông Phương học, chuyên ngành Nhật Bản học, khóa 2019 phải theo chuẩn đầu ra tiếng Nhật của văn bản nào?"
+  },
+  {
+    "id": "gen-0574",
+    "slice": "temporal_cohort_scope",
+    "reason": "machine",
+    "original": "Một sinh viên khóa 2019 ngành Ngôn ngữ Trung Quốc nên đối chiếu chuẩn đầu ra với văn bản mới hay tiếp tục theo văn bản cũ?",
+    "revised": "Sinh viên khóa 2019 ngành Ngôn ngữ Trung Quốc áp dụng chuẩn đầu ra theo văn bản mới hay tiếp tục theo văn bản cũ?"
+  },
+  {
+    "id": "gen-0492",
+    "slice": "amendment_tracing",
+    "reason": "machine",
+    "original": "So với quy định trước đây, cách diễn đạt về mức thu dịch vụ phục vụ và hỗ trợ hoạt động giáo dục đã thay đổi ra sao?",
+    "revised": "Quy định về mức thu dịch vụ phục vụ, hỗ trợ hoạt động giáo dục có thay đổi gì sau khi Luật Giáo dục được sửa đổi năm 2025?"
+  },
+  {
+    "id": "trial-11",
+    "slice": "amendment_tracing",
+    "reason": "machine",
+    "original": "Luật số 123/2025/QH15 bãi bỏ những Điều nào của Luật Giáo dục 43/2019/QH14 mà KHÔNG chỉ sửa đổi một phần (tức bãi bỏ toàn bộ Điều)?",
+    "revised": "Luật số 123/2025/QH15 bãi bỏ toàn bộ những Điều nào của Luật Giáo dục 43/2019/QH14?"
+  },
+  {
+    "id": "gen-0303",
+    "slice": "cohort_major_scope",
+    "reason": "machine",
+    "original": "Ba ngành Đông Phương học — Hàn Quốc học, Đông Phương học — Nhật Bản học và Ngôn ngữ Trung Quốc sử dụng những chứng chỉ ngoại ngữ chuyên ngành nào để đáp ứng chuẩn đầu ra?",
+    "revised": "Chuyên ngành Hàn Quốc học và Nhật Bản học (ngành Đông Phương học) và ngành Ngôn ngữ Trung Quốc sử dụng những chứng chỉ ngoại ngữ chuyên ngành nào để đáp ứng chuẩn đầu ra?"
+  },
+  {
+    "id": "gen-0308",
+    "slice": "cohort_major_scope",
+    "reason": "machine",
+    "original": "Các yêu cầu về ngôn ngữ và tin học của Ngôn ngữ Hàn Quốc và Đông Phương học — Hàn Quốc học khác nhau như thế nào?",
+    "revised": "Yêu cầu về ngoại ngữ và tin học của ngành Ngôn ngữ Hàn Quốc và chuyên ngành Hàn Quốc học (ngành Đông Phương học) khác nhau như thế nào?"
+  },
+  {
+    "id": "gen-0237",
+    "slice": "single_hop_appdep",
+    "reason": "machine",
+    "original": "Ngành Đông Phương học — Nhật Bản học chấp nhận chứng chỉ tiếng Nhật nào?",
+    "revised": "Chuyên ngành Nhật Bản học thuộc ngành Đông Phương học chấp nhận chứng chỉ tiếng Nhật nào?"
+  }
+]

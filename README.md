@@ -89,6 +89,12 @@ benchmark.
 │   ├── generate_qa.py       # QA item generation, per hop-type, with grounding + dedup gates
 │   ├── verify_qa.py         # multi-LLM quality verification of generated QA items; --check-stale audits gold citations
 │   ├── rag_experiment.py    # retrieval baselines + proposed technique, evaluated on the QA benchmark
+│   ├── significance_analysis.py  # paired significance tests over a saved experiment result
+│   ├── ablation_mix_probe.py     # synthetic probe for whether the two filtering axes compose
+│   ├── probe_cluster_test.py     # cluster-level significance test for the synthetic probe
+│   ├── component_ablation.py     # per-mechanism ablation + static pre-filter baseline, fixed base retriever
+│   ├── resolver_check.py         # applicability resolver: second-model agreement and latency
+│   ├── offline_graph.py          # rebuilds the experiment's graph inputs from merged JSON, no database
 │   ├── render_pdf_tail.py   # debug utility: render a PDF's last N pages to PNG for manual inspection
 │   └── prompts/              # extraction prompts, one file per topic
 ├── docs/
@@ -100,7 +106,8 @@ benchmark.
 │   ├── raw/                  # source PDFs (not committed)
 │   ├── processed/            # extracted/merged JSON, InfoPage JSON (not committed)
 │   ├── download/             # inbox for new documents awaiting verification (not committed)
-│   └── qa/                   # QA benchmark: generated, verified, and approved items (not committed)
+│   ├── qa/                   # QA benchmark: generated, verified, and approved items (not committed)
+│   └── eval/                 # retrieval evaluation set with gold citations, and per-item experiment outputs
 ├── results/                  # experiment outputs, evaluation numbers (not committed)
 ├── .env.example              # environment variable template — copy to .env
 ├── LICENSE
@@ -153,6 +160,11 @@ python src/verify_qa.py --check-stale  # audit gold citations against fully-supe
 
 # RAG retrieval experiment
 python src/rag_experiment.py           # baselines + proposed technique, evaluated on the QA benchmark
+python src/significance_analysis.py results/rag_experiment_<timestamp>.json
+python src/ablation_mix_probe.py       # synthetic dual-axis probe
+python src/probe_cluster_test.py results/ablation_mix_probe_<timestamp>.json
+python src/component_ablation.py       # per-mechanism ablation, runs from local files and caches
+python src/resolver_check.py           # second-model resolver agreement + resolver latency
 ```
 
 See each script's module docstring for command-line options, and

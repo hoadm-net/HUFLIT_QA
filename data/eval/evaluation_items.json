@@ -1,0 +1,3121 @@
+{
+  "n": 201,
+  "note": "question is the current wording in the dataset. Where question_as_evaluated is present, the item was evaluated with that earlier wording, and the per-item outputs in this folder were produced with it.",
+  "items": [
+    {
+      "id": "gen-0343",
+      "slice": "amendment_tracing",
+      "question": "Quy định về hỗ trợ học phí tại cơ sở giáo dục dân lập, tư thục đã thay đổi ra sao giữa bản trước đây và bản hiện hành?",
+      "gold_sources": [
+        {
+          "doc_id": "43-2019-QH14_luat-giao-duc",
+          "article": 99,
+          "clause": "3",
+          "point": null
+        },
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "24",
+          "point": null
+        }
+      ],
+      "gold_answer": "Nội dung cốt lõi không thay đổi: người học tại cơ sở dân lập, tư thục vẫn được Nhà nước hỗ trợ tiền đóng học phí và Hội đồng nhân dân cấp tỉnh quyết định mức hỗ trợ. Bản hiện hành chỉ thể hiện lại phần này với dấu phẩy thay cho dấu chấm phẩy."
+    },
+    {
+      "id": "gen-0344",
+      "slice": "amendment_tracing",
+      "question": "Hiện nay, việc chuyển nhượng vốn tại các cơ sở giáo dục tư thục phải đáp ứng những yêu cầu nào?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "25",
+          "point": null
+        }
+      ],
+      "gold_answer": "Việc chuyển nhượng vốn phải tuân theo pháp luật về đầu tư, doanh nghiệp và pháp luật liên quan; đồng thời phải bảo đảm trường hoạt động ổn định, không gián đoạn việc giáo dục và bảo vệ quyền lợi của người học, nhà giáo, người lao động. Sau chuyển nhượng, cơ sở giáo dục phải thông báo cho cơ quan quản lý giáo dục theo phân cấp và quy định của Chính phủ."
+    },
+    {
+      "id": "gen-0345",
+      "slice": "amendment_tracing",
+      "question": "Theo quy định hiện hành, Ủy ban nhân dân các cấp thực hiện quản lý nhà nước về giáo dục ở địa phương như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "27",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ủy ban nhân dân các cấp quản lý nhà nước về giáo dục trong phạm vi nhiệm vụ, quyền hạn được phân cấp hoặc ủy quyền theo pháp luật, đồng thời phải bảo đảm các điều kiện để giáo dục phát triển tại địa phương."
+    },
+    {
+      "id": "gen-0346",
+      "slice": "amendment_tracing",
+      "question": "Nhà nước hiện khuyến khích các cơ sở giáo dục Việt Nam mở rộng hợp tác với cơ sở giáo dục uy tín ở nước ngoài theo những hướng nào?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "28",
+          "point": null
+        }
+      ],
+      "gold_answer": "Nhà nước khuyến khích và tạo điều kiện để cơ sở giáo dục Việt Nam lập văn phòng đại diện, mở rộng đào tạo, đầu tư, hợp tác và nghiên cứu khoa học với các cơ sở giáo dục uy tín ở nước ngoài, qua đó quảng bá giáo dục Việt Nam, tiếp cận công nghệ hiện đại và thúc đẩy ngoại giao tri thức."
+    },
+    {
+      "id": "gen-0348",
+      "slice": "amendment_tracing",
+      "question": "So với quy định trước đây, cơ quan quản trị của trường đại học tư thục đã thay đổi như thế nào về tên gọi, chức năng đại diện và quyền quyết định nhân sự hiệu trưởng?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 17,
+          "clause": "2",
+          "point": null
+        },
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định mới thay “hội đồng quản trị” bằng “hội đồng trường” đối với các trường đại học tư thục và mở rộng vai trò từ đại diện duy nhất cho chủ sở hữu sang tổ chức quản trị, đại diện cho nhà đầu tư và các bên có lợi ích liên quan. Hội đồng trường cũng được trao quyền trực tiếp bổ nhiệm, miễn nhiệm, bãi nhiệm hiệu trưởng theo quy chế của cơ sở giáo dục đại học."
+    },
+    {
+      "id": "gen-0349",
+      "slice": "amendment_tracing",
+      "question": "Hiện nay, văn bằng do cơ sở giáo dục nước ngoài cấp được công nhận khi đáp ứng những điều kiện nào và cơ quan nào quy định chi tiết thủ tục công nhận?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "29",
+          "point": null
+        }
+      ],
+      "gold_answer": "Văn bằng nước ngoài được công nhận nếu cơ sở cấp bằng hoạt động hợp pháp, chương trình bảo đảm chất lượng theo nước cấp bằng và phù hợp pháp luật Việt Nam. Bộ trưởng Bộ Giáo dục và Đào tạo quy định chi tiết điều kiện, trình tự, thủ tục và thẩm quyền công nhận."
+    },
+    {
+      "id": "gen-0350",
+      "slice": "amendment_tracing",
+      "question": "Theo quy định hiện nay, việc bảo đảm chất lượng và kiểm định chất lượng được tổ chức ra sao đối với giáo dục mầm non, phổ thông, thường xuyên, nghề nghiệp và đại học?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "30",
+          "point": null
+        }
+      ],
+      "gold_answer": "Đối với giáo dục mầm non, phổ thông và thường xuyên, trọng tâm là đổi mới dạy học, phát triển đội ngũ, tăng cường điều kiện bảo đảm chất lượng, nâng cao quản trị và công nhận trường đạt chuẩn quốc gia. Đối với giáo dục nghề nghiệp và đại học, việc bảo đảm, kiểm định chất lượng thực hiện theo luật chuyên ngành tương ứng."
+    },
+    {
+      "id": "gen-0351",
+      "slice": "amendment_tracing",
+      "question": "Luật sửa đổi, bổ sung Luật Giáo dục đại học năm 2018 đã thay đổi mô hình và vai trò của cơ quan quản trị ở trường đại học tư thục như thế nào so với quy định trước đây?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 17,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định cũ sử dụng mô hình hội đồng quản trị, được thành lập ở cả trường cao đẳng và đại diện duy nhất cho chủ sở hữu. Quy định sửa đổi chuyển sang mô hình hội đồng trường đối với trường đại học tư thục và trường đại học tư thục hoạt động không vì lợi nhuận, với vai trò đại diện cho nhà đầu tư và các bên có lợi ích liên quan.",
+      "question_as_evaluated": "Luật sửa đổi đã biến đổi mô hình và vai trò của cơ quan quản trị ở trường đại học tư thục như thế nào so với quy định trước đây?"
+    },
+    {
+      "id": "gen-0352",
+      "slice": "amendment_tracing",
+      "question": "Hiện nay hội đồng đại học công lập có những nhóm trách nhiệm và quyền hạn lớn nào?",
+      "gold_sources": [
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "13",
+          "point": null
+        }
+      ],
+      "gold_answer": "Theo quy định sửa đổi, hội đồng đại học công lập quyết định chiến lược, kế hoạch và việc tổ chức lại; ban hành các quy chế; đồng thời quyết định phương hướng đào tạo, khoa học và công nghệ, hợp tác quốc tế và bảo đảm chất lượng giáo dục đại học."
+    },
+    {
+      "id": "gen-0353",
+      "slice": "amendment_tracing",
+      "question": "Hiện nay phân hiệu của cơ sở giáo dục đại học Việt Nam tại Việt Nam được xác định về vị trí pháp lý, địa điểm và quan hệ quản lý như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "15",
+          "point": null
+        }
+      ],
+      "gold_answer": "Phân hiệu thuộc cơ cấu tổ chức của cơ sở giáo dục đại học và không có tư cách pháp nhân; phải đặt tại tỉnh hoặc thành phố trực thuộc Trung ương khác nơi đặt trụ sở chính, thực hiện một phần chức năng theo sự chỉ đạo của hiệu trưởng và báo cáo chính quyền địa phương về các hoạt động thuộc thẩm quyền quản lý của địa phương."
+    },
+    {
+      "id": "gen-0354",
+      "slice": "amendment_tracing",
+      "question": "So với quy định cũ, quyền tự chủ của cơ sở giáo dục đại học hiện được đặt ra cùng những điều kiện nền tảng nào?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 32,
+          "clause": "1",
+          "point": null
+        },
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "17",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định cũ ghi nhận quyền tự chủ trong các lĩnh vực chủ yếu và cho phép mức độ tự chủ cao hơn tùy năng lực, xếp hạng và kiểm định. Quy định sửa đổi bổ sung các điều kiện cụ thể: phải có hội đồng trường hoặc hội đồng đại học, đạt chuẩn kiểm định cơ sở, ban hành các quy chế cần thiết, phân quyền gắn với trách nhiệm giải trình và công khai các điều kiện, kết quả chất lượng cùng tỷ lệ có việc làm."
+    },
+    {
+      "id": "gen-0355",
+      "slice": "amendment_tracing",
+      "question": "Cơ chế tự chủ mở ngành đào tạo đã được mở rộng và giới hạn theo lộ trình nào so với quy định trước đây?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 33,
+          "clause": "2",
+          "point": null
+        },
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "18",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định cũ trao quyền tự chủ mở ngành cho đại học quốc gia và cơ sở đạt chuẩn quốc gia trong danh mục ngành đã được phê duyệt nếu đủ năng lực. Quy định sửa đổi áp dụng cơ chế theo lộ trình kiểm định: đủ điều kiện thì được tự chủ mở ngành đại học, đạt kiểm định chương trình đại học thì mở ngành thạc sĩ, và đạt kiểm định chương trình đại học, thạc sĩ thì mở ngành tiến sĩ; một số lĩnh vực bị loại trừ."
+    },
+    {
+      "id": "gen-0356",
+      "slice": "amendment_tracing",
+      "question": "Trách nhiệm quản lý nhà nước của chính quyền cấp tỉnh về giáo dục đại học đã được bổ sung những nội dung gì?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 69,
+          "clause": "4",
+          "point": null
+        },
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "37",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định sửa đổi bổ sung nhiệm vụ hỗ trợ phát triển cơ sở giáo dục đại học trên địa bàn, đồng thời thay yêu cầu bảo đảm mở rộng quy mô bằng yêu cầu nâng cao chất lượng và hiệu quả giáo dục đại học tại địa phương. Các nhiệm vụ về quản lý theo phân cấp, kiểm tra pháp luật và xã hội hóa vẫn được duy trì."
+    },
+    {
+      "id": "gen-0357",
+      "slice": "amendment_tracing",
+      "question": "Quy định về tổ chức kiểm tra, đánh giá kết quả học tập của sinh viên HUFLIT ban hành năm 2022 đã bãi bỏ những quy định nào trước đó, và các quy định ấy hết hiệu lực từ khi nào?",
+      "gold_sources": [
+        {
+          "doc_id": "478-QD-DNT_kiem-tra-danh-gia-ket-qua-hoc-tap_2022",
+          "article": 21,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Hai văn bản bị bãi bỏ là Quy định tạm thời về việc tổ chức thi kết thúc học phần ban hành kèm theo Quyết định số 276/QĐ-ĐNT ngày 10/11/2015 và Nội quy phòng thi kết thúc học phần ban hành kèm theo Quyết định số 267/QĐ-ĐNT ngày 15/9/2017. Cả hai hết hiệu lực kể từ ngày quy định mới có hiệu lực, tức ngày ký.",
+      "question_as_evaluated": "Những quy định trước đây nào đã hết hiệu lực khi quy định mới được ban hành, và thời điểm chấm dứt hiệu lực là khi nào?"
+    },
+    {
+      "id": "gen-0358",
+      "slice": "amendment_tracing",
+      "question": "Nghị định 99/2019/NĐ-CP đã bãi bỏ những quy định và văn bản nào liên quan đến giáo dục đại học?",
+      "gold_sources": [
+        {
+          "doc_id": "99-2019-ND-CP_huong-dan-luat-gddh-sua-doi",
+          "article": 19,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Văn bản sửa đổi bãi bỏ Điều 2, khoản 2 Điều 3 và Điều 6 của Nghị định 141/2013/NĐ-CP; bãi bỏ toàn bộ Nghị định 73/2015/NĐ-CP và Quyết định 70/2014/QĐ-TTg; đồng thời bãi bỏ khoản 4 Điều 7 Nghị định 127/2018/NĐ-CP.",
+      "question_as_evaluated": "Văn bản sửa đổi đã bãi bỏ những quy định và văn bản nào liên quan đến giáo dục đại học?"
+    },
+    {
+      "id": "gen-0359",
+      "slice": "amendment_tracing",
+      "question": "Sau sửa đổi, Hiệu trưởng căn cứ vào những yếu tố nào để quy định việc tính số giờ giảng dạy của giảng viên cho các học phần?",
+      "gold_sources": [
+        {
+          "doc_id": "17-VBHN-BGDDT_2014_quy-che-dao-tao-dh-cd-tin-chi",
+          "article": 3,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sau sửa đổi, Hiệu trưởng quy định việc tính giờ giảng dạy dựa trên giờ giảng trên lớp, giờ thực hành và thực tập, thời gian chuẩn bị khối lượng tự học, việc đánh giá kết quả tự học của sinh viên và thời gian tiếp xúc với sinh viên ngoài giờ lên lớp."
+    },
+    {
+      "id": "gen-0360",
+      "slice": "amendment_tracing",
+      "question": "Hiện nay, khi đăng ký nhập học, sinh viên phải nộp và quản lý giấy tờ như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "17-VBHN-BGDDT_2014_quy-che-dao-tao-dh-cd-tin-chi",
+          "article": 7,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Khi đăng ký nhập học, sinh viên phải nộp giấy tờ theo Quy chế tuyển sinh đại học, cao đẳng hệ chính quy hiện hành. Toàn bộ giấy tờ phải được xếp vào túi hồ sơ riêng của từng sinh viên và được quản lý tại đơn vị do Hiệu trưởng quy định."
+    },
+    {
+      "id": "gen-0361",
+      "slice": "amendment_tracing",
+      "question": "Luật số 123/2025/QH15 xử lý các quy định của Luật Giáo dục theo những hình thức nào?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "31",
+          "point": null
+        }
+      ],
+      "gold_answer": "Văn bản mới thực hiện nhiều dạng xử lý đối với Luật Giáo dục, gồm sửa đổi, bổ sung, thay thế, bỏ một số cụm từ và bãi bỏ một số điều, khoản.",
+      "question_as_evaluated": "Văn bản mới nêu phạm vi xử lý đối với luật giáo dục như thế nào?"
+    },
+    {
+      "id": "gen-0364",
+      "slice": "amendment_tracing",
+      "question": "Hiện nay, sinh viên khuyết tật được cộng điểm khuyến khích vào điểm rèn luyện học kỳ dựa trên kết quả học tập và hoạt động tham gia như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 2,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định hiện hành cho phép cộng thêm điểm khuyến khích vào điểm rèn luyện từng học kỳ. Sinh viên có kết quả học tập từ Khá đến Xuất sắc được hưởng cơ chế này, trong đó điểm cộng từ các hoạt động thuộc các nhóm được nêu sẽ được nhân đôi đối với sinh viên khuyết tật. Cơ chế nhân đôi không áp dụng cho các nội dung về chấp hành quy chế, quy định hoặc tham gia tuần sinh hoạt công dân; chẳng hạn, hoạt động tình nguyện được cộng 3 điểm mỗi lần thì sinh viên khuyết tật được cộng 6 điểm mỗi lần."
+    },
+    {
+      "id": "gen-0492",
+      "slice": "amendment_tracing",
+      "question": "Quy định về mức thu dịch vụ phục vụ, hỗ trợ hoạt động giáo dục có thay đổi gì sau khi Luật Giáo dục được sửa đổi năm 2025?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "24",
+          "point": null
+        },
+        {
+          "doc_id": "43-2019-QH14_luat-giao-duc",
+          "article": 99,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định sửa đổi bỏ dấu chấm phẩy và thay bằng dấu phẩy trước cụm “mức thu được xác định”; về nội dung, nguyên tắc tính đúng, tính đủ chi phí không thay đổi trong hai đoạn được cung cấp.",
+      "question_as_evaluated": "So với quy định trước đây, cách diễn đạt về mức thu dịch vụ phục vụ và hỗ trợ hoạt động giáo dục đã thay đổi ra sao?"
+    },
+    {
+      "id": "gen-0493",
+      "slice": "amendment_tracing",
+      "question": "Hiện nay pháp luật phân loại và quy định hoạt động của các phân hiệu trong và ngoài nước ra sao?",
+      "gold_sources": [
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "15",
+          "point": null
+        },
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 21,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định mới vẫn giữ nguyên việc phân hiệu thuộc cơ cấu tổ chức, không có tư cách pháp nhân và đặt ở địa phương khác, nhưng phân loại cụ thể phân hiệu của cơ sở Việt Nam tại Việt Nam, của cơ sở nước ngoài tại Việt Nam và của cơ sở Việt Nam tại nước ngoài; đồng thời quy định riêng về chủ thể thành lập, chế độ hoạt động và cơ quan báo cáo."
+    },
+    {
+      "id": "trial-07",
+      "slice": "amendment_tracing",
+      "question": "Quy định về học phí tại Điều 99 Luật Giáo dục đã được sửa đổi bởi văn bản nào, và nội dung mới quy định gì về việc xác định mức học phí?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "24",
+          "point": null
+        }
+      ],
+      "gold_answer": "Điều 99 Luật Giáo dục số 43/2019/QH14 đã được sửa đổi, bổ sung bởi Luật số 123/2025/QH15 (Điều 1 Khoản 24). Theo quy định mới, học phí là khoản tiền người học nộp để chi trả một phần hoặc toàn bộ chi phí dịch vụ giáo dục, đào tạo, với mức học phí được xác định theo lộ trình bảo đảm chi phí do Chính phủ quy định; đối với giáo dục nghề nghiệp, giáo dục đại học thì thực hiện theo Luật Giáo dục nghề nghiệp, Luật Giáo dục đại học."
+    },
+    {
+      "id": "trial-08",
+      "slice": "amendment_tracing",
+      "question": "Khoản 3 và Khoản 5 của Điều 105 Luật Giáo dục (về cơ quan quản lý nhà nước về giáo dục) chịu tác động khác nhau như thế nào từ Luật sửa đổi số 123/2025/QH15?",
+      "gold_sources": [
+        {
+          "doc_id": "43-2019-QH14_luat-giao-duc",
+          "article": 105,
+          "clause": "3",
+          "point": null
+        },
+        {
+          "doc_id": "43-2019-QH14_luat-giao-duc",
+          "article": 105,
+          "clause": "5",
+          "point": null
+        },
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "31",
+          "point": "đ"
+        },
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "27",
+          "point": null
+        }
+      ],
+      "gold_answer": "Luật số 123/2025/QH15 tác động khác nhau lên 2 khoản của cùng Điều 105: Khoản 3 bị BÃI BỎ hoàn toàn (Điều 1 Khoản 31 điểm đ), trong khi Khoản 5 được SỬA ĐỔI, BỔ SUNG nội dung mới (Điều 1 Khoản 27) quy định trách nhiệm quản lý nhà nước về giáo dục của UBND các cấp theo phân cấp, ủy quyền."
+    },
+    {
+      "id": "trial-09",
+      "slice": "amendment_tracing",
+      "question": "Quy định về Hội đồng trường của trường đại học tư thục tại Điều 17 Luật Giáo dục đại học đã được sửa đổi ra sao, và ai có quyền trực tiếp bổ nhiệm hiệu trưởng theo quy định mới?",
+      "gold_sources": [
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "Điều 17 Luật Giáo dục đại học số 08/2012/QH13 đã được sửa đổi, bổ sung toàn bộ bởi Luật số 34/2018/QH14 (Điều 1 Khoản 12). Theo quy định mới, Hội đồng trường của trường đại học tư thục (và trường tư thục hoạt động không vì lợi nhuận) được trao quyền trực tiếp bổ nhiệm, miễn nhiệm, bãi nhiệm hiệu trưởng — thay vì chỉ đóng vai trò tổ chức quản trị đại diện nhà đầu tư như trước."
+    },
+    {
+      "id": "trial-10",
+      "slice": "amendment_tracing",
+      "question": "Nhiệm kỳ của hiệu trưởng cơ sở giáo dục đại học được quy định khác nhau như thế nào giữa Luật Giáo dục đại học gốc (08/2012/QH13) và sau khi được Luật 34/2018/QH14 sửa đổi?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 20,
+          "clause": "1",
+          "point": null
+        },
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "14",
+          "point": null
+        }
+      ],
+      "gold_answer": "Theo Luật Giáo dục đại học gốc 08/2012/QH13, nhiệm kỳ hiệu trưởng là cố định 05 năm và không được giữ quá 2 nhiệm kỳ liên tiếp. Luật số 34/2018/QH14 (Điều 1 Khoản 14) đã bỏ quy định cố định này, thay bằng cơ chế linh hoạt: nhiệm kỳ hoặc thời gian bổ nhiệm hiệu trưởng do hội đồng trường/hội đồng đại học tự quyết định, miễn nằm trong phạm vi nhiệm kỳ của chính hội đồng đó. Đây là ví dụ cho thấy để trả lời đúng cần đối chiếu văn bản GỐC với văn bản SỬA ĐỔI thay vì chỉ đọc 1 trong 2."
+    },
+    {
+      "id": "trial-11",
+      "slice": "amendment_tracing",
+      "question": "Luật số 123/2025/QH15 bãi bỏ toàn bộ những Điều nào của Luật Giáo dục 43/2019/QH14?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "31",
+          "point": "đ"
+        }
+      ],
+      "gold_answer": "Theo Điều 1 Khoản 31 điểm đ của Luật số 123/2025/QH15, có 18 Điều của Luật Giáo dục 43/2019/QH14 bị bãi bỏ toàn bộ: Điều 18, 49, 50, 51, 67, 68, 69, 70, 71, 72, 73, 75, 76, 77, 78, 111, 113, 115. (Bên cạnh đó còn một số khoản/điểm riêng lẻ của các Điều khác — như khoản 3 Điều 10, khoản 2 Điều 28, khoản 5 Điều 44, khoản 1 Điều 54, khoản 3-4 Điều 56, khoản 2 Điều 103, khoản 3 Điều 105 — cũng bị bãi bỏ nhưng không phải toàn bộ Điều.)",
+      "question_as_evaluated": "Luật số 123/2025/QH15 bãi bỏ những Điều nào của Luật Giáo dục 43/2019/QH14 mà KHÔNG chỉ sửa đổi một phần (tức bãi bỏ toàn bộ Điều)?"
+    },
+    {
+      "id": "trial-12",
+      "slice": "amendment_tracing",
+      "question": "Điều kiện mở ngành đào tạo trình độ đại học, thạc sĩ, tiến sĩ tại Điều 33 Luật Giáo dục đại học đã được sửa đổi bởi luật nào?",
+      "gold_sources": [
+        {
+          "doc_id": "34-2018-QH14_luat-sua-doi-gddh",
+          "article": 1,
+          "clause": "18",
+          "point": null
+        }
+      ],
+      "gold_answer": "Điều 33 Luật Giáo dục đại học số 08/2012/QH13 đã được sửa đổi, bổ sung bởi Luật số 34/2018/QH14 (Điều 1 Khoản 18), quy định lại điều kiện để cơ sở giáo dục đại học được mở ngành đào tạo ở cả 3 trình độ đại học, thạc sĩ, tiến sĩ."
+    },
+    {
+      "id": "gen-0300",
+      "slice": "cohort_major_scope",
+      "question": "Nếu học Ngôn ngữ Anh thay vì Công nghệ thông tin thì chuẩn ngoại ngữ đầu ra cao hơn như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngôn ngữ Anh yêu cầu Khung CEFR C1, TOEIC 780, IELTS 7.0 và các mức tương đương cao hơn, trong khi Công nghệ thông tin yêu cầu CEFR B1, TOEIC 450 và IELTS 4.0. Hai ngành có cùng yêu cầu tin học: MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0301",
+      "slice": "cohort_major_scope",
+      "question": "Sinh viên Quản trị kinh doanh và Kinh doanh quốc tế có phải đáp ứng cùng một chuẩn ngoại ngữ và tin học không?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Có. Quản trị kinh doanh và Kinh doanh quốc tế có cùng chuẩn CEFR B2, cùng các mức TOEIC, IELTS, TOEFL, Cambridge English và APTIS, đồng thời cùng yêu cầu tin học MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0302",
+      "slice": "cohort_major_scope",
+      "question": "Chuẩn TOEIC của Luật kinh tế có gì khác giữa giai đoạn 2019–2020 và từ năm 2021 trở đi, so với Tài chính - Ngân hàng và Kế toán?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "8",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "9",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "10",
+          "point": null
+        }
+      ],
+      "gold_answer": "Luật kinh tế yêu cầu TOEIC 500 đối với năm 2019–2020 và tăng lên 520 từ năm 2021 trở đi. Tài chính - Ngân hàng và Kế toán vẫn yêu cầu TOEIC 500. Cả ba ngành đều có CEFR B1, IELTS 4.5, các mức TOEFL, Cambridge English, APTIS và chuẩn tin học giống nhau theo nội dung được cho."
+    },
+    {
+      "id": "gen-0303",
+      "slice": "cohort_major_scope",
+      "question": "Chuyên ngành Hàn Quốc học và Nhật Bản học (ngành Đông Phương học) và ngành Ngôn ngữ Trung Quốc sử dụng những chứng chỉ ngoại ngữ chuyên ngành nào để đáp ứng chuẩn đầu ra?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "11",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "12",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "13",
+          "point": null
+        }
+      ],
+      "gold_answer": "Đông Phương học — Hàn Quốc học chấp nhận TOPIK cấp 4 hoặc KLAT cấp độ 4; Đông Phương học — Nhật Bản học chấp nhận JLPT N2 hoặc J-Test cấp độ C; Ngôn ngữ Trung Quốc chấp nhận HSK cấp độ 5 hoặc TOCFL cấp độ 5. Cả ba ngành đều yêu cầu tin học MOS (Word, Excel) hoặc Module 7,8,9.",
+      "question_as_evaluated": "Ba ngành Đông Phương học — Hàn Quốc học, Đông Phương học — Nhật Bản học và Ngôn ngữ Trung Quốc sử dụng những chứng chỉ ngoại ngữ chuyên ngành nào để đáp ứng chuẩn đầu ra?"
+    },
+    {
+      "id": "gen-0304",
+      "slice": "cohort_major_scope",
+      "question": "Nếu học Công nghệ thông tin thay vì Thương mại điện tử thì chuẩn đầu ra ngoại ngữ và tin học khác nhau như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Thương mại điện tử yêu cầu TOEIC và IELTS cao hơn Công nghệ thông tin (TOEIC 500 so với 450; IELTS 4.5 so với 4.0). Các chuẩn TOEFL, Cambridge English, APTIS và yêu cầu tin học của hai ngành giống nhau."
+    },
+    {
+      "id": "gen-0305",
+      "slice": "cohort_major_scope",
+      "question": "Chuẩn đầu ra của Quản trị kinh doanh và Quan hệ quốc tế giống và khác nhau ở những điểm nào?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "6",
+          "point": null
+        }
+      ],
+      "gold_answer": "Hai ngành giống nhau về IELTS 5.5, TOEFL ITP/iBT 500/61, Cambridge English 160, APTIS B2 và yêu cầu tin học MOS (Word, Excel) hoặc Module 7,8,9. Quản trị kinh doanh yêu cầu TOEIC 600, cao hơn mức TOEIC 550 của Quan hệ quốc tế."
+    },
+    {
+      "id": "gen-0306",
+      "slice": "cohort_major_scope",
+      "question": "Những ngành nào cùng yêu cầu TOEIC 600, IELTS 5.5 và chứng chỉ tin học MOS hoặc Module 7,8,9?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "4",
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ba ngành cùng có chuẩn đầu ra ngoại ngữ TOEIC 600, IELTS 5.5, TOEFL ITP/iBT 500/61, Cambridge English 160, APTIS B2 và cùng yêu cầu tin học MOS (Word, Excel) hoặc Module 7,8,9: Quản trị kinh doanh, Kinh doanh quốc tế, và Logistics và quản lý chuỗi cung ứng."
+    },
+    {
+      "id": "gen-0307",
+      "slice": "cohort_major_scope",
+      "question": "Giữa Luật và Tài chính - Ngân hàng, ngành nào có chuẩn ngoại ngữ cao hơn và yêu cầu tin học khác nhau ra sao?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "10",
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "Luật có yêu cầu TOEIC cao hơn Tài chính - Ngân hàng (520 so với 500). Hai ngành có cùng chuẩn IELTS, TOEFL, Cambridge English, APTIS và cùng yêu cầu tin học MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0308",
+      "slice": "cohort_major_scope",
+      "question": "Yêu cầu về ngoại ngữ và tin học của ngành Ngôn ngữ Hàn Quốc và chuyên ngành Hàn Quốc học (ngành Đông Phương học) khác nhau như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "17",
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "18",
+          "point": null
+        }
+      ],
+      "gold_answer": "Hai ngành cùng yêu cầu tiếng Hàn TOPIK cấp 4 và cùng yêu cầu tin học MOS (Word, Excel) hoặc Module 7,8,9. Đông Phương học — Hàn Quốc học có thêm lựa chọn chứng chỉ KLAT cấp độ 4, còn Ngôn ngữ Hàn Quốc chỉ nêu TOPIK cấp 4.",
+      "question_as_evaluated": "Các yêu cầu về ngôn ngữ và tin học của Ngôn ngữ Hàn Quốc và Đông Phương học — Hàn Quốc học khác nhau như thế nào?"
+    },
+    {
+      "id": "gen-0310",
+      "slice": "cohort_major_scope",
+      "question": "Nếu chỉ xét chuẩn tiếng Nhật, ngành nào yêu cầu mức cao hơn giữa Ngôn ngữ Nhật và Nhật Bản học từ khóa 2019 trở về sau?",
+      "gold_sources": [
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        },
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Ngôn ngữ Nhật yêu cầu mức cao hơn về tiếng Nhật: JLPT N2, J-Test cấp độ C hoặc NAT-TEST 2Q, trong khi Nhật Bản học từ khóa 2019 trở về sau yêu cầu JLPT N3, J-Test cấp độ D hoặc NAT-TEST 3Q. Chuẩn tin học của hai ngành là như nhau."
+    },
+    {
+      "id": "trial-25",
+      "slice": "cohort_major_scope",
+      "question": "Chuẩn đầu ra tiếng Nhật cho chuyên ngành Nhật Bản học có khác nhau giữa sinh viên khóa 2018 trở về trước và khóa 2019 trở về sau hay không?",
+      "gold_sources": [
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        },
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 4,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Không khác nhau — Quyết định 1851/QĐ-ĐNT áp dụng THỐNG NHẤT cùng một mức chuẩn đầu ra tiếng Nhật (JLPT N3 / J-Test cấp D / NAT-TEST 3Q) cho cả 2 nhóm khóa (2018 trở về trước và 2019 trở về sau), dù văn bản liệt kê chúng thành 2 khoản riêng biệt — đây là điểm dễ gây hiểu lầm là có khác biệt nếu chỉ đọc 1 trong 2 khoản."
+    },
+    {
+      "id": "trial-26",
+      "slice": "cohort_major_scope",
+      "question": "Giữa 2 chuyên ngành cùng thuộc Đông Phương học tại HUFLIT là Hàn Quốc học và Nhật Bản học (khóa 2019), yêu cầu chứng chỉ ngoại ngữ khác nhau như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "11",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "Khác nhau về loại ngoại ngữ và thang chứng chỉ tương ứng: chuyên ngành Hàn Quốc học yêu cầu tiếng Hàn (TOPIK cấp 4 hoặc KLAT cấp 4), còn chuyên ngành Nhật Bản học yêu cầu tiếng Nhật (JLPT N2 hoặc J-Test cấp C) — mỗi chuyên ngành trong cùng ngành Đông Phương học có chuẩn đầu ra ngoại ngữ gắn với chính ngôn ngữ chuyên ngành đó, không dùng chung 1 chuẩn."
+    },
+    {
+      "id": "trial-30",
+      "slice": "cohort_major_scope",
+      "question": "Ngành Đông Phương học có bao nhiêu chuyên ngành được quy định chuẩn đầu ra riêng trong Quyết định 730/QĐ-ĐNT, và đó là những chuyên ngành nào?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "11",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "2 chuyên ngành: Hàn Quốc học và Nhật Bản học, mỗi chuyên ngành có chuẩn đầu ra ngoại ngữ RIÊNG gắn với chính ngôn ngữ đang học (không dùng 1 chuẩn ngoại ngữ chung cho toàn ngành Đông Phương học) — minh họa rõ tính chất \"áp dụng song song theo chuyên ngành\" (cohort_major_scope) mà một câu hỏi chỉ nhắc \"ngành Đông Phương học\" mà không chỉ rõ chuyên ngành sẽ không thể trả lời chính xác nếu không liệt kê đủ cả 2 nhánh."
+    },
+    {
+      "id": "gen-0564",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2023 ngành Kinh doanh quốc tế áp dụng chuẩn đầu ra ngoại ngữ, tin học theo quy định mới hay quy định cũ?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên khóa 2023 ngành Kinh doanh quốc tế áp dụng văn bản mới 465/QĐ-ĐNT, vì thuộc nhóm từ khóa 2023 trở đi; quy định cũ 730/QĐ-ĐNT không phải văn bản áp dụng cho trường hợp này.",
+      "question_as_evaluated": "Sinh viên khóa 2023 ngành Kinh doanh quốc tế áp dụng quy định mới hay quy định cũ?"
+    },
+    {
+      "id": "gen-0565",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2019 chuyên ngành Nhật Bản học thuộc ngành Đông Phương học phải áp dụng chuẩn đầu ra tiếng Nhật theo quy định nào, và có áp dụng quy định tương ứng của văn bản trước đó không?",
+      "gold_sources": [
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 2,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên khóa 2019 chuyên ngành Nhật Bản học thuộc ngành Đông Phương học áp dụng quy định mới về Chuẩn đầu ra tiếng Nhật; không áp dụng quy định tương ứng trong văn bản cũ."
+    },
+    {
+      "id": "gen-0566",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2022 ngành Ngôn ngữ Anh phải áp dụng chuẩn đầu ra theo quy định cũ hay quy định mới?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "15",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên ngành Ngôn ngữ Anh thuộc khóa 2022 nằm trong nhóm khóa 2019–2022, nên tiếp tục áp dụng quy định cũ tại Quyết định 730/QĐ-ĐNT; quy định mới tại Quyết định 465/QĐ-ĐNT chỉ áp dụng từ khóa 2023 trở đi."
+    },
+    {
+      "id": "gen-0567",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2019 ngành Công nghệ thông tin hiện phải theo chuẩn đầu ra của văn bản nào, và có phải áp dụng yêu cầu tin học của văn bản mới không?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên ngành Công nghệ thông tin khóa 2019 thuộc nhóm khóa 2019–2022 nên áp dụng văn bản cũ là Quyết định 730/QĐ-ĐNT. Vì vậy, sinh viên này không áp dụng riêng yêu cầu tin học của văn bản mới; theo quy định cũ, tin học là MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0568",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2022 ngành Quản trị kinh doanh phải dùng chuẩn đầu ra của văn bản nào?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên ngành Quản trị kinh doanh khóa 2022 tiếp tục áp dụng văn bản cũ, Quyết định 730/QĐ-ĐNT, vì thuộc nhóm khóa 2019–2022. Văn bản mới, Quyết định 465/QĐ-ĐNT, áp dụng cho khóa 2023 trở đi."
+    },
+    {
+      "id": "gen-0569",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2023 ngành Quan hệ quốc tế áp dụng chuẩn đầu ra theo quy định nào, và quy định cũ còn áp dụng cho trường hợp này không?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "6",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên ngành Quan hệ quốc tế khóa 2023 áp dụng quy định mới tại Quyết định 465/QĐ-ĐNT. Quy định cũ tại Quyết định 730/QĐ-ĐNT không áp dụng cho sinh viên khóa 2023; quy định đó tiếp tục dành cho nhóm khóa 2019–2022."
+    },
+    {
+      "id": "gen-0570",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên ngành Đông Phương học, chuyên ngành Nhật Bản học, thuộc khóa 2018 thì áp dụng quy định chuẩn đầu ra của văn bản nào: văn bản mới hay quy định cũ?",
+      "gold_sources": [
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên khóa 2018 thuộc nhóm từ khóa 2018 trở về trước, nên áp dụng quy định của văn bản mới 1851-QĐ-ĐNT; quy định cũ tại 730-QĐ-ĐNT không còn là văn bản áp dụng cho nhóm này."
+    },
+    {
+      "id": "gen-0571",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên ngành Đông Phương học, chuyên ngành Nhật Bản học, khóa 2019 phải theo chuẩn đầu ra tiếng Nhật của văn bản nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên khóa 2019 thuộc nhóm từ khóa 2019 trở về sau, nên áp dụng văn bản mới 1851-QĐ-ĐNT, với chuẩn tiếng Nhật JLPT N3, J-Test cấp độ D hoặc NAT-TEST 3Q. Không áp dụng chuẩn cũ JLPT N2 hoặc J-Test cấp độ C của 730-QĐ-ĐNT.",
+      "question_as_evaluated": "Sinh viên ngành Đông Phương học, chuyên ngành Nhật Bản học, đúng khóa 2019 — khóa bắt đầu vùng chuyển tiếp — phải theo chuẩn đầu ra tiếng Nhật của văn bản nào?"
+    },
+    {
+      "id": "gen-0574",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2019 ngành Ngôn ngữ Trung Quốc áp dụng chuẩn đầu ra theo văn bản mới hay tiếp tục theo văn bản cũ?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "13",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên khóa 2019 ngành Ngôn ngữ Trung Quốc thuộc nhóm khóa 2019–2022, nên tiếp tục áp dụng văn bản cũ 730/QĐ-ĐNT, không áp dụng chuẩn của văn bản mới 465/QĐ-ĐNT.",
+      "question_as_evaluated": "Một sinh viên khóa 2019 ngành Ngôn ngữ Trung Quốc nên đối chiếu chuẩn đầu ra với văn bản mới hay tiếp tục theo văn bản cũ?"
+    },
+    {
+      "id": "gen-0575",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2023 ngành Luật kinh tế áp dụng chuẩn đầu ra theo văn bản nào, và có phải tiếp tục dùng quy định cũ không?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "11",
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "8",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên khóa 2023 ngành Luật kinh tế áp dụng văn bản mới 465/QĐ-ĐNT; không tiếp tục áp dụng văn bản cũ 730/QĐ-ĐNT, vì văn bản mới áp dụng từ khóa 2023 trở đi."
+    },
+    {
+      "id": "gen-0576",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2022 ngành Công nghệ thông tin phải áp dụng chuẩn đầu ra theo quy định nào, và yêu cầu cụ thể về ngoại ngữ, tin học ra sao?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Vì sinh viên khóa 2022 chưa thuộc nhóm áp dụng từ khóa 2023 trở đi, sinh viên này vẫn áp dụng văn bản cũ 730/QĐ-ĐNT. Theo đó, chuẩn đầu ra là CEFR B1; ngoại ngữ gồm TOEIC 450, IELTS 4.0, TOEFL ITP/CBT/iBT 450/133/45, Cambridge English 140 hoặc APTIS B1; tin học cần MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0577",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên khóa 2022 ngành Tài chính - Ngân hàng phải theo quy định cũ hay mới, và chuẩn ngoại ngữ, tin học nào được dùng để đánh giá?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 2,
+          "clause": null,
+          "point": null
+        },
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "9",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên khóa 2022 ngành Tài chính - Ngân hàng áp dụng văn bản cũ 730/QĐ-ĐNT, không phải văn bản mới 465/QĐ-ĐNT, vì khóa 2022 thuộc nhóm chưa chuyển sang quy định áp dụng từ khóa 2023. Chuẩn là CEFR B1; ngoại ngữ gồm TOEIC 500, IELTS 4.5, TOEFL ITP/CBT/iBT 450/133/45, Cambridge English 140 hoặc APTIS B1; tin học là MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0578",
+      "slice": "temporal_cohort_scope",
+      "question": "Sinh viên chuyên ngành Hàn Quốc học thuộc ngành Đông Phương học từ khóa 2019 áp dụng quy định nào về TOPIK, và có thuộc quy định TOPIK cấp 4 dành cho ngành Ngôn ngữ Hàn Quốc hay không?",
+      "gold_sources": [
+        {
+          "doc_id": "2232-QD-DNT_2024_dieu-chinh-chuan-dau-ra-tieng-han",
+          "article": 1,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên chuyên ngành Hàn Quốc học thuộc ngành Đông Phương học từ khóa 2019 áp dụng quy định mới về TOPIK, tức xét thang điểm TOPIK II từ 135 điểm. Quy định TOPIK cấp 4 dành cho ngành Ngôn ngữ Hàn Quốc không phải là quy định áp dụng cho chuyên ngành này."
+    },
+    {
+      "id": "gen-0005",
+      "slice": "single_hop_appdep",
+      "question": "Nếu học lại một học phần đã đạt để cải thiện điểm, điểm nào được tính?",
+      "gold_sources": [
+        {
+          "doc_id": "06-QyD-DNT_2013_dao-tao-cao-dang-dai-hoc-tin-chi",
+          "article": 17,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Khi học lại học phần đã đạt để cải thiện điểm, điểm trung bình học phần được tính là điểm cao nhất trong các lần học."
+    },
+    {
+      "id": "gen-0007",
+      "slice": "single_hop_appdep",
+      "question": "Để được công nhận tốt nghiệp đại học, sinh viên phải tích lũy tối thiểu bao nhiêu tín chỉ?",
+      "gold_sources": [
+        {
+          "doc_id": "06-QyD-DNT_2013_dao-tao-cao-dang-dai-hoc-tin-chi",
+          "article": 20,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên đại học phải tích lũy không dưới 140 tín chỉ, kể cả khóa luận tốt nghiệp."
+    },
+    {
+      "id": "gen-0054",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên bị kỷ luật khiển trách thì kết quả rèn luyện tối đa được xếp loại nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 10,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Trong thời gian bị kỷ luật khiển trách, sinh viên không được xếp loại rèn luyện cao hơn loại Khá."
+    },
+    {
+      "id": "gen-0055",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên nghỉ học tạm thời có được bảo lưu kết quả rèn luyện không?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 10,
+          "clause": "7",
+          "point": null
+        }
+      ],
+      "gold_answer": "Có. Kết quả rèn luyện được bảo lưu và sinh viên sẽ được đánh giá lại khi trở lại học tập theo quy định."
+    },
+    {
+      "id": "gen-0058",
+      "slice": "single_hop_appdep",
+      "question": "Nếu bị xếp loại rèn luyện kém trong hai học kỳ liên tục thì sinh viên phải chịu hậu quả gì?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 16,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên phải tạm ngừng học ít nhất một học kỳ tiếp theo; nếu lần thứ hai bị xếp loại kém trong hai học kỳ liên tục thì sẽ bị buộc thôi học."
+    },
+    {
+      "id": "gen-0061",
+      "slice": "single_hop_appdep",
+      "question": "Nếu sinh viên du học được xếp loại A trở lên tại trường trao đổi thì được cộng bao nhiêu điểm rèn luyện?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-sv-du-hoc",
+          "article": 1,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên được cộng 20 điểm rèn luyện nếu đạt xếp loại A trở lên tại trường trao đổi."
+    },
+    {
+      "id": "gen-0062",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên du học tham gia các hoạt động phong trào, ngoại khóa, tình nguyện được cộng bao nhiêu điểm rèn luyện?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-sv-du-hoc",
+          "article": 1,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên được cộng 15 điểm khi tham gia các hoạt động phong trào, ngoại khóa, tình nguyện do các đơn vị hợp pháp tổ chức trong thời gian du học.",
+      "question_as_evaluated": "Sinh viên du học tham gia các hoạt động phong trào, ngoại khóa, tình nguyện được cộng bao nhiêu điểm?"
+    },
+    {
+      "id": "gen-0063",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên du học hỗ trợ tích cực các hoạt động được bộ môn, khoa hoặc trường phân công thì được cộng bao nhiêu điểm rèn luyện?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-sv-du-hoc",
+          "article": 1,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên được cộng 15 điểm nếu hỗ trợ và tham gia tích cực các hoạt động được phân công và được đơn vị xác nhận.",
+      "question_as_evaluated": "Hỗ trợ tích cực các hoạt động được bộ môn, khoa hoặc trường phân công được cộng bao nhiêu điểm?"
+    },
+    {
+      "id": "gen-0064",
+      "slice": "single_hop_appdep",
+      "question": "Tổng điểm rèn luyện trong học kỳ tối đa là bao nhiêu điểm?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-sv-du-hoc",
+          "article": 1,
+          "clause": "6",
+          "point": null
+        }
+      ],
+      "gold_answer": "Tổng điểm rèn luyện sinh viên đạt được trong học kỳ tối đa là 100 điểm."
+    },
+    {
+      "id": "gen-0069",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên khuyết tật có kết quả học tập loại Khá được cộng thêm bao nhiêu điểm khuyến khích?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-theo-hoc-ky",
+          "article": 9,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên khuyết tật đạt kết quả học tập loại Khá được cộng thêm 15 điểm khuyến khích."
+    },
+    {
+      "id": "gen-0088",
+      "slice": "single_hop_appdep",
+      "question": "Muốn đủ điều kiện làm khóa luận, sinh viên phải hoàn thành ít nhất bao nhiêu phần trăm tín chỉ của chương trình?",
+      "gold_sources": [
+        {
+          "doc_id": "1539-QD-DNT_2022_quy-dinh-khoa-luan-tot-nghiep",
+          "article": 4,
+          "clause": "1",
+          "point": "a"
+        }
+      ],
+      "gold_answer": "Sinh viên phải đạt từ 85% tổng số tín chỉ của chương trình đào tạo trở lên."
+    },
+    {
+      "id": "gen-0098",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên có thể phản hồi, đánh giá những nội dung nào trong hoạt động bảo đảm chất lượng?",
+      "gold_sources": [
+        {
+          "doc_id": "155-QD-DNT_2021_bao-dam-chat-luong-giao-duc",
+          "article": 8,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên có thể đánh giá hoạt động giảng dạy, hoạt động quản lý và phục vụ đào tạo, chương trình đào tạo nếu là người học năm cuối, cũng như mức độ hài lòng về chất lượng phục vụ của Trường."
+    },
+    {
+      "id": "gen-0105",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên năm nhất khuyết tật mức độ nặng được giảm bao nhiêu phần trăm học phí?",
+      "gold_sources": [
+        {
+          "doc_id": "1563-QD-DNT_hoc-bong",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên năm I khuyết tật mức độ nặng được học bổng tương đương 30% học phí năm học."
+    },
+    {
+      "id": "gen-0108",
+      "slice": "single_hop_appdep",
+      "question": "Điểm trung bình học tập và điểm rèn luyện tối thiểu để đạt danh hiệu sinh viên giỏi là bao nhiêu đối với khóa từ năm 2021 về sau?",
+      "gold_sources": [
+        {
+          "doc_id": "1563-QD-DNT_hoc-bong",
+          "article": 6,
+          "clause": "1",
+          "point": "c"
+        }
+      ],
+      "gold_answer": "Đối với khóa 2021 về sau, sinh viên cần điểm trung bình học tập từ 3,2/4 và điểm rèn luyện từ 80 điểm trở lên."
+    },
+    {
+      "id": "gen-0110",
+      "slice": "single_hop_appdep",
+      "question": "Thủ khoa trường theo phương thức xét tuyển học bạ được nhận học bổng bao nhiêu?",
+      "gold_sources": [
+        {
+          "doc_id": "1563-QD-DNT_hoc-bong",
+          "article": 19,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Thủ khoa trường theo phương thức xét tuyển học bạ được học bổng 50% học phí mỗi năm và được duy trì có điều kiện."
+    },
+    {
+      "id": "gen-0114",
+      "slice": "single_hop_appdep",
+      "question": "Người học có hoàn cảnh đặc biệt khó khăn có được cộng điểm rèn luyện không?",
+      "gold_sources": [
+        {
+          "doc_id": "16-2015-TT-BGDDT_danh-gia-ren-luyen",
+          "article": 10,
+          "clause": "6",
+          "point": null
+        }
+      ],
+      "gold_answer": "Có. Người học thuộc các trường hợp này, nếu có xác nhận của địa phương và không thể tham gia hoặc đáp ứng yêu cầu chung, có thể được ưu tiên, khuyến khích và cộng điểm dựa trên nỗ lực, tiến bộ."
+    },
+    {
+      "id": "gen-0139",
+      "slice": "single_hop_appdep",
+      "question": "Moodle được áp dụng chính thức từ thời điểm nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1846-QD-DNT_2022_giang-day-he-thong-hlms",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Moodle được áp dụng chính thức từ học kỳ I năm học 2023-2024."
+    },
+    {
+      "id": "gen-0140",
+      "slice": "single_hop_appdep",
+      "question": "Quy định về giảng dạy trên hệ thống HLMS áp dụng đối với sinh viên các khóa đào tạo từ năm nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1846-QD-DNT_2022_giang-day-he-thong-hlms",
+          "article": 18,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định áp dụng đối với sinh viên các khóa đào tạo từ năm 2021, bắt đầu từ học kỳ 1 năm học 2023-2024.",
+      "question_as_evaluated": "Quy định này áp dụng đối với sinh viên các khóa đào tạo từ năm nào?"
+    },
+    {
+      "id": "gen-0141",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên ngành Ngôn ngữ Nhật từ khóa 2024 cần đạt chuẩn ngoại ngữ nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên ngành Ngôn ngữ Nhật cần đạt một trong các chứng chỉ: Tiếng Nhật JLPT N2, J-Test cấp độ C hoặc NAT-TEST 2Q."
+    },
+    {
+      "id": "gen-0142",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên ngành Trí tuệ nhân tạo cần đạt mức TOEIC bao nhiêu để đáp ứng chuẩn đầu ra ngoại ngữ?",
+      "gold_sources": [
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 4,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên ngành Trí tuệ nhân tạo có thể đáp ứng chuẩn ngoại ngữ bằng TOEIC 450 hoặc một trong các chứng chỉ tương đương được liệt kê."
+    },
+    {
+      "id": "gen-0143",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên Nhật Bản học từ khóa 2019 trở về sau cần đạt chuẩn tiếng Nhật nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên Nhật Bản học từ khóa 2019 trở về sau cần đạt một trong các chuẩn: JLPT N3, J-Test cấp độ D hoặc NAT-TEST 3Q."
+    },
+    {
+      "id": "gen-0157",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên ngành Công nghệ thông tin cần đạt chuẩn ngoại ngữ nào và có bắt buộc chứng chỉ tin học quốc tế riêng không?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Công nghệ thông tin yêu cầu một trong các chuẩn ngoại ngữ gồm TOEIC 450, IELTS 4.0, TOEFL ITP/iBT 450/45, Cambridge English 140 hoặc APTIS B1; không yêu cầu chứng chỉ tin học quốc tế riêng."
+    },
+    {
+      "id": "gen-0158",
+      "slice": "single_hop_appdep",
+      "question": "Chuẩn ngoại ngữ và tin học của ngành Quản trị kinh doanh là gì?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Quản trị kinh doanh yêu cầu TOEIC 600, IELTS 5.5, TOEFL ITP/iBT 500/61, Cambridge English 160 hoặc APTIS B2; tin học yêu cầu MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0159",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên ngành Quan hệ quốc tế cần đạt chứng chỉ ngoại ngữ và tin học ở mức nào?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "6",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Quan hệ quốc tế yêu cầu TOEIC 550, IELTS 5.5, TOEFL ITP/iBT 500/61, Cambridge English 160 hoặc APTIS B2; tin học yêu cầu MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0161",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên ngành Tài chính - Ngân hàng có thể đáp ứng chuẩn ngoại ngữ bằng những chứng chỉ nào?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên ngành Tài chính - Ngân hàng có thể đáp ứng chuẩn ngoại ngữ bằng TOEIC 500, IELTS 4.5, TOEFL ITP/iBT 450/45, Cambridge English 140 hoặc APTIS B1."
+    },
+    {
+      "id": "gen-0162",
+      "slice": "single_hop_appdep",
+      "question": "Chuẩn đầu ra của ngành Ngôn ngữ Anh về ngoại ngữ và tin học gồm những gì?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "15",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Ngôn ngữ Anh yêu cầu TOEIC 780, IELTS 7.0, TOEFL ITP/iBT 550/80, Cambridge English 180 hoặc APTIS C1; tin học yêu cầu MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0163",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên ngành Ngôn ngữ Trung Quốc cần đạt chứng chỉ tiếng Trung nào?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "16",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên ngành Ngôn ngữ Trung Quốc cần đạt Tiếng Trung HSK cấp độ 5 hoặc TOCFL cấp độ 5; chuẩn tin học là MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0164",
+      "slice": "single_hop_appdep",
+      "question": "Ngành Ngôn ngữ Hàn Quốc yêu cầu trình độ tiếng Hàn và chứng chỉ tin học nào?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "17",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Ngôn ngữ Hàn Quốc yêu cầu Tiếng Hàn TOPIK cấp 4 và chứng chỉ tin học MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0165",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên chính quy có tối đa bao lâu để hoàn thành khóa học?",
+      "gold_sources": [
+        {
+          "doc_id": "476-QD-DNT_quy-che-dao-tao_2021",
+          "article": 2,
+          "clause": "4",
+          "point": "b"
+        }
+      ],
+      "gold_answer": "Sinh viên chính quy có tối đa 7 năm để hoàn thành khóa học, trừ trường hợp liên thông được xác định theo quy định riêng trong cùng khoản."
+    },
+    {
+      "id": "gen-0167",
+      "slice": "single_hop_appdep",
+      "question": "Mỗi học kỳ sinh viên phải đăng ký tối thiểu và tối đa bao nhiêu tín chỉ so với khối lượng trung bình?",
+      "gold_sources": [
+        {
+          "doc_id": "476-QD-DNT_quy-che-dao-tao_2021",
+          "article": 9,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Số tín chỉ đăng ký phải từ 2/3 đến không quá 3/2 khối lượng trung bình của một học kỳ theo kế hoạch chuẩn."
+    },
+    {
+      "id": "gen-0168",
+      "slice": "single_hop_appdep",
+      "question": "Khi nào sinh viên bị cảnh báo học tập do điểm trung bình học kỳ thấp?",
+      "gold_sources": [
+        {
+          "doc_id": "476-QD-DNT_quy-che-dao-tao_2021",
+          "article": 13,
+          "clause": "1",
+          "point": "b"
+        }
+      ],
+      "gold_answer": "Sinh viên bị xem xét cảnh báo nếu điểm trung bình học kỳ dưới 0,8 ở học kỳ đầu hoặc dưới 1,0 ở các học kỳ tiếp theo."
+    },
+    {
+      "id": "gen-0180",
+      "slice": "single_hop_appdep",
+      "question": "Trong trường hợp nào Trường tổ chức kiểm tra, đánh giá kết quả học tập trực tuyến?",
+      "gold_sources": [
+        {
+          "doc_id": "478-QD-DNT_kiem-tra-danh-gia-ket-qua-hoc-tap_2022",
+          "article": 1,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Trường sẽ tổ chức kiểm tra, đánh giá trực tuyến khi xảy ra thiên tai, dịch bệnh hoặc các trường hợp bất khả kháng khác."
+    },
+    {
+      "id": "gen-0181",
+      "slice": "single_hop_appdep",
+      "question": "Nếu giảng viên cơ hữu chấm thi hoặc nộp điểm trễ hạn lần đầu thì sẽ bị xử lý như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "53-TB-DNT_chan-chinh-cham-bai-nop-diem-tre-han_2022",
+          "article": 1,
+          "clause": "2",
+          "point": "a"
+        }
+      ],
+      "gold_answer": "Giảng viên sẽ bị nhà trường nhắc nhở, phê bình và thông báo qua email cá nhân, đồng thời gửi bản sao cho trưởng khoa."
+    },
+    {
+      "id": "gen-0182",
+      "slice": "single_hop_appdep",
+      "question": "Giảng viên cơ hữu trễ hạn lần thứ hai trong một năm học sẽ được nhắc nhở theo hình thức nào?",
+      "gold_sources": [
+        {
+          "doc_id": "53-TB-DNT_chan-chinh-cham-bai-nop-diem-tre-han_2022",
+          "article": 1,
+          "clause": "2",
+          "point": "b"
+        }
+      ],
+      "gold_answer": "Phòng Thanh tra - Pháp chế sẽ mời trực tiếp giảng viên đến làm việc để nhắc nhở, phê bình và kèm theo văn bản thông báo của Ban giám hiệu."
+    },
+    {
+      "id": "gen-0183",
+      "slice": "single_hop_appdep",
+      "question": "Nếu giảng viên cơ hữu trễ hạn lần thứ ba trong một năm học hoặc ba lần liên tiếp thì có thể bị xử lý ra sao?",
+      "gold_sources": [
+        {
+          "doc_id": "53-TB-DNT_chan-chinh-cham-bai-nop-diem-tre-han_2022",
+          "article": 1,
+          "clause": "2",
+          "point": "c"
+        }
+      ],
+      "gold_answer": "Nhà trường sẽ xem xét xử lý kỷ luật giảng viên theo Nội quy lao động."
+    },
+    {
+      "id": "gen-0184",
+      "slice": "single_hop_appdep",
+      "question": "Giảng viên thỉnh giảng chấm hoặc nộp điểm trễ quá 5 ngày thì sẽ bị áp dụng biện pháp gì?",
+      "gold_sources": [
+        {
+          "doc_id": "53-TB-DNT_chan-chinh-cham-bai-nop-diem-tre-han_2022",
+          "article": 1,
+          "clause": "3",
+          "point": "b"
+        }
+      ],
+      "gold_answer": "Khoa sẽ phân công giảng viên cơ hữu chấm thay và không mời giảng viên thỉnh giảng đó dạy trong ít nhất hai học kỳ tiếp theo."
+    },
+    {
+      "id": "gen-0186",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên có được học lại học phần đã đạt để cải thiện điểm không?",
+      "gold_sources": [
+        {
+          "doc_id": "56-2026-TT-BGDDT_quy-che-dao-tao-trinh-do-dai-hoc",
+          "article": 12,
+          "clause": "5",
+          "point": "b"
+        }
+      ],
+      "gold_answer": "Có. Sinh viên đã đạt học phần được đăng ký học lại để cải thiện điểm, theo quy định của cơ sở đào tạo."
+    },
+    {
+      "id": "gen-0188",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên được đăng ký học chương trình thứ hai sớm nhất khi nào?",
+      "gold_sources": [
+        {
+          "doc_id": "56-2026-TT-BGDDT_quy-che-dao-tao-trinh-do-dai-hoc",
+          "article": 21,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên có thể đăng ký chương trình thứ hai sớm nhất sau khi được xếp trình độ năm thứ hai của chương trình thứ nhất, đồng thời phải đáp ứng điều kiện liên quan."
+    },
+    {
+      "id": "gen-0191",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên cần tích lũy tối thiểu bao nhiêu phần trăm chương trình để đăng ký học chương trình thứ hai?",
+      "gold_sources": [
+        {
+          "doc_id": "56-2026-TT-BGDDT_quy-che-dao-tao-trinh-do-dai-hoc",
+          "article": 21,
+          "clause": "2",
+          "point": "a"
+        }
+      ],
+      "gold_answer": "Sinh viên phải tích lũy ít nhất 25% khối lượng học tập chuẩn của chương trình thứ nhất, đồng thời đáp ứng điều kiện về điểm trung bình và đầu vào của chương trình thứ hai theo trường hợp áp dụng."
+    },
+    {
+      "id": "gen-0204",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên có thể sử dụng loại chứng chỉ tiếng Anh nào để được công nhận đạt chuẩn đầu ra ngoại ngữ?",
+      "gold_sources": [
+        {
+          "doc_id": "641-QD-DNT_2025_bo-sung-chung-chi-chuan-dau-ra-ngoai-ngu",
+          "article": 1,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên các khóa còn trong thời hạn đào tạo có thể sử dụng chứng chỉ tiếng Anh do cơ sở đào tạo cấp đúng theo quy chế thi đánh giá năng lực ngoại ngữ theo khung 6 bậc dùng cho Việt Nam (chứng chỉ VSTEP)."
+    },
+    {
+      "id": "gen-0206",
+      "slice": "single_hop_appdep",
+      "question": "Những sinh viên nào được áp dụng hình thức công nhận đạt chuẩn đầu ra bằng điểm thi ngoại ngữ tương đương do Nhà trường tổ chức hoặc liên kết tổ chức?",
+      "gold_sources": [
+        {
+          "doc_id": "641-QD-DNT_2025_bo-sung-chung-chi-chuan-dau-ra-ngoai-ngu",
+          "article": 1,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Hình thức này áp dụng cho sinh viên từ khóa 2021 trở về trước, còn trong thời hạn đào tạo, trong một số trường hợp đặc biệt theo kế hoạch của Trường."
+    },
+    {
+      "id": "gen-0231",
+      "slice": "single_hop_appdep",
+      "question": "Ngành Ngôn ngữ Anh yêu cầu chứng chỉ ngoại ngữ ở mức nào?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Ngôn ngữ Anh yêu cầu chuẩn CEFR C1; sinh viên có thể đáp ứng bằng một trong các mức TOEIC, IELTS, TOEFL, Cambridge English hoặc APTIS được quy định."
+    },
+    {
+      "id": "gen-0232",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên ngành Quản trị kinh doanh cần đạt bao nhiêu điểm TOEIC?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên ngành Quản trị kinh doanh cần đạt TOEIC 600 nếu sử dụng chứng chỉ TOEIC."
+    },
+    {
+      "id": "gen-0233",
+      "slice": "single_hop_appdep",
+      "question": "Chuẩn ngoại ngữ của ngành Kinh doanh quốc tế tương đương mức CEFR nào?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Kinh doanh quốc tế yêu cầu chuẩn ngoại ngữ tương đương CEFR B2."
+    },
+    {
+      "id": "gen-0234",
+      "slice": "single_hop_appdep",
+      "question": "Ngành Quan hệ quốc tế chấp nhận chứng chỉ ngoại ngữ nào?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Quan hệ quốc tế chấp nhận TOEIC 550, IELTS 5.5, TOEFL ITP/CBT/iBT 500/173/61, Cambridge English 160 hoặc APTIS B2."
+    },
+    {
+      "id": "gen-0235",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên ngành Luật kinh tế từ năm 2021 trở đi cần đạt TOEIC bao nhiêu?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "8",
+          "point": null
+        }
+      ],
+      "gold_answer": "Từ năm 2021 trở đi, sinh viên ngành Luật kinh tế cần đạt TOEIC 520."
+    },
+    {
+      "id": "gen-0236",
+      "slice": "single_hop_appdep",
+      "question": "Ngành Tài chính - Ngân hàng yêu cầu chuẩn tin học nào?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "9",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Tài chính - Ngân hàng yêu cầu chuẩn tin học MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0237",
+      "slice": "single_hop_appdep",
+      "question": "Chuyên ngành Nhật Bản học thuộc ngành Đông Phương học chấp nhận chứng chỉ tiếng Nhật nào?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "12",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Đông Phương học — Nhật Bản học chấp nhận tiếng Nhật JLPT N2 hoặc J-Test cấp độ C.",
+      "question_as_evaluated": "Ngành Đông Phương học — Nhật Bản học chấp nhận chứng chỉ tiếng Nhật nào?"
+    },
+    {
+      "id": "gen-0238",
+      "slice": "single_hop_appdep",
+      "question": "Quyết định 730/QĐ-ĐNT về chuẩn đầu ra ngoại ngữ, tin học được áp dụng từ khóa nào?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 2,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Quyết định được áp dụng từ khóa 2019 trở đi, có hiệu lực kể từ ngày ký và thay thế các quyết định trước đó về chuẩn đầu ra ngoại ngữ, tin học.",
+      "question_as_evaluated": "Quyết định này được áp dụng từ khóa nào?"
+    },
+    {
+      "id": "gen-0241",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên có thể đăng ký bao nhiêu đơn vị thực tập?",
+      "gold_sources": [
+        {
+          "doc_id": "742-QD-DNT_thuc-tap-cuoi-khoa_2025",
+          "article": 5,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên được đăng ký một hoặc hai đơn vị thực tập, tùy theo nội dung đề tài hoặc chủ đề được giao."
+    },
+    {
+      "id": "gen-0242",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên được thay đổi đơn vị thực tập vào thời điểm nào?",
+      "gold_sources": [
+        {
+          "doc_id": "742-QD-DNT_thuc-tap-cuoi-khoa_2025",
+          "article": 5,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên chỉ được thay đổi đơn vị thực tập trong tuần đầu, trừ trường hợp khách quan đặc biệt do giảng viên hướng dẫn quyết định."
+    },
+    {
+      "id": "gen-0244",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên phải nộp hồ sơ thực tập gồm những tài liệu nào?",
+      "gold_sources": [
+        {
+          "doc_id": "742-QD-DNT_thuc-tap-cuoi-khoa_2025",
+          "article": 11,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Hồ sơ gồm báo cáo thực tập và nhật ký thực tập đóng thành quyển. Báo cáo phải có ý kiến và xác nhận đóng dấu của đơn vị thực tập; nếu thực tập tại hai đơn vị thì cần nhận xét, đóng dấu của cả hai đơn vị ở hai trang riêng."
+    },
+    {
+      "id": "gen-0253",
+      "slice": "single_hop_appdep",
+      "question": "Những sinh viên nào thuộc diện được áp dụng Quy định sử dụng Quỹ hỗ trợ sinh viên của HUFLIT?",
+      "gold_sources": [
+        {
+          "doc_id": "936-QD-DNT_2024_quy-dinh-su-dung-quy-ho-tro-sv",
+          "article": 1,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy định áp dụng cho sinh viên hệ chính quy văn bằng 1 đang học tại HUFLIT, có hoàn cảnh khó khăn và vượt khó trong học tập.",
+      "question_as_evaluated": "Những sinh viên nào thuộc diện được áp dụng quy định hỗ trợ này?"
+    },
+    {
+      "id": "gen-0255",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên năm nhất cần đạt điều kiện học tập nào để được Quỹ hỗ trợ sinh viên của trường hỗ trợ?",
+      "gold_sources": [
+        {
+          "doc_id": "936-QD-DNT_2024_quy-dinh-su-dung-quy-ho-tro-sv",
+          "article": 3,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên năm nhất mới vào trường phải có điểm học bạ lớp 12 từ 7.5 trở lên và đậu nguyện vọng 1 tại trường.",
+      "question_as_evaluated": "Sinh viên năm nhất cần đạt điều kiện học tập nào để được hỗ trợ?"
+    },
+    {
+      "id": "gen-0257",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên có kết quả học tập khá được Quỹ hỗ trợ sinh viên hỗ trợ tối đa bao nhiêu phần trăm học phí mỗi học kỳ?",
+      "gold_sources": [
+        {
+          "doc_id": "936-QD-DNT_2024_quy-dinh-su-dung-quy-ho-tro-sv",
+          "article": 5,
+          "clause": "1",
+          "point": "c"
+        }
+      ],
+      "gold_answer": "Sinh viên có kết quả học tập khá được hỗ trợ tối đa 30% học phí trong một học kỳ.",
+      "question_as_evaluated": "Sinh viên có kết quả học tập khá được hỗ trợ tối đa bao nhiêu phần trăm học phí mỗi học kỳ?"
+    },
+    {
+      "id": "gen-0260",
+      "slice": "single_hop_appdep",
+      "question": "Để tiếp tục được Quỹ hỗ trợ sinh viên hỗ trợ, sinh viên phải hoàn trả bao nhiêu phần trăm số tiền đang mượn trước ngày 31 tháng 7 hằng năm?",
+      "gold_sources": [
+        {
+          "doc_id": "936-QD-DNT_2024_quy-dinh-su-dung-quy-ho-tro-sv",
+          "article": 5,
+          "clause": "3",
+          "point": "a"
+        }
+      ],
+      "gold_answer": "Để được tiếp tục hỗ trợ, sinh viên phải hoàn trả 35% tổng số tiền đang mượn trước ngày 31 tháng 7 hằng năm, đồng thời duy trì kết quả học tập và điểm rèn luyện không thấp hơn lần xét liền trước.",
+      "question_as_evaluated": "Khi tiếp tục được hỗ trợ, sinh viên phải hoàn trả bao nhiêu phần trăm số tiền đang mượn trước ngày 31 tháng 7 hằng năm?"
+    },
+    {
+      "id": "gen-0378",
+      "slice": "single_hop_appdep",
+      "question": "Người học ngành chuyên môn đặc thù có phải đóng học phí không?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 62,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Người học các ngành chuyên môn đặc thù đáp ứng yêu cầu phát triển kinh tế - xã hội, quốc phòng, an ninh được miễn học phí và được ưu tiên xét học bổng, trợ cấp xã hội."
+    },
+    {
+      "id": "gen-0398",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên khuyết tật có thể được cộng điểm hoạt động theo cách nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 2,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên khuyết tật được nhân đôi điểm cộng tương ứng cho các hoạt động ở các nội dung nêu trên, nhưng không áp dụng cho việc chấp hành quy chế, quy định và tham gia tuần sinh hoạt công dân."
+    },
+    {
+      "id": "gen-0399",
+      "slice": "single_hop_appdep",
+      "question": "Trong thời gian bị kỷ luật mức độ khiển trách, kết quả đánh giá rèn luyện được xếp cao nhất là loại nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-theo-hoc-ky",
+          "article": 10,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Trong thời gian bị kỷ luật mức độ khiển trách, kết quả rèn luyện của sinh viên không được vượt quá loại Khá."
+    },
+    {
+      "id": "gen-0400",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên có phải nộp học phí khi học chương trình giáo dục phổ thông ở cơ sở giáo dục công lập không?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "24",
+          "point": null
+        }
+      ],
+      "gold_answer": "Không. Người học chương trình giáo dục phổ thông trong cơ sở giáo dục công lập được miễn học phí."
+    },
+    {
+      "id": "gen-0409",
+      "slice": "single_hop_appdep",
+      "question": "Chế độ phụ cấp của trợ giảng được bổ nhiệm trước năm 2026 được bảo lưu trong bao lâu?",
+      "gold_sources": [
+        {
+          "doc_id": "125-2025-QH15_luat-giao-duc-dai-hoc",
+          "article": 46,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Các chế độ phụ cấp đang áp dụng được bảo lưu trong 12 tháng kể từ ngày 01 tháng 01 năm 2026."
+    },
+    {
+      "id": "gen-0418",
+      "slice": "single_hop_appdep",
+      "question": "Học sinh đạt IELTS 6.5 được học bổng tân sinh viên bao nhiêu tiền?",
+      "gold_sources": [
+        {
+          "doc_id": "1563-QD-DNT_hoc-bong",
+          "article": 19,
+          "clause": "9",
+          "point": null
+        }
+      ],
+      "gold_answer": "Học sinh có chứng chỉ IELTS 6.5 được nhận học bổng tân sinh viên trị giá 3.000.000 đồng."
+    },
+    {
+      "id": "gen-0420",
+      "slice": "single_hop_appdep",
+      "question": "Nếu bị xếp loại rèn luyện yếu hoặc kém trong hai học kỳ liên tiếp thì sẽ bị xử lý thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "16-2015-TT-BGDDT_danh-gia-ren-luyen",
+          "article": 14,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Lần đầu, người học phải tạm ngừng học ít nhất một học kỳ tiếp theo; nếu tình trạng này xảy ra lần thứ hai ở hai học kỳ liên tiếp thì sẽ bị buộc thôi học."
+    },
+    {
+      "id": "gen-0429",
+      "slice": "single_hop_appdep",
+      "question": "Chuẩn đầu ra của sinh viên chuyên ngành Nhật Bản học từ khóa 2018 trở về trước gồm những yêu cầu gì?",
+      "gold_sources": [
+        {
+          "doc_id": "1851-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2024",
+          "article": 4,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên chuyên ngành Nhật Bản học từ khóa 2018 trở về trước cần đạt một trong các chứng chỉ tiếng Nhật JLPT N3, J-Test cấp độ D hoặc NAT-TEST 3Q, cùng với chứng chỉ MOS quốc tế (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0448",
+      "slice": "single_hop_appdep",
+      "question": "Chuẩn tiếng Anh và tin học của ngành Thương mại điện tử là gì?",
+      "gold_sources": [
+        {
+          "doc_id": "465-QD-DNT_2024_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2023",
+          "article": 4,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Thương mại điện tử yêu cầu TOEIC 500, IELTS 4.5, TOEFL ITP/iBT 450/45, Cambridge English 140 hoặc APTIS B1; không yêu cầu chứng chỉ tin học quốc tế riêng."
+    },
+    {
+      "id": "gen-0449",
+      "slice": "single_hop_appdep",
+      "question": "Quy chế đào tạo trình độ đại học theo hệ thống tín chỉ của HUFLIT ban hành năm 2021 áp dụng cho sinh viên thuộc những khóa nào?",
+      "gold_sources": [
+        {
+          "doc_id": "476-QD-DNT_quy-che-dao-tao_2021",
+          "article": 1,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy chế áp dụng cho sinh viên đại học chính quy từ khóa 2021; các khóa trước năm 2021 vẫn áp dụng quy định riêng ban hành năm 2013.",
+      "question_as_evaluated": "Quy chế này áp dụng cho sinh viên thuộc những khóa nào?"
+    },
+    {
+      "id": "gen-0481",
+      "slice": "single_hop_appdep",
+      "question": "Ngành Quản trị khách sạn yêu cầu chuẩn đầu ra tin học là gì?",
+      "gold_sources": [
+        {
+          "doc_id": "730-QD-DNT_2022_chuan-dau-ra-ngoai-ngu-tin-hoc_khoa-2019",
+          "article": 4,
+          "clause": "7",
+          "point": null
+        }
+      ],
+      "gold_answer": "Ngành Quản trị khách sạn yêu cầu chuẩn tin học là MOS (Word, Excel) hoặc Module 7,8,9."
+    },
+    {
+      "id": "gen-0485",
+      "slice": "single_hop_appdep",
+      "question": "Những hoàn cảnh gia đình nào có thể đủ điều kiện được Quỹ hỗ trợ sinh viên hỗ trợ?",
+      "gold_sources": [
+        {
+          "doc_id": "936-QD-DNT_2024_quy-dinh-su-dung-quy-ho-tro-sv",
+          "article": 3,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên thuộc hộ nghèo, hộ cận nghèo, hộ có mức sống trung bình, hoặc có cha/mẹ là thương binh, liệt sĩ đồng thời gia đình khó khăn có thể thuộc diện được hỗ trợ.",
+      "question_as_evaluated": "Những trường hợp nào về hoàn cảnh gia đình có thể đủ điều kiện được hỗ trợ?"
+    },
+    {
+      "id": "gen-0486",
+      "slice": "single_hop_appdep",
+      "question": "Hồ sơ mượn tiền từ Quỹ hỗ trợ sinh viên có phải nộp lại đầy đủ mỗi năm không?",
+      "gold_sources": [
+        {
+          "doc_id": "936-QD-DNT_2024_quy-dinh-su-dung-quy-ho-tro-sv",
+          "article": 6,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Không. Sinh viên chỉ cần nộp một bộ hồ sơ đầy đủ ở lần đầu; nếu được tiếp tục hỗ trợ trong các năm sau thì chỉ cần nộp đơn đề nghị cho năm học mới, trừ khi có hồ sơ thay đổi cần bổ sung.",
+      "question_as_evaluated": "Hồ sơ mượn tiền từ Quỹ có phải nộp lại đầy đủ mỗi năm không?"
+    },
+    {
+      "id": "gen-0487",
+      "slice": "single_hop_appdep",
+      "question": "Sinh viên cần nộp hồ sơ đề nghị Quỹ hỗ trợ sinh viên hỗ trợ ở đâu và vào thời gian nào?",
+      "gold_sources": [
+        {
+          "doc_id": "936-QD-DNT_2024_quy-dinh-su-dung-quy-ho-tro-sv",
+          "article": 7,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên nộp đầy đủ hồ sơ về khoa quản lý trong thời hạn được nêu tại thông báo của Nhà trường.",
+      "question_as_evaluated": "Sinh viên cần nộp hồ sơ đề nghị hỗ trợ ở đâu và vào thời gian nào?"
+    },
+    {
+      "id": "gen-0489",
+      "slice": "single_hop_appdep",
+      "question": "Một trường đại học muốn được công nhận là cơ sở giáo dục đại học định hướng nghiên cứu phải có tỷ lệ sinh viên trên giảng viên tối đa bao nhiêu?",
+      "gold_sources": [
+        {
+          "doc_id": "99-2019-ND-CP_huong-dan-luat-gddh-sua-doi",
+          "article": 10,
+          "clause": "1",
+          "point": "đ"
+        }
+      ],
+      "gold_answer": "Tỷ lệ sinh viên trên giảng viên không được vượt quá 20."
+    },
+    {
+      "id": "gen-0491",
+      "slice": "single_hop_appdep",
+      "question": "Cơ sở giáo dục đại học định hướng nghiên cứu được hưởng quyền lợi gì về nhiệm vụ khoa học và công nghệ?",
+      "gold_sources": [
+        {
+          "doc_id": "99-2019-ND-CP_huong-dan-luat-gddh-sua-doi",
+          "article": 10,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Cơ sở giáo dục đại học định hướng nghiên cứu được ưu tiên thực hiện các nhiệm vụ khoa học và công nghệ."
+    },
+    {
+      "id": "gen-0001",
+      "slice": "control_single_hop_plain",
+      "question": "Nếu muốn bổ sung hoặc thay đổi học phần đã đăng ký, sinh viên phải thực hiện trong thời hạn nào?",
+      "gold_sources": [
+        {
+          "doc_id": "06-QyD-DNT_2013_dao-tao-cao-dang-dai-hoc-tin-chi",
+          "article": 11,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên chỉ được bổ sung hoặc thay đổi học phần, lớp học phần trong tối đa 2 tuần kể từ ngày công bố thời khóa biểu học kỳ chính và phải được Trưởng khoa xác nhận."
+    },
+    {
+      "id": "gen-0002",
+      "slice": "control_single_hop_plain",
+      "question": "Điểm thi cuối kỳ chiếm tối thiểu bao nhiêu phần trăm tổng điểm học phần?",
+      "gold_sources": [
+        {
+          "doc_id": "06-QyD-DNT_2013_dao-tao-cao-dang-dai-hoc-tin-chi",
+          "article": 13,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Điểm thi cuối kỳ là bắt buộc và chiếm ít nhất 50% tổng điểm học phần."
+    },
+    {
+      "id": "gen-0003",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có thể phúc tra điểm thi cuối kỳ trong thời hạn bao lâu?",
+      "gold_sources": [
+        {
+          "doc_id": "06-QyD-DNT_2013_dao-tao-cao-dang-dai-hoc-tin-chi",
+          "article": 15,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên phải nộp đơn phúc tra đến Khoa trong vòng 5 ngày kể từ ngày công bố kết quả nếu thấy điểm thi cuối kỳ chưa phù hợp."
+    },
+    {
+      "id": "gen-0004",
+      "slice": "control_single_hop_plain",
+      "question": "Nếu bị điểm F ở học phần bắt buộc, sinh viên phải làm gì?",
+      "gold_sources": [
+        {
+          "doc_id": "06-QyD-DNT_2013_dao-tao-cao-dang-dai-hoc-tin-chi",
+          "article": 17,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên phải đăng ký học lại học phần bắt buộc ở các học kỳ tiếp theo cho đến khi đạt điểm từ D trở lên."
+    },
+    {
+      "id": "gen-0006",
+      "slice": "control_single_hop_plain",
+      "question": "Một năm học có bao nhiêu học kỳ?",
+      "gold_sources": [
+        {
+          "doc_id": "06-QyD-DNT_2013_dao-tao-cao-dang-dai-hoc-tin-chi",
+          "article": 5,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Một năm học có 3 học kỳ: 2 học kỳ chính và 1 học kỳ hè."
+    },
+    {
+      "id": "gen-0008",
+      "slice": "control_single_hop_plain",
+      "question": "Thi hộ hoặc nhờ người thi hộ lần đầu bị kỷ luật như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "06-QyD-DNT_2013_dao-tao-cao-dang-dai-hoc-tin-chi",
+          "article": 22,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Thi hộ hoặc nhờ người thi hộ lần đầu bị đình chỉ học tập một năm; nếu vi phạm lần thứ hai thì bị buộc thôi học."
+    },
+    {
+      "id": "gen-0009",
+      "slice": "control_single_hop_plain",
+      "question": "Giáo dục chính quy được hiểu là hình thức đào tạo như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 4,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Giáo dục chính quy là hình thức đào tạo tập trung toàn thời gian tại cơ sở giáo dục đại học theo khóa học để hoàn thành một chương trình đào tạo."
+    },
+    {
+      "id": "gen-0010",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên đại học cần đáp ứng điều kiện gì để được cấp bằng tốt nghiệp đại học?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 38,
+          "clause": "1",
+          "point": "b"
+        }
+      ],
+      "gold_answer": "Sinh viên phải hoàn thành chương trình, đủ điều kiện dự thi hoặc bảo vệ đồ án, khóa luận; đồng thời đạt yêu cầu hoặc đủ tín chỉ và đáp ứng chuẩn đầu ra thì được hiệu trưởng cấp bằng."
+    },
+    {
+      "id": "gen-0011",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có quyền được cung cấp những thông tin gì?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 60,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên có quyền được đối xử bình đẳng và được cung cấp đầy đủ thông tin về việc học tập, rèn luyện."
+    },
+    {
+      "id": "gen-0012",
+      "slice": "control_single_hop_plain",
+      "question": "Người học có được tham gia các hoạt động khoa học và công nghệ không?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 60,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Có. Người học được tạo điều kiện tham gia hoạt động khoa học và công nghệ cùng các hoạt động văn hóa, thể dục, thể thao."
+    },
+    {
+      "id": "gen-0013",
+      "slice": "control_single_hop_plain",
+      "question": "Người học được hưởng những chính sách hỗ trợ nào?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 62,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Người học được hưởng chính sách về học bổng, trợ cấp xã hội, cử tuyển, tín dụng giáo dục và miễn, giảm phí dịch vụ công cộng theo quy định."
+    },
+    {
+      "id": "gen-0014",
+      "slice": "control_single_hop_plain",
+      "question": "Nếu được Nhà nước cấp học bổng và chi phí đào tạo, người học phải làm việc theo điều động trong bao lâu sau khi tốt nghiệp?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 63,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sau khi tốt nghiệp, người học phải chấp hành điều động làm việc ít nhất bằng hai lần thời gian được hưởng học bổng và chi phí đào tạo; nếu không chấp hành thì phải bồi hoàn."
+    },
+    {
+      "id": "gen-0015",
+      "slice": "control_single_hop_plain",
+      "question": "Sau bao lâu kể từ khi được công nhận tốt nghiệp mà chưa được phân công làm việc thì người học không phải bồi hoàn?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 63,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Nếu quá 12 tháng kể từ ngày được công nhận tốt nghiệp mà chưa được cơ quan có thẩm quyền phân công làm việc, người học không phải bồi hoàn học bổng và chi phí đào tạo."
+    },
+    {
+      "id": "gen-0016",
+      "slice": "control_single_hop_plain",
+      "question": "Mức thu học phí và lệ phí tuyển sinh phải được công bố khi nào?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 65,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Mức thu phải được công bố công khai cùng thời điểm nhà trường thông báo tuyển sinh."
+    },
+    {
+      "id": "gen-0017",
+      "slice": "control_single_hop_plain",
+      "question": "Cơ sở giáo dục đại học phải công khai những thông tin nào về chất lượng?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 50,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Cơ sở giáo dục đại học phải công khai các điều kiện bảo đảm chất lượng, kết quả đào tạo và nghiên cứu, cùng kết quả đánh giá và kiểm định chất lượng."
+    },
+    {
+      "id": "gen-0018",
+      "slice": "control_single_hop_plain",
+      "question": "Người học bị cấm thực hiện hành vi nào trong học tập, kiểm tra và thi cử?",
+      "gold_sources": [
+        {
+          "doc_id": "08-2012-QH13_luat-giao-duc-dai-hoc",
+          "article": 61,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Người học không được gian lận trong học tập, kiểm tra, thi cử hoặc tuyển sinh."
+    },
+    {
+      "id": "gen-0027",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có được sử dụng dịch vụ tư vấn hướng nghiệp và việc làm của trường không?",
+      "gold_sources": [
+        {
+          "doc_id": "10-2016-TT-BGDDT_quy-che-cong-tac-sinh-vien",
+          "article": 5,
+          "clause": "3",
+          "point": "f"
+        }
+      ],
+      "gold_answer": "Có. Sinh viên được sử dụng các dịch vụ công tác xã hội hiện có của cơ sở giáo dục đại học, bao gồm hướng nghiệp, tư vấn việc làm, tư vấn sức khỏe, tâm lý và hỗ trợ sinh viên có hoàn cảnh đặc biệt."
+    },
+    {
+      "id": "gen-0028",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có trách nhiệm đóng học phí và bảo hiểm y tế như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "10-2016-TT-BGDDT_quy-che-cong-tac-sinh-vien",
+          "article": 4,
+          "clause": "6",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên phải đóng đầy đủ học phí và bảo hiểm y tế đúng thời hạn."
+    },
+    {
+      "id": "gen-0029",
+      "slice": "control_single_hop_plain",
+      "question": "Muốn được danh hiệu sinh viên Xuất sắc thì kết quả học tập và rèn luyện phải đạt mức nào?",
+      "gold_sources": [
+        {
+          "doc_id": "10-2016-TT-BGDDT_quy-che-cong-tac-sinh-vien",
+          "article": 7,
+          "clause": "2",
+          "point": "a"
+        }
+      ],
+      "gold_answer": "Sinh viên phải có kết quả học tập từ 3,6/4 hoặc từ 9,0/10 trở lên, đồng thời được xếp loại rèn luyện xuất sắc."
+    },
+    {
+      "id": "gen-0030",
+      "slice": "control_single_hop_plain",
+      "question": "Sau bao lâu thì quyết định kỷ luật khiển trách tự chấm dứt hiệu lực nếu sinh viên không tái phạm?",
+      "gold_sources": [
+        {
+          "doc_id": "10-2016-TT-BGDDT_quy-che-cong-tac-sinh-vien",
+          "article": 11,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sau 03 tháng kể từ ngày có quyết định kỷ luật, nếu không tái phạm hoặc vi phạm đến mức phải xử lý kỷ luật, quyết định khiển trách đương nhiên chấm dứt hiệu lực và sinh viên được hưởng quyền lợi kể từ ngày đó."
+    },
+    {
+      "id": "gen-0031",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có thể khiếu nại khi cho rằng hình thức khen thưởng hoặc kỷ luật không thỏa đáng ở đâu?",
+      "gold_sources": [
+        {
+          "doc_id": "10-2016-TT-BGDDT_quy-che-cong-tac-sinh-vien",
+          "article": 13,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên có thể khiếu nại lên các phòng, ban chức năng hoặc Thủ trưởng cơ sở giáo dục đại học; nếu vẫn chưa thỏa đáng, có thể khiếu nại lên cấp có thẩm quyền theo pháp luật về khiếu nại, tố cáo."
+    },
+    {
+      "id": "gen-0032",
+      "slice": "control_single_hop_plain",
+      "question": "Nếu thi thay hoặc nhờ người khác thi thay thì bị xử lý thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "10-2016-TT-BGDDT_quy-che-cong-tac-sinh-vien",
+          "article": 24,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Lần vi phạm thứ nhất bị đình chỉ học tập có thời hạn; lần thứ hai bị buộc thôi học."
+    },
+    {
+      "id": "gen-0033",
+      "slice": "control_single_hop_plain",
+      "question": "Cố vấn học tập có nhiệm vụ hỗ trợ sinh viên về những gì?",
+      "gold_sources": [
+        {
+          "doc_id": "10-2016-TT-BGDDT_quy-che-cong-tac-sinh-vien",
+          "article": 19,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Cố vấn học tập tư vấn và hướng dẫn sinh viên thực hiện tốt các quy chế, quy định về đào tạo."
+    },
+    {
+      "id": "gen-0034",
+      "slice": "control_single_hop_plain",
+      "question": "Ban cán sự lớp sinh viên được hưởng quyền lợi gì?",
+      "gold_sources": [
+        {
+          "doc_id": "10-2016-TT-BGDDT_quy-che-cong-tac-sinh-vien",
+          "article": 20,
+          "clause": "2",
+          "point": "c"
+        }
+      ],
+      "gold_answer": "Ban cán sự lớp sinh viên được ưu tiên cộng điểm rèn luyện và hưởng các chế độ khác theo quy định của trường."
+    },
+    {
+      "id": "gen-0035",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có những quyền gì liên quan đến việc được cung cấp thông tin và phổ biến quy định của Trường?",
+      "gold_sources": [
+        {
+          "doc_id": "1083-QD-DNT_quy-che-cong-tac-sinh-vien",
+          "article": 5,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên được đối xử bình đẳng, được cung cấp đầy đủ thông tin cá nhân về học tập và rèn luyện, đồng thời được phổ biến các quy định đào tạo, rèn luyện và chính sách liên quan."
+    },
+    {
+      "id": "gen-0036",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên phải đóng những khoản nào đầy đủ và đúng hạn?",
+      "gold_sources": [
+        {
+          "doc_id": "1083-QD-DNT_quy-che-cong-tac-sinh-vien",
+          "article": 4,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên phải đóng đầy đủ, đúng thời hạn học phí và bảo hiểm y tế."
+    },
+    {
+      "id": "gen-0037",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên đủ điều kiện tốt nghiệp được cấp những giấy tờ gì?",
+      "gold_sources": [
+        {
+          "doc_id": "1083-QD-DNT_quy-che-cong-tac-sinh-vien",
+          "article": 5,
+          "clause": "6",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên đủ điều kiện tốt nghiệp được cấp bằng, chứng chỉ, bảng điểm học tập và rèn luyện, các giấy tờ liên quan và được giải quyết những thủ tục hành chính khác."
+    },
+    {
+      "id": "gen-0038",
+      "slice": "control_single_hop_plain",
+      "question": "Nếu không tái phạm, sau bao lâu quyết định kỷ luật khiển trách đương nhiên chấm dứt hiệu lực?",
+      "gold_sources": [
+        {
+          "doc_id": "1083-QD-DNT_quy-che-cong-tac-sinh-vien",
+          "article": 11,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quyết định kỷ luật khiển trách đương nhiên chấm dứt hiệu lực sau 3 tháng kể từ ngày quyết định được ban hành, nếu sinh viên không tái phạm hoặc vi phạm mới đến mức phải kỷ luật."
+    },
+    {
+      "id": "gen-0039",
+      "slice": "control_single_hop_plain",
+      "question": "Khi nào các lớp sinh viên lập danh sách đề nghị xét khen thưởng?",
+      "gold_sources": [
+        {
+          "doc_id": "1083-QD-DNT_quy-che-cong-tac-sinh-vien",
+          "article": 8,
+          "clause": "2",
+          "point": "a"
+        }
+      ],
+      "gold_answer": "Vào đầu tháng 9 hằng năm, các lớp lập danh sách cùng bản thành tích có xác nhận của giảng viên cố vấn để đề nghị khoa xem xét."
+    },
+    {
+      "id": "gen-0040",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên đạt danh hiệu Giỏi cần đáp ứng tiêu chuẩn rèn luyện nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1083-QD-DNT_quy-che-cong-tac-sinh-vien",
+          "article": 7,
+          "clause": "2",
+          "point": "a"
+        }
+      ],
+      "gold_answer": "Ngoài việc học tập đạt loại giỏi trở lên, sinh viên phải có rèn luyện loại tốt trở lên, với điểm trung bình rèn luyện năm học từ 80 đến dưới 90."
+    },
+    {
+      "id": "gen-0041",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên đang bị kỷ luật từ mức nào thì không được xét học bổng?",
+      "gold_sources": [
+        {
+          "doc_id": "1083-QD-DNT_quy-che-cong-tac-sinh-vien",
+          "article": 26,
+          "clause": "1",
+          "point": "b"
+        }
+      ],
+      "gold_answer": "Tại thời điểm xét học bổng, sinh viên bị kỷ luật từ khiển trách trở lên sẽ không được xét cấp học bổng."
+    },
+    {
+      "id": "gen-0042",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên bị trừ bao nhiêu điểm rèn luyện nếu đến muộn giờ học hoặc nghỉ học không phép?",
+      "gold_sources": [
+        {
+          "doc_id": "1083-QD-DNT_quy-che-cong-tac-sinh-vien",
+          "article": 30,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên có thể bị trừ từ 1 đến 10 điểm rèn luyện; ý thức tham gia học tập còn được đánh giá theo đề nghị của giảng viên nếu có."
+    },
+    {
+      "id": "gen-0043",
+      "slice": "control_single_hop_plain",
+      "question": "Hành vi thi hoặc kiểm tra thay người khác bị xử lý như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1083-QD-DNT_quy-che-cong-tac-sinh-vien",
+          "article": 30,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Nếu thi hoặc kiểm tra thay, hoặc nhờ người khác thi, kiểm tra thay, sinh viên bị đình chỉ có thời hạn ở lần đầu và buộc thôi học ở lần thứ hai."
+    },
+    {
+      "id": "gen-0044",
+      "slice": "control_single_hop_plain",
+      "question": "Quy tắc ứng xử trong Nhà trường của HUFLIT áp dụng cho những ai đang học tập và công tác tại trường?",
+      "gold_sources": [
+        {
+          "doc_id": "117-QD-DNT_quy-tac-ung-xu",
+          "article": 1,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Quy tắc áp dụng cho CBGV và sinh viên, học viên đang công tác, học tập tại HUFLIT.",
+      "question_as_evaluated": "Quy tắc ứng xử này áp dụng cho những ai đang học tập và công tác tại trường?"
+    },
+    {
+      "id": "gen-0045",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có được gian lận trong thi cử không?",
+      "gold_sources": [
+        {
+          "doc_id": "117-QD-DNT_quy-tac-ung-xu",
+          "article": 8,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Không. Người học phải trung thực, nghiêm túc và không được gian lận trong thi cử dưới bất kỳ hình thức nào."
+    },
+    {
+      "id": "gen-0046",
+      "slice": "control_single_hop_plain",
+      "question": "Khi đến trường, sinh viên cần tuân thủ những yêu cầu cơ bản nào về nếp sống học đường?",
+      "gold_sources": [
+        {
+          "doc_id": "117-QD-DNT_quy-tac-ung-xu",
+          "article": 8,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên phải thực hiện nghiêm các quy chế, quy định liên quan, mặc trang phục lịch sự và đeo thẻ sinh viên khi tới trường."
+    },
+    {
+      "id": "gen-0047",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có được đăng bình luận thiếu tính xây dựng về trường và nhận định sai sự thật về CBGV trên mạng xã hội không?",
+      "gold_sources": [
+        {
+          "doc_id": "117-QD-DNT_quy-tac-ung-xu",
+          "article": 10,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Không. Sinh viên bị nghiêm cấm sử dụng mạng xã hội, trang thông tin điện tử hoặc diễn đàn mạng để đăng tin, bình luận thiếu tính xây dựng về trường hoặc đưa ra nhận định sai sự thật, tiêu cực về CBGV."
+    },
+    {
+      "id": "gen-0048",
+      "slice": "control_single_hop_plain",
+      "question": "Nếu phát hiện CBGV có hành vi trù dập, đe dọa hoặc gợi ý tiêu cực, sinh viên có thể làm gì?",
+      "gold_sources": [
+        {
+          "doc_id": "117-QD-DNT_quy-tac-ung-xu",
+          "article": 10,
+          "clause": "6",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên có thể mạnh dạn báo cáo và đề nghị Nhà trường làm rõ các hành vi trù dập, đe dọa hoặc gợi ý tiêu cực của CBGV."
+    },
+    {
+      "id": "gen-0049",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có được tự ý đưa người lạ vào khuôn viên trường không?",
+      "gold_sources": [
+        {
+          "doc_id": "117-QD-DNT_quy-tac-ung-xu",
+          "article": 11,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Không. Nếu là khách mời tham dự hoạt động sinh viên, phải có xác nhận của BCN Khoa và Ban tổ chức hoạt động."
+    },
+    {
+      "id": "gen-0050",
+      "slice": "control_single_hop_plain",
+      "question": "Trong giờ học, sinh viên có được ăn trong phòng học không?",
+      "gold_sources": [
+        {
+          "doc_id": "117-QD-DNT_quy-tac-ung-xu",
+          "article": 12,
+          "clause": "5",
+          "point": null
+        }
+      ],
+      "gold_answer": "Không. Sinh viên không được ăn trong giờ học hoặc trong phòng học và phải bỏ rác đúng nơi quy định."
+    },
+    {
+      "id": "gen-0051",
+      "slice": "control_single_hop_plain",
+      "question": "Việc thực hiện nghiêm túc Quy tắc ứng xử được dùng làm tiêu chí để xem xét điều gì?",
+      "gold_sources": [
+        {
+          "doc_id": "117-QD-DNT_quy-tac-ung-xu",
+          "article": 14,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Đó là một trong các tiêu chí để xem xét thi đua, khen thưởng đối với CBGV và người học."
+    },
+    {
+      "id": "gen-0052",
+      "slice": "control_single_hop_plain",
+      "question": "Nếu không thực hiện đánh giá kết quả rèn luyện thì sinh viên bị xếp loại gì?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 11,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên không thực hiện đánh giá sẽ nhận 0 điểm rèn luyện và bị xếp loại Kém."
+    },
+    {
+      "id": "gen-0053",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên chấm điểm rèn luyện không trung thực sẽ bị xử lý như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 11,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên sẽ bị 0 điểm ở mục chấm không trung thực và bị hạ một bậc kết quả cuối cùng."
+    },
+    {
+      "id": "gen-0056",
+      "slice": "control_single_hop_plain",
+      "question": "Điểm rèn luyện của năm học được tính như thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 15,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Điểm rèn luyện năm học được tính bằng trung bình cộng điểm rèn luyện của hai hoặc ba học kỳ chính trong năm học."
+    },
+    {
+      "id": "gen-0057",
+      "slice": "control_single_hop_plain",
+      "question": "Kết quả rèn luyện học kỳ và năm học được dùng để làm gì?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 16,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Kết quả rèn luyện học kỳ và năm học được dùng để xét học bổng và khen thưởng nếu có trong kỳ hoặc năm học tương ứng."
+    },
+    {
+      "id": "gen-0059",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có quyền khiếu nại kết quả rèn luyện ở đâu nếu cho rằng việc đánh giá chưa chính xác?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_danh-gia-ren-luyen",
+          "article": 17,
+          "clause": null,
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên có thể khiếu nại lên các Phòng chức năng hoặc Hiệu trưởng khi cho rằng kết quả đánh giá chưa chính xác."
+    },
+    {
+      "id": "gen-0065",
+      "slice": "control_single_hop_plain",
+      "question": "Tham gia đề tài nghiên cứu khoa học cấp Bộ được nghiệm thu đạt thì được cộng bao nhiêu điểm rèn luyện?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-theo-hoc-ky",
+          "article": 4,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên được cộng 20 điểm khi tham gia đề tài nghiên cứu khoa học cấp Bộ được nghiệm thu đạt.",
+      "question_as_evaluated": "Tham gia đề tài nghiên cứu khoa học cấp Bộ được nghiệm thu đạt thì được cộng bao nhiêu điểm?"
+    },
+    {
+      "id": "gen-0066",
+      "slice": "control_single_hop_plain",
+      "question": "Đóng học phí đúng hạn được cộng bao nhiêu điểm rèn luyện?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-theo-hoc-ky",
+          "article": 5,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên đóng học phí đúng hạn được cộng 10 điểm rèn luyện."
+    },
+    {
+      "id": "gen-0067",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên được xác nhận hoàn thành Tuần sinh hoạt công dân được cộng bao nhiêu điểm?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-theo-hoc-ky",
+          "article": 6,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên được xác nhận hoàn thành Tuần sinh hoạt công dân được cộng 10 điểm."
+    },
+    {
+      "id": "gen-0068",
+      "slice": "control_single_hop_plain",
+      "question": "Mỗi giấy khen hoặc bằng khen được cộng thêm bao nhiêu điểm rèn luyện?",
+      "gold_sources": [
+        {
+          "doc_id": "1174-QD-DNT_phu-luc_bang-diem-ren-luyen-theo-hoc-ky",
+          "article": 7,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Mỗi giấy khen hoặc bằng khen được cộng thêm 5 điểm.",
+      "question_as_evaluated": "Một giấy khen hoặc bằng khen được cộng thêm bao nhiêu điểm?"
+    },
+    {
+      "id": "gen-0070",
+      "slice": "control_single_hop_plain",
+      "question": "Muốn học đại học thì người học cần đã tốt nghiệp trình độ nào?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "11",
+          "point": null
+        }
+      ],
+      "gold_answer": "Người học muốn vào đào tạo trình độ đại học phải tốt nghiệp trung học phổ thông, trung học nghề hoặc trình độ tương đương trở lên."
+    },
+    {
+      "id": "gen-0071",
+      "slice": "control_single_hop_plain",
+      "question": "Văn bằng, chứng chỉ do các cơ sở giáo dục thuộc những loại hình và hình thức đào tạo khác nhau có giá trị thế nào?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Các văn bằng và chứng chỉ được cấp trong các loại hình, hình thức đào tạo của hệ thống giáo dục quốc dân có giá trị pháp lý như nhau."
+    },
+    {
+      "id": "gen-0072",
+      "slice": "control_single_hop_plain",
+      "question": "Những người học nào được Nhà nước cấp học bổng khuyến khích học tập?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "23",
+          "point": "a"
+        }
+      ],
+      "gold_answer": "Nhà nước cấp học bổng khuyến khích học tập cho học sinh trường chuyên, trường năng khiếu và người học tại cơ sở giáo dục nghề nghiệp, giáo dục đại học; trong đó ưu tiên người học chương trình tài năng và các ngành, lĩnh vực đào tạo trọng điểm."
+    },
+    {
+      "id": "gen-0073",
+      "slice": "control_single_hop_plain",
+      "question": "Luật sửa đổi, bổ sung một số điều của Luật Giáo dục (Luật số 123/2025/QH15) bắt đầu có hiệu lực từ ngày nào?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 2,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Luật có hiệu lực từ ngày 1/1/2026, ngoại trừ các trường hợp được quy định riêng về thời điểm áp dụng và chuyển tiếp.",
+      "question_as_evaluated": "Luật này bắt đầu có hiệu lực từ ngày nào?"
+    },
+    {
+      "id": "gen-0074",
+      "slice": "control_single_hop_plain",
+      "question": "Những quy định nào của Luật số 123/2025/QH15 sửa đổi Luật Giáo dục có hiệu lực từ ngày 1 tháng 7 năm 2026?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 2,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Các nội dung được liệt kê tại khoản này, trong đó có quy định về miễn phí sách giáo khoa, có hiệu lực từ ngày 1/7/2026.",
+      "question_as_evaluated": "Những quy định nào có hiệu lực từ ngày 1 tháng 7 năm 2026?"
+    },
+    {
+      "id": "gen-0075",
+      "slice": "control_single_hop_plain",
+      "question": "Văn bằng do cơ sở giáo dục nước ngoài cấp được công nhận khi đáp ứng điều kiện gì?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "29",
+          "point": null
+        }
+      ],
+      "gold_answer": "Văn bằng nước ngoài được công nhận nếu cơ sở cấp bằng hoạt động hợp pháp, chương trình bảo đảm chất lượng theo nước cấp bằng và phù hợp pháp luật Việt Nam."
+    },
+    {
+      "id": "gen-0076",
+      "slice": "control_single_hop_plain",
+      "question": "Nếu học sinh trung học phổ thông không dự thi hoặc thi không đạt thì được cấp giấy tờ gì?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 1,
+          "clause": "9",
+          "point": null
+        }
+      ],
+      "gold_answer": "Học sinh không dự thi hoặc thi không đạt yêu cầu sẽ được hiệu trưởng cấp giấy chứng nhận hoàn thành chương trình giáo dục phổ thông."
+    },
+    {
+      "id": "gen-0077",
+      "slice": "control_single_hop_plain",
+      "question": "Hồ sơ thủ tục hành chính nộp hợp lệ trước ngày 1 tháng 7 năm 2026 sẽ được giải quyết theo quy định nào?",
+      "gold_sources": [
+        {
+          "doc_id": "123-2025-QH15_luat-sua-doi-luat-giao-duc",
+          "article": 2,
+          "clause": "3",
+          "point": "c"
+        }
+      ],
+      "gold_answer": "Hồ sơ nộp hợp lệ trước ngày 1/7/2026 tiếp tục được cơ quan có thẩm quyền thụ lý và giải quyết theo pháp luật tại thời điểm nộp hồ sơ, kể cả khi thẩm quyền sau đó thay đổi."
+    },
+    {
+      "id": "gen-0078",
+      "slice": "control_single_hop_plain",
+      "question": "Luật Giáo dục đại học năm 2025 áp dụng cho những đối tượng nào?",
+      "gold_sources": [
+        {
+          "doc_id": "125-2025-QH15_luat-giao-duc-dai-hoc",
+          "article": 2,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Luật áp dụng đối với cơ sở giáo dục đại học, cơ quan, tổ chức và cá nhân có liên quan.",
+      "question_as_evaluated": "Luật này áp dụng cho những đối tượng nào?"
+    },
+    {
+      "id": "gen-0079",
+      "slice": "control_single_hop_plain",
+      "question": "Liêm chính học thuật yêu cầu người học và giảng viên không được làm những gì?",
+      "gold_sources": [
+        {
+          "doc_id": "125-2025-QH15_luat-giao-duc-dai-hoc",
+          "article": 3,
+          "clause": "4",
+          "point": null
+        }
+      ],
+      "gold_answer": "Liêm chính học thuật đòi hỏi tuân thủ chuẩn mực đạo đức, trung thực và không sao chép, xuyên tạc, làm giả dữ liệu hoặc vi phạm quyền tác giả, quyền sở hữu trí tuệ."
+    },
+    {
+      "id": "gen-0080",
+      "slice": "control_single_hop_plain",
+      "question": "Người học có được thực tập tại doanh nghiệp trong quá trình học không?",
+      "gold_sources": [
+        {
+          "doc_id": "125-2025-QH15_luat-giao-duc-dai-hoc",
+          "article": 32,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Có. Khi đáp ứng điều kiện tuyển sinh, người học được tạo điều kiện thực hành, thực tập tại doanh nghiệp và cơ quan sử dụng lao động trong quá trình học tập."
+    },
+    {
+      "id": "gen-0081",
+      "slice": "control_single_hop_plain",
+      "question": "Người học được hỗ trợ gì khi tham gia nghiên cứu khoa học?",
+      "gold_sources": [
+        {
+          "doc_id": "125-2025-QH15_luat-giao-duc-dai-hoc",
+          "article": 32,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Người học được tham gia nghiên cứu, phát triển công nghệ, đổi mới sáng tạo và khởi nghiệp; đồng thời được hỗ trợ đăng ký bảo hộ các quyền sở hữu trí tuệ và kết quả nghiên cứu thực hiện tại cơ sở đào tạo."
+    },
+    {
+      "id": "gen-0082",
+      "slice": "control_single_hop_plain",
+      "question": "Khi nào người học được cấp văn bằng giáo dục đại học?",
+      "gold_sources": [
+        {
+          "doc_id": "125-2025-QH15_luat-giao-duc-dai-hoc",
+          "article": 26,
+          "clause": "5",
+          "point": "a"
+        }
+      ],
+      "gold_answer": "Người học được cấp văn bằng giáo dục đại học sau khi hoàn thành chương trình đào tạo ở trình độ tương ứng."
+    },
+    {
+      "id": "gen-0083",
+      "slice": "control_single_hop_plain",
+      "question": "Chứng chỉ giáo dục đại học được cấp trong trường hợp nào?",
+      "gold_sources": [
+        {
+          "doc_id": "125-2025-QH15_luat-giao-duc-dai-hoc",
+          "article": 26,
+          "clause": "5",
+          "point": "b"
+        }
+      ],
+      "gold_answer": "Chứng chỉ được cấp sau khi người học hoàn thành một học phần hoặc một phần của chương trình đào tạo."
+    },
+    {
+      "id": "gen-0084",
+      "slice": "control_single_hop_plain",
+      "question": "Cơ sở đào tạo phải công khai những khoản nào liên quan đến học phí?",
+      "gold_sources": [
+        {
+          "doc_id": "125-2025-QH15_luat-giao-duc-dai-hoc",
+          "article": 41,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Cơ sở đào tạo phải công khai chi phí đào tạo, học phí và các khoản thu dịch vụ theo từng trình độ, năm học và toàn khóa; đồng thời dành một phần nguồn thu để miễn, giảm hoặc hỗ trợ học phí cho người học khó khăn và thuộc diện chính sách."
+    },
+    {
+      "id": "gen-0085",
+      "slice": "control_single_hop_plain",
+      "question": "Giảng viên có thể điều chỉnh điểm quá trình sau khi nhập trong thời hạn bao lâu kể từ ngày kết thúc giảng dạy?",
+      "gold_sources": [
+        {
+          "doc_id": "143-TB-DNT_hieu-chinh-diem-qua-trinh-diem-thi_2023",
+          "article": 1,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Giảng viên chỉ được điều chỉnh điểm quá trình sau khi nhập nếu có lý do hợp lý kèm minh chứng và được Khoa xác nhận, trong thời gian không quá 07 ngày kể từ ngày kết thúc giảng dạy."
+    },
+    {
+      "id": "gen-0086",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên phải gửi đơn phúc khảo trong thời hạn bao lâu kể từ khi kết quả thi được công bố?",
+      "gold_sources": [
+        {
+          "doc_id": "143-TB-DNT_hieu-chinh-diem-qua-trinh-diem-thi_2023",
+          "article": 1,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên phải gửi đơn phúc khảo về Khoa trong vòng 1 tuần kể từ khi kết quả thi được công bố."
+    },
+    {
+      "id": "gen-0087",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có bắt buộc phải làm khóa luận tốt nghiệp không?",
+      "gold_sources": [
+        {
+          "doc_id": "1539-QD-DNT_2022_quy-dinh-khoa-luan-tot-nghiep",
+          "article": 3,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Khóa luận tốt nghiệp chỉ áp dụng cho sinh viên có học lực từ loại khá trở lên và sinh viên không bắt buộc phải làm."
+    },
+    {
+      "id": "gen-0089",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên phải đăng ký tên đề tài khóa luận trước khi bắt đầu học kỳ cuối bao lâu?",
+      "gold_sources": [
+        {
+          "doc_id": "1539-QD-DNT_2022_quy-dinh-khoa-luan-tot-nghiep",
+          "article": 5,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên phải đăng ký tên đề tài theo thông báo của khoa trước khi bắt đầu học kỳ cuối 15 ngày."
+    },
+    {
+      "id": "gen-0090",
+      "slice": "control_single_hop_plain",
+      "question": "Sau khi được giao đề tài, sinh viên có thể điều chỉnh hoặc thay đổi tên đề tài trong bao lâu?",
+      "gold_sources": [
+        {
+          "doc_id": "1539-QD-DNT_2022_quy-dinh-khoa-luan-tot-nghiep",
+          "article": 5,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Sinh viên có thể điều chỉnh hoặc thay đổi tên đề tài trong thời hạn không quá 10 ngày kể từ ngày được giao đề tài, sau khi được giảng viên hướng dẫn góp ý."
+    },
+    {
+      "id": "gen-0091",
+      "slice": "control_single_hop_plain",
+      "question": "Sinh viên có quyền khiếu nại kết quả chấm điểm khóa luận trong thời hạn bao lâu?",
+      "gold_sources": [
+        {
+          "doc_id": "1539-QD-DNT_2022_quy-dinh-khoa-luan-tot-nghiep",
+          "article": 10,
+          "clause": "1",
+          "point": "d"
+        }
+      ],
+      "gold_answer": "Sinh viên có thể khiếu nại bằng văn bản trong vòng 03 ngày kể từ ngày nhận thông báo kết quả nếu có căn cứ cho rằng thành viên Hội đồng chấm điểm không công tâm."
+    },
+    {
+      "id": "gen-0092",
+      "slice": "control_single_hop_plain",
+      "question": "Khi bảo vệ khóa luận tốt nghiệp, sinh viên trình bày trước hội đồng trong bao lâu?",
+      "gold_sources": [
+        {
+          "doc_id": "1539-QD-DNT_2022_quy-dinh-khoa-luan-tot-nghiep",
+          "article": 10,
+          "clause": "2",
+          "point": "f"
+        }
+      ],
+      "gold_answer": "Sinh viên phải chuẩn bị slide và trình bày nội dung cốt lõi của khóa luận trong 10 đến 15 phút; lịch được khoa thông báo trước ít nhất 07 ngày.",
+      "question_as_evaluated": "Sinh viên trình bày báo cáo trước hội đồng trong khoảng thời gian bao lâu?"
+    },
+    {
+      "id": "gen-0093",
+      "slice": "control_single_hop_plain",
+      "question": "Giảng viên hướng dẫn phải góp ý và giúp sinh viên chỉnh sửa khóa luận trong thời hạn bao lâu?",
+      "gold_sources": [
+        {
+          "doc_id": "1539-QD-DNT_2022_quy-dinh-khoa-luan-tot-nghiep",
+          "article": 12,
+          "clause": "2",
+          "point": "e"
+        }
+      ],
+      "gold_answer": "Giảng viên hướng dẫn phải góp ý và hỗ trợ chỉnh sửa trong tối đa 07 ngày kể từ khi nhận bài; trả lời trễ hoặc không trả lời bị xem là không hoàn thành nhiệm vụ hướng dẫn."
+    },
+    {
+      "id": "gen-0095",
+      "slice": "control_single_hop_plain",
+      "question": "Khóa luận phải đạt tối thiểu bao nhiêu điểm để được công nhận là đạt?",
+      "gold_sources": [
+        {
+          "doc_id": "1539-QD-DNT_2022_quy-dinh-khoa-luan-tot-nghiep",
+          "article": 16,
+          "clause": "2",
+          "point": null
+        }
+      ],
+      "gold_answer": "Khóa luận được xem là đạt khi Hội đồng chấm từ 4,0 điểm trở lên."
+    },
+    {
+      "id": "gen-0096",
+      "slice": "control_single_hop_plain",
+      "question": "Hoạt động tự đánh giá chất lượng Trường được thực hiện định kỳ bao lâu một lần?",
+      "gold_sources": [
+        {
+          "doc_id": "155-QD-DNT_2021_bao-dam-chat-luong-giao-duc",
+          "article": 9,
+          "clause": "1",
+          "point": null
+        }
+      ],
+      "gold_answer": "Hoạt động tự đánh giá chất lượng Trường được thực hiện định kỳ 5 năm một lần."
+    },
+    {
+      "id": "gen-0097",
+      "slice": "control_single_hop_plain",
+      "question": "Hội đồng BĐCL của Trường họp thường kỳ bao nhiêu lần mỗi năm?",
+      "gold_sources": [
+        {
+          "doc_id": "155-QD-DNT_2021_bao-dam-chat-luong-giao-duc",
+          "article": 5,
+          "clause": "3",
+          "point": null
+        }
+      ],
+      "gold_answer": "Hội đồng BĐCL họp thường kỳ 2 lần mỗi năm; khi cần thiết có thể họp bất thường."
+    }
+  ]
+}

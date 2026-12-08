@@ -1,0 +1,6296 @@
+{
+  "k": 5,
+  "results": {
+    "temporal_only": {
+      "n": 90,
+      "summary": {
+        "B0_flat": {
+          "all_sources_hit@k": 1.0,
+          "mean_recall@k": 1.0
+        },
+        "B1_graph_nofilter": {
+          "all_sources_hit@k": 1.0,
+          "mean_recall@k": 1.0
+        },
+        "A1_temporal_only": {
+          "all_sources_hit@k": 1.0,
+          "mean_recall@k": 1.0
+        },
+        "A2_cohort_major_only": {
+          "all_sources_hit@k": 1.0,
+          "mean_recall@k": 1.0
+        },
+        "Proposed_dualaxis": {
+          "all_sources_hit@k": 1.0,
+          "mean_recall@k": 1.0
+        }
+      },
+      "detail": [
+        {
+          "id": "mix-t-hocbong_gpa-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-hocbong_gpa-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-hocbong_gpa-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_totnghiep-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_totnghiep-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_totnghiep-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_toida-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_toida-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_toida-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-solanthilai-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-solanthilai-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-solanthilai-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diemrenluyen_hocbong-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diemrenluyen_hocbong-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diemrenluyen_hocbong-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-vangmat_toida-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-vangmat_toida-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-vangmat_toida-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-phat_nopcham-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-phat_nopcham-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-phat_nopcham-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-nop_khoaluan-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-nop_khoaluan-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-nop_khoaluan-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-chuan_tinhoc-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-chuan_tinhoc-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-chuan_tinhoc-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_thuctap-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_thuctap-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_thuctap-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-baoluu_hocky-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-baoluu_hocky-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-baoluu_hocky-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_toida_hocky-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_toida_hocky-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_toida_hocky-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_canhbao-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_canhbao-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_canhbao-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_phuckhao-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_phuckhao-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_phuckhao-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-baohiem_yte-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-baohiem_yte-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-baohiem_yte-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_tinhoc_daicuong-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_tinhoc_daicuong-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_tinhoc_daicuong-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-han_baoluu_diemthi-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-han_baoluu_diemthi-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-han_baoluu_diemthi-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-nghihoc_baotruoc-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-nghihoc_baotruoc-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-nghihoc_baotruoc-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thuong_nckh-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thuong_nckh-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thuong_nckh-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-han_chuyen_nganh-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-han_chuyen_nganh-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-han_chuyen_nganh-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_hocbong_toanphan-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_hocbong_toanphan-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_hocbong_toanphan-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-han_khieunai-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-han_khieunai-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-han_khieunai-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-solan_hoclai-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-solan_hoclai-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-solan_hoclai-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_totnghiep_xuatsac-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_totnghiep_xuatsac-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_totnghiep_xuatsac-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_doan_totnghiep-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_doan_totnghiep-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-thoigian_doan_totnghiep-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-lephi_capthe-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-lephi_capthe-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-lephi_capthe-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_hocky_he-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_hocky_he-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-tinchi_hocky_he-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_mienthi-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_mienthi-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-diem_mienthi-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-sobuoi_thuchanh-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-sobuoi_thuchanh-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-sobuoi_thuchanh-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-muc_buocthoihoc-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-muc_buocthoihoc-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-t-muc_buocthoihoc-2",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        }
+      ]
+    },
+    "cohort_only": {
+      "n": 120,
+      "summary": {
+        "B0_flat": {
+          "all_sources_hit@k": 0.9583333333333334,
+          "mean_recall@k": 0.9583333333333334
+        },
+        "B1_graph_nofilter": {
+          "all_sources_hit@k": 0.9583333333333334,
+          "mean_recall@k": 0.9583333333333334
+        },
+        "A1_temporal_only": {
+          "all_sources_hit@k": 0.95,
+          "mean_recall@k": 0.95
+        },
+        "A2_cohort_major_only": {
+          "all_sources_hit@k": 0.9833333333333333,
+          "mean_recall@k": 0.9833333333333333
+        },
+        "Proposed_dualaxis": {
+          "all_sources_hit@k": 0.9833333333333333,
+          "mean_recall@k": 0.9833333333333333
+        }
+      },
+      "detail": [
+        {
+          "id": "mix-c-hocphi-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocphi-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocphi-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocphi-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-le_phi_ktx-0-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-le_phi_ktx-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-le_phi_ktx-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-le_phi_ktx-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_ngoaingu-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_ngoaingu-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_ngoaingu-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_ngoaingu-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_ngoaingu-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_ngoaingu-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_ngoaingu-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_ngoaingu-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_giuccho-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_giuccho-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_giuccho-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_giuccho-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_theduc-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_theduc-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_theduc-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_theduc-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_tainang-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_tainang-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_tainang-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_tainang-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-thoigian_toankhoa-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-thoigian_toankhoa-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-thoigian_toankhoa-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-thoigian_toankhoa-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_thuctap_dn-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_thuctap_dn-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_thuctap_dn-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_thuctap_dn-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-baohiem_thanthe-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-baohiem_thanthe-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-baohiem_thanthe-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-baohiem_thanthe-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_traodoi-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_traodoi-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_traodoi-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_traodoi-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-sinhhoat_congdan-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-sinhhoat_congdan-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-sinhhoat_congdan-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-sinhhoat_congdan-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-lephi_thilai-0-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.0
+          }
+        },
+        {
+          "id": "mix-c-lephi_thilai-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-lephi_thilai-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-lephi_thilai-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_tuchon-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_tuchon-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_tuchon-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_tuchon-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-mien_gdqp-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-mien_gdqp-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-mien_gdqp-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-mien_gdqp-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocphi_thacsi-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocphi_thacsi-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocphi_thacsi-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocphi_thacsi-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_thi_dauravn-0-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_thi_dauravn-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_thi_dauravn-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_thi_dauravn-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_toankhoa-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_toankhoa-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_toankhoa-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_toankhoa-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_tinhoc_vp-0-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_tinhoc_vp-0-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_tinhoc_vp-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_tinhoc_vp-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_baohiem_tainan-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_baohiem_tainan-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_baohiem_tainan-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_baohiem_tainan-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_ngoaingu_cn-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_ngoaingu_cn-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_ngoaingu_cn-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_ngoaingu_cn-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_khuyenhoc-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_khuyenhoc-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_khuyenhoc-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-hocbong_khuyenhoc-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-thoigian_totnghiep_toida-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-thoigian_totnghiep_toida-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-thoigian_totnghiep_toida-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-thoigian_totnghiep_toida-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_xuong-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_xuong-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_xuong-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_xuong-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_hoso_nhaphoc-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_hoso_nhaphoc-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_hoso_nhaphoc-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-phi_hoso_nhaphoc-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-diem_hocbong_taitro-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-diem_hocbong_taitro-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-diem_hocbong_taitro-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-diem_hocbong_taitro-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-sobuoi_ngoaikhoa-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-sobuoi_ngoaikhoa-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-sobuoi_ngoaikhoa-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-sobuoi_ngoaikhoa-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-lephi_capbang-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-lephi_capbang-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-lephi_capbang-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-lephi_capbang-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_khoaluan-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_khoaluan-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_khoaluan-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-tinchi_khoaluan-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_songnganh-0-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_songnganh-0-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_songnganh-1-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-c-chuan_songnganh-1-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        }
+      ]
+    },
+    "compound": {
+      "n": 60,
+      "summary": {
+        "B0_flat": {
+          "all_sources_hit@k": 0.31666666666666665,
+          "mean_recall@k": 0.6333333333333333
+        },
+        "B1_graph_nofilter": {
+          "all_sources_hit@k": 0.31666666666666665,
+          "mean_recall@k": 0.6333333333333333
+        },
+        "A1_temporal_only": {
+          "all_sources_hit@k": 0.5,
+          "mean_recall@k": 0.75
+        },
+        "A2_cohort_major_only": {
+          "all_sources_hit@k": 0.31666666666666665,
+          "mean_recall@k": 0.6083333333333333
+        },
+        "Proposed_dualaxis": {
+          "all_sources_hit@k": 0.6,
+          "mean_recall@k": 0.7833333333333333
+        }
+      },
+      "detail": [
+        {
+          "id": "mix-m-0-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-0-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-1-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-1-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-2-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-2-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-3-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-3-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-4-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-4-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-5-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-5-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-6-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-6-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-7-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-7-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-8-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-8-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-9-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-9-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-10-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-10-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-11-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-11-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-12-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.0
+          }
+        },
+        {
+          "id": "mix-m-12-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.0
+          }
+        },
+        {
+          "id": "mix-m-13-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-13-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-14-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-14-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-15-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-15-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-16-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-16-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-17-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-17-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-18-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-18-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-19-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-19-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-20-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-20-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-21-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-21-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-22-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-22-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-23-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-23-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-24-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-24-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-25-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-25-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-26-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-26-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-27-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-27-1",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-28-0",
+          "B0_flat": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "B1_graph_nofilter": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A1_temporal_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": false,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "mix-m-28-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-29-0",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "mix-m-29-1",
+          "B0_flat": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "B1_graph_nofilter": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A1_temporal_only": {
+            "all_hit": true,
+            "recall": 1.0
+          },
+          "A2_cohort_major_only": {
+            "all_hit": false,
+            "recall": 0.5
+          },
+          "Proposed_dualaxis": {
+            "all_hit": true,
+            "recall": 1.0
+          }
+        }
+      ]
+    }
+  }
+}

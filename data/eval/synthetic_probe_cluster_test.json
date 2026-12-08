@@ -1,0 +1,47 @@
+{
+  "n_items": 60,
+  "B0_flat": {
+    "n_clusters": 30,
+    "clusters_favoring_reference": 13,
+    "clusters_favoring_baseline": 0,
+    "hit_diff": 0.2833333333333333,
+    "sign_flip_p": 0.000244140625,
+    "hit_diff_cluster_ci95": [
+      0.15,
+      0.4166666666666667
+    ]
+  },
+  "B1_graph_nofilter": {
+    "n_clusters": 30,
+    "clusters_favoring_reference": 13,
+    "clusters_favoring_baseline": 0,
+    "hit_diff": 0.2833333333333333,
+    "sign_flip_p": 0.000244140625,
+    "hit_diff_cluster_ci95": [
+      0.15,
+      0.4166666666666667
+    ]
+  },
+  "A1_temporal_only": {
+    "n_clusters": 30,
+    "clusters_favoring_reference": 6,
+    "clusters_favoring_baseline": 2,
+    "hit_diff": 0.1,
+    "sign_flip_p": 0.1875,
+    "hit_diff_cluster_ci95": [
+      -0.016666666666666666,
+      0.21666666666666667
+    ]
+  },
+  "A2_cohort_major_only": {
+    "n_clusters": 30,
+    "clusters_favoring_reference": 11,
+    "clusters_favoring_baseline": 0,
+    "hit_diff": 0.2833333333333333,
+    "sign_flip_p": 0.0009765625,
+    "hit_diff_cluster_ci95": [
+      0.15,
+      0.43333333333333335
+    ]
+  }
+}
