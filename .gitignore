@@ -37,3 +37,6 @@ Thumbs.db
 
 # Log
 *.log
+
+# Paper source (kept local)
+Manuscript/
